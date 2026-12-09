@@ -27,7 +27,7 @@ Decision is one of: keep, update from code, add, remove, Known gap.
 
 ## Captions for screens.md
 
-For many screens, brief a subagent (the `groundwork:subagent-team` rules apply when installed):
+For many screens, brief a subagent:
 it reads each shot, and writes per screen `{name, title (2–5 words), route (ids as {placeholders}),
 where (one sentence: how a user gets there), shows (one or two sentences, in the design system's
 component names)}`. It describes only what is visible and flags error pages, loading states,
