@@ -10,6 +10,7 @@ rules, and to the repository's.
 ```
 /plugin marketplace add a-h-i/claude-plugins
 /plugin install groundwork@ahi
+/plugin install ui@ahi
 ```
 
 On recent Claude Code versions, one step also works:
@@ -20,13 +21,13 @@ On recent Claude Code versions, one step also works:
 | Plugin | What it gives you |
 | :- | :- |
 | `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `describe-pr`, `visualize`, `groundwork-router` |
-| `ui` | design systems, mockups and demo walks for work with a UI (coming) |
+| `ui` | `design-system` (a project's design system as a repo folder), `mockups`, `demo-walk` |
 | `flow` | from a problem or story to planned, built and reviewed slices (coming) |
 
 ## Develop
 
 `scripts/validate.sh` checks manifests, names, cross-references and routers;
-`scripts/test-validate.sh` checks the validator. Each plugin's `evals/` holds
+`scripts/test-validate.sh` checks the validator; `python3 -m unittest discover -s tests` tests the plugins' scripts. Each plugin's `evals/` holds
 `claude plugin eval` cases: `claude plugin eval plugins/<name> --trust-plugin --no-publish`.
 
 ## License

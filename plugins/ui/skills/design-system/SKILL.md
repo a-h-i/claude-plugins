@@ -1,0 +1,55 @@
+---
+name: design-system
+description: Use before mockups, prototypes or UI work in a product that has no design system yet, or whose design system may have drifted from the code — to make one or reuse one, so mockups and code share one theme — and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. The design system is a folder in the repo (default `design-system/`).
+---
+
+# Design system
+
+A picture removes ambiguity between agent and user only if it looks like the product: mockups and
+code share one theme through this folder.
+
+The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+prompt, then this plugin, then superpowers' defaults.
+
+- Mockups, prototypes, screenshots and design-system pages stay private until the user says who sees them.
+- The user signs in. Never type a password or guess an account.
+- No personal data in a saved screenshot: use seed or demo data, or crop it out.
+
+## Where it lives
+
+A folder in the repo: `design-system/` at the root, unless the repo's `CLAUDE.md` or the user names
+another path (on a client's repo, often the gitignored planning folder). Its format is in
+`references/format.md`; follow it exactly, since `mockups` builds pages from it.
+
+## First: make or reuse
+
+1. Look for the folder (the default path, the named path, a `design-system.json` anywhere).
+2. Found → this is a **refresh** of it.
+3. Not found → ask the user, with the reason (mockups and code should share one theme):
+   - **make** a new one from the code and the running app;
+   - **reuse** one that exists elsewhere (another path, a published page, a design file): bring it
+     into the folder format;
+   - **skip**: mockups build from the code's own CSS and say so.
+
+## Make or refresh
+
+Three sources, in this order of authority:
+
+- **The code wins on values**: theme modules, CSS custom properties, Tailwind or framework
+  config. Keep the code's names for tokens.
+- **The running app wins on which patterns are real**: measure it with `scripts/probe.js` and
+  `scripts/aggregate.py` (loop in `references/refresh.md`). No browser tool → work from the code
+  alone and record "running app not measured" under Known gaps.
+- **The existing design system** keeps a rule only where neither of the others contradicts it.
+
+Then:
+
+- Record each decision in a reconcile table (`references/refresh.md`) before editing files.
+- Keep every existing `usage` note; write one for each new token, saying when to use it.
+- What the app renders that the code's scale doesn't allow (an off-scale radius, a stray font) is
+  a **Known gap** in `README.md`, never a token.
+- Write `design-system.json` last.
+- **Draft, then confirm:** show the user what changed (tokens added, changed, removed; components;
+  screens; gaps) and keep the change only on their word. A refresh that looks safe is no exception.
+- Publishing the folder as a private artifact page is optional and only on request; the folder
+  stays the canonical copy.
