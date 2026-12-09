@@ -6,10 +6,17 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 failures=0
 
-# A fake plugin cache: another marketplace with a skill named `clashy`, and ahi's own cache entry.
+# A fake plugin cache: another marketplace with a skill `clashy` and an agent `clashy-agent`, and
+# ahi's own cache entry holding our real names, which must not count as clashes.
 cache="$work/cache"
-mkdir -p "$cache/other/plug/1.0.0/skills/clashy" "$cache/ahi/groundwork/0.1.0/skills/stub-skill"
+mkdir -p "$cache/other/plug/1.0.0/skills/clashy" "$cache/other/plug/1.0.0/agents" \
+  "$cache/ahi/groundwork/0.1.0/skills/principles" "$cache/ahi/groundwork/0.1.0/agents"
 printf -- "---\nname: clashy\n---\n" > "$cache/other/plug/1.0.0/skills/clashy/SKILL.md"
+printf -- "---\nname: clashy-agent\n---\n" > "$cache/other/plug/1.0.0/agents/clashy-agent.md"
+printf -- "---\nname: aposd-engineer\n---\n" > "$cache/ahi/groundwork/0.1.0/agents/aposd-engineer.md"
+# Fake user skills: one of the user's own and one synced from a claude.ai account.
+users="$work/userskills"
+mkdir -p "$users/userclash" "$users/synced/acct/syncclash"
 export DENIED="forbidden""term"
 echo "$DENIED" > "$work/denylist.txt"
 
@@ -35,7 +42,7 @@ fresh() {
   echo "$d"
 }
 
-run() { (cd "$1" && AHI_PLUGIN_CACHE="$cache" AHI_DENYLIST="$work/denylist.txt" bash scripts/validate.sh) 2>&1; }
+run() { (cd "$1" && AHI_PLUGIN_CACHE="$cache" AHI_USER_SKILLS="$users" AHI_DENYLIST="$work/denylist.txt" bash scripts/validate.sh) 2>&1; }
 
 expect_error() { # expect_error <label> <expected substring> <breakage command, run in the copy>
   local d out code
@@ -52,9 +59,15 @@ expect_error() { # expect_error <label> <expected substring> <breakage command, 
 d="$(fresh)"; out="$(run "$d")"
 if [ $? -eq 0 ]; then echo "ok   clean copy passes"; else echo "FAIL clean copy:"; sed 's/^/     /' <<<"$out"; failures=$((failures + 1)); fi
 
+d="$(fresh)"; out="$( (cd "$d" && AHI_PLUGIN_CACHE="$cache" AHI_USER_SKILLS="$work/no-such-dir" AHI_DENYLIST="$work/denylist.txt" bash scripts/validate.sh) 2>&1)"
+if [ $? -eq 0 ]; then echo "ok   passes without user skills"; else echo "FAIL passes without user skills:"; sed 's/^/     /' <<<"$out"; failures=$((failures + 1)); fi
+
 G=plugins/groundwork
 expect_error "name mismatch" "does not match directory name" "mkdir -p $G/skills/wrong && printf -- '---\nname: right\ndescription: Use when x.\n---\nx\n' > $G/skills/wrong/SKILL.md"
 expect_error "installed clash" "clashes with installed" "mkdir -p $G/skills/clashy && printf -- '---\nname: clashy\ndescription: Use when x.\n---\nx\n' > $G/skills/clashy/SKILL.md && echo groundwork:clashy >> $G/skills/groundwork-router/SKILL.md"
+expect_error "installed agent clash" "clashes with installed" "printf -- '---\nname: clashy-agent\ndescription: Use when x.\n---\nx\n' > $G/agents/clashy-agent.md && echo groundwork:clashy-agent >> $G/skills/groundwork-router/SKILL.md"
+expect_error "user skill clash" "clashes with installed" "mkdir -p $G/skills/userclash && printf -- '---\nname: userclash\ndescription: Use when x.\n---\nx\n' > $G/skills/userclash/SKILL.md && echo groundwork:userclash >> $G/skills/groundwork-router/SKILL.md"
+expect_error "synced skill clash" "clashes with installed" "mkdir -p $G/skills/syncclash && printf -- '---\nname: syncclash\ndescription: Use when x.\n---\nx\n' > $G/skills/syncclash/SKILL.md && echo groundwork:syncclash >> $G/skills/groundwork-router/SKILL.md"
 expect_error "denylisted term" "denylisted term" "echo \"Made at \$DENIED.\" >> README.md"
 expect_error "router misses a skill" "groundwork-router does not mention" "sed -i 's/groundwork:[a-z-]*//g' $G/skills/groundwork-router/SKILL.md"
 expect_error "agent preloads missing skill" "preloads skill" "a=\$(ls $G/agents/*.md | head -1) && sed -i '0,/^description:/s//skills: [no-such-skill]\ndescription:/' \"\$a\""

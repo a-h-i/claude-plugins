@@ -31,12 +31,16 @@ done
 dups=$(printf '%s' "$all" | sort | uniq -d)
 [ -z "$dups" ] || err "skill names duplicated across plugins: $dups"
 
-# Skill and agent names must not clash with another installed marketplace: harness-sync keeps the first skill per name.
+# Skill and agent names must not clash with the user's own skills or another installed marketplace:
+# harness-sync keeps the first skill per name, and loads user and synced skills before plugins.
 cache="${AHI_PLUGIN_CACHE:-$HOME/.claude/plugins/cache}"
+users="${AHI_USER_SKILLS:-$HOME/.claude/skills}"
 mp_name=$(python3 -I -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["name"])')
 if [ -d "$cache" ]; then
   installed=$( { find "$cache" -mindepth 5 -maxdepth 5 -path '*/skills/*' -type d -not -path "$cache/$mp_name/*" -printf '%f\n'
-                 find "$cache" -mindepth 5 -maxdepth 5 -path '*/agents/*.md' -not -path "$cache/$mp_name/*" -printf '%f\n' | sed 's/\.md$//'; } | sort -u)
+                 find "$cache" -mindepth 5 -maxdepth 5 -path '*/agents/*.md' -not -path "$cache/$mp_name/*" -printf '%f\n' | sed 's/\.md$//'
+                 [ -d "$users" ] && find "$users" -mindepth 1 -maxdepth 1 -type d -not -name synced -printf '%f\n'
+                 [ -d "$users/synced" ] && find "$users/synced" -mindepth 2 -maxdepth 2 -type d -printf '%f\n'; true; } | sort -u)
   ours=$( { ls plugins/*/skills 2>/dev/null; ls plugins/*/agents 2>/dev/null | sed -n 's/\.md$//p'; } | grep -v ':$' | grep -v '^$' | sort -u)
   for n in $(comm -12 <(echo "$ours") <(echo "$installed")); do err "name $n clashes with installed plugin skill or agent $n"; done
 else
