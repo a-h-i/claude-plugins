@@ -1,0 +1,8 @@
+{
+  "name": "groundwork",
+  "version": "0.1.0",
+  "description": "Engineering principles as grounding, two reviewer agents (A Philosophy of Software Design and Clean Code), rules for briefing and running subagent teams, visual pull request descriptions, and a router between them.",
+  "author": { "name": "Ahmed Ismail" },
+  "license": "GPL-3.0-only",
+  "keywords": ["principles", "design", "review", "subagents", "pull-request"]
+}
