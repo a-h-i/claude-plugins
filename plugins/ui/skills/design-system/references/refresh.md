@@ -11,6 +11,8 @@ skill, else the built-in `run` skill, else ask). The user signs in first.
    into `shots/<name>.png`, run `scripts/probe.js` in the page and save its JSON as
    `<scratch>/probes/<name>.json`. The file is a function: Claude in Chrome's `javascript_tool`
    needs it called, `(<probe.js>)()`; Playwright's `browser_evaluate` takes it as the `function`.
+   `javascript_tool` cuts long output, so keep the result in the page
+   (`window.__p = JSON.stringify((<probe.js>)())`) and read it in slices of about 700 characters.
 3. `python3 scripts/aggregate.py <scratch>/probes/*.json > <scratch>/aggregate.json`. The stderr lists
    the most used radius, colors, fonts, shadows, gaps and paddings; the JSON holds per-component
    style signatures, where several signatures for one component mean drift.
