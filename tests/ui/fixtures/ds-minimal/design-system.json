@@ -1,0 +1,6 @@
+{
+  "name": "Example",
+  "prefix": "ds",
+  "sources": ["src/styles.css"],
+  "lastChange": {"by": "example", "at": "2026-01-01T00:00:00Z", "via": "Claude Code", "note": "fixture"}
+}
