@@ -1,5 +1,5 @@
 ---
-runs: 1
+runs: 3
 max_turns: 12
 allowed_tools: [Read, Grep, Glob, Bash, Write, Skill]
 ---
