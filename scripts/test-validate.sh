@@ -56,6 +56,14 @@ expect_error() { # expect_error <label> <expected substring> <breakage command, 
   fi
 }
 
+expect_pass() { # expect_pass <label> <change command, run in the copy>
+  local d out code
+  d="$(fresh)"
+  (cd "$d" && eval "$2" && git add -A)
+  out="$(run "$d")"; code=$?
+  if [ $code -eq 0 ]; then echo "ok   $1"; else echo "FAIL $1: exit $code:"; sed 's/^/     /' <<<"$out"; failures=$((failures + 1)); fi
+}
+
 d="$(fresh)"; out="$(run "$d")"
 if [ $? -eq 0 ]; then echo "ok   clean copy passes"; else echo "FAIL clean copy:"; sed 's/^/     /' <<<"$out"; failures=$((failures + 1)); fi
 
@@ -71,6 +79,9 @@ expect_error "synced skill clash" "clashes with installed" "mkdir -p $G/skills/s
 expect_error "denylisted term" "denylisted term" "echo \"Made at \$DENIED.\" >> README.md"
 expect_error "router misses a skill" "groundwork-router does not mention" "sed -i 's/groundwork:[a-z-]*//g' $G/skills/groundwork-router/SKILL.md"
 expect_error "agent preloads missing skill" "preloads skill" "a=\$(ls $G/agents/*.md | head -1) && sed -i '0,/^description:/s//skills: [no-such-skill]\ndescription:/' \"\$a\""
+expect_pass "dependency without a router" "python3 -c \"import json,sys; p=sys.argv[1]; j=json.load(open(p)); j['dependencies']=[sys.argv[2]]; json.dump(j,open(p,'w'))\" plugins/groundwork/.claude-plugin/plugin.json ui && echo 'See ui:mockups.' >> $G/skills/principles/SKILL.md"
+expect_pass "direct reference past a router" "python3 -c \"import json,sys; p=sys.argv[1]; j=json.load(open(p)); j['dependencies']=[sys.argv[2]]; json.dump(j,open(p,'w'))\" plugins/ui/.claude-plugin/plugin.json groundwork && echo 'See groundwork:principles.' >> plugins/ui/skills/mockups/SKILL.md"
+expect_error "reference to a missing dependency skill" "does not exist in ui" "python3 -c \"import json,sys; p=sys.argv[1]; j=json.load(open(p)); j['dependencies']=[sys.argv[2]]; json.dump(j,open(p,'w'))\" plugins/groundwork/.claude-plugin/plugin.json ui && echo 'See ui:no-such-skill.' >> $G/skills/principles/SKILL.md"
 expect_error "unlisted plugin dir" "marketplace.json plugins and plugins/ directories differ" "mkdir -p plugins/extra/.claude-plugin && echo '{\"name\":\"extra\"}' > plugins/extra/.claude-plugin/plugin.json"
 
 [ $failures -eq 0 ] && echo "PASS: all validator checks" || { echo "$failures check(s) failed"; exit 1; }

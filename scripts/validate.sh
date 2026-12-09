@@ -59,7 +59,7 @@ else
   echo "NOTE: no denylist at $deny; denylist scan skipped"
 fi
 
-# Dependencies must resolve and be acyclic; references and routers must follow them.
+# Dependencies must resolve and be acyclic; references must follow them.
 python3 -I - . <<'PY' || fail=1
 import json, os, re, sys
 
@@ -110,7 +110,7 @@ def provided(p):
 prov = {p: provided(p) for p in plugins}
 router = {p: f"{p}-router" in prov[p][0] for p in plugins}
 
-# prefix:name tokens that name a known plugin must follow the dependencies, and go through a dependency's router.
+# prefix:name tokens that name a known plugin must follow the dependencies and exist.
 known = set(plugins) | set().union(*external.values())
 token = re.compile(r"(?<![\w/.-])/?([a-z][a-z0-9-]*):([a-z][a-z0-9-]+)")
 exts = (".md", ".js", ".json", ".py", ".html", ".sh", ".yaml", ".yml")
@@ -130,10 +130,7 @@ for p in plugins:
                     elif q not in internal[p] and q not in external[p]:
                         err(f"{where}: {p} references {q}:{n} but does not depend on {q}")
                     elif q in internal[p]:
-                        skills, agents, wfs = prov[q]
                         if not any(n in s for s in prov[q]): err(f"{where}: {q}:{n} does not exist in {q}")
-                        elif router[q] and n != f"{q}-router" and n not in agents and n not in wfs:
-                            err(f"{where}: {q}:{n} is behind {q}-router; reference {q}:{q}-router, an agent or a workflow")
 
 # Bare names in an agent's `skills:` preload are skills of the agent's own plugin.
 for p in plugins:
@@ -148,11 +145,6 @@ for p in plugins:
         for s in names:
             if ":" not in s and s not in prov[p][0]:
                 err(f"plugins/{p}/agents/{fn}: preloads skill {s}, which is not a skill of {p}")
-
-# Every plugin with dependents has a router.
-for q in plugins:
-    if not router[q] and any(q in internal[p] for p in plugins):
-        err(f"plugin {q} has dependents but no skills/{q}-router")
 
 # A router names every other skill and agent of its plugin as plugin:name.
 for p in plugins:
