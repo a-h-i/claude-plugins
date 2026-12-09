@@ -28,7 +28,7 @@ If given neither, use the current branch: its open PR when `gh pr view --json nu
    - Read enough surrounding code to understand behaviour and ownership, and the work item when the commits, branch or PR name one.
    - Note whether the change is part of a stack (a PR whose base is another PR's head, or open PRs based on this branch) so the header can show its position.
 
-3. Read `references/visual-outline.md` for the visual-outline conventions.
+3. Load `groundwork:visualize` for the views. A PR body renders only markdown, so never an HTML page: when a concept is too dense for a text block, use Mermaid, which GitHub renders.
 
 4. Write the description using the template:
    - Keep **Why the change** to exactly one sentence.

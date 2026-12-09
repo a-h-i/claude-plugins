@@ -1,4 +1,6 @@
-How to draw the views in a PR description's Change outline. Skip preamble and keep prose brief. Pick the smallest view that makes the key point clear.
+# Views
+
+The catalogue of views. Pick the smallest one that makes the key point clear.
 
 - Show logic or an algorithm as pseudocode:
 
@@ -38,6 +40,15 @@ src/
 └── transport/      # sends API requests
 ```
 
+- Show a PR stack as a chain, base first:
+
+```text
+main
+└── #101  backend: upload and list      ← this PR
+    └── #102  frontend: upload page
+        └── #103  duplicate-race fix
+```
+
 - Show component interaction, control flow, or data flow with Mermaid:
 
 ```mermaid
@@ -68,7 +79,7 @@ For a file-layout change:
 ```diff
  src/
  ├── commands/
-+│   └── show-me.ts       # expands the slash command
++│   └── expand.ts        # expands the slash command
  ├── sessions/
 -└── transport.ts
 +└── transport/
@@ -108,7 +119,3 @@ function expandSkill(command: string): string {
   return `use the ${skillName} skill`
 }
 ```
-
-- A PR body renders only markdown, so there is no HTML artifact here: when a concept is too dense for a text block, use Mermaid, which GitHub renders.
-
-- Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to explain the change to a reviewer.

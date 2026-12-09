@@ -19,7 +19,7 @@ On recent Claude Code versions, one step also works:
 
 | Plugin | What it gives you |
 | :- | :- |
-| `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `describe-pr`, `groundwork-router` |
+| `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `describe-pr`, `visualize`, `groundwork-router` |
 | `ui` | design systems, mockups and demo walks for work with a UI (coming) |
 | `flow` | from a problem or story to planned, built and reviewed slices (coming) |
 

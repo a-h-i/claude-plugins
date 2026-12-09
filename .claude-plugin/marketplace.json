@@ -8,7 +8,7 @@
     {
       "name": "groundwork",
       "source": "./plugins/groundwork",
-      "description": "principles, subagent-team, describe-pr, groundwork-router; aposd-engineer and clean-code-engineer agents",
+      "description": "principles, subagent-team, describe-pr, visualize, groundwork-router; aposd-engineer and clean-code-engineer agents",
       "category": "development"
     }
   ],
