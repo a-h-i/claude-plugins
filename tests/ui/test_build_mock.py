@@ -80,5 +80,37 @@ class BuildMockTest(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="https://fonts.example/css?family=X">', (self.out / "page.html").read_text())
 
 
+    def assert_named_failure(self, result, text):
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(text, result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_invalid_json_names_the_file(self):
+        (self.ds / "tokens.json").write_text("{not json")
+        self.assert_named_failure(self.build(self.body("<p>x</p>")), "tokens.json is not valid JSON")
+
+    def test_group_that_is_not_an_object_names_the_key(self):
+        self.edit_tokens(lambda t: t.update(color=[]))
+        self.assert_named_failure(self.build(self.body("<p>x</p>")), "missing tokens.json color.tokens")
+
+    def test_token_without_name_names_the_index(self):
+        self.edit_tokens(lambda t: t["color"]["tokens"][0].pop("name"))
+        self.assert_named_failure(self.build(self.body("<p>x</p>")), "missing tokens.json color.tokens[0].name")
+
+    def test_missing_body_is_reported(self):
+        self.assert_named_failure(self.build(self.tmp / "nope.html"), "nope.html: not found")
+
+    def test_body_without_title_line_is_reported(self):
+        path = self.tmp / "nonl.html"
+        path.write_text('<div class="ds-card">x</div>')
+        self.assert_named_failure(self.build(path), "nonl.html: no title line")
+
+    def test_refuses_to_overwrite_the_body(self):
+        body = self.body("<p>x</p>")
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.ds), str(self.tmp), str(body)],
+                                capture_output=True, text=True)
+        self.assert_named_failure(result, "page.html: out dir would overwrite the body")
+        self.assertTrue(body.read_text().startswith("Settings\n"))
+
 if __name__ == "__main__":
     unittest.main()

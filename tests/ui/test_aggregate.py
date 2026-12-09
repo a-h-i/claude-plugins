@@ -53,5 +53,14 @@ class AggregateTest(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
 
 
+    def test_rejects_its_own_output(self):
+        a = self.write("a.json", probe("/a", {"8px": 3}))
+        first = self.run_on(a)
+        own = self.write("aggregate.json", first.stdout)
+        result = self.run_on(a, own)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("aggregate.json", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

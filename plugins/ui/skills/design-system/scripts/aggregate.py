@@ -14,8 +14,13 @@ def read_probe(path: Path) -> dict:
         data = json.loads(path.read_text())
     except (OSError, json.JSONDecodeError) as e:
         sys.exit(f'{path}: not readable JSON ({e})')
-    if not isinstance(data, dict) or not isinstance(data.get('counts'), dict) or not isinstance(data.get('components'), dict):
-        sys.exit(f'{path}: not a probe result (needs "counts" and "components")')
+    def value_counts(m) -> bool:
+        return isinstance(m, dict) and all(isinstance(n, int) for n in m.values())
+
+    ok = (isinstance(data, dict) and isinstance(data.get('counts'), dict) and isinstance(data.get('components'), dict)
+          and all(value_counts(m) for m in data['counts'].values()) and all(value_counts(m) for m in data['components'].values()))
+    if not ok:
+        sys.exit(f'{path}: not a probe result (needs "counts" and "components" as value-to-count maps)')
     return data
 
 

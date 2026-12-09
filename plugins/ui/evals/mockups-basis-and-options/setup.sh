@@ -20,5 +20,40 @@ cat > src/settings.html <<"HTML"
   </dialog>
 </main>
 HTML
-mkdir -p design-system
-cp -r /home/ahi/repositories/claude-plugins/.claude/worktrees/ui/tests/ui/fixtures/ds-minimal/. design-system/
+mkdir -p design-system/components
+cat > design-system/design-system.json <<"FX"
+{
+  "name": "Example",
+  "prefix": "ds",
+  "sources": ["src/styles.css"],
+  "lastChange": {"by": "example", "at": "2026-01-01T00:00:00Z", "via": "Claude Code", "note": "fixture"}
+}
+FX
+cat > design-system/tokens.json <<"FX"
+{
+  "color": {"tokens": [{"name": "brand", "value": "#2f6fed", "usage": "Primary actions."},
+                       {"name": "surface", "value": "#ffffff", "usage": "Page background."},
+                       {"name": "text", "value": "#1a1a1a", "usage": "Body text."}]},
+  "spacing": {"tokens": [{"name": "space-2", "value": "8px", "usage": "Gap between related controls."}]},
+  "radius": {"tokens": [{"name": "radius-md", "value": "8px", "usage": "Cards and inputs."}]},
+  "shadow": {"tokens": []},
+  "layout": {"tokens": []},
+  "type": {"families": {"heading": "system-ui, sans-serif", "body": "system-ui, sans-serif"},
+           "groups": [{"name": "body", "styles": [{"name": "body", "size": "14px", "weight": 400, "lineHeight": "20px", "usage": "Default text."}]}]}
+}
+FX
+cat > design-system/README.md <<"FX"
+# Example design system
+
+## Screens
+
+See `screens.md`.
+
+## Known gaps
+
+- None.
+FX
+cat > design-system/components/bundle.css <<"FX"
+.ds-button { background: var(--brand); color: var(--surface); border-radius: var(--radius-md); padding: var(--space-2); }
+.ds-card { background: var(--surface); border-radius: var(--radius-md); }
+FX

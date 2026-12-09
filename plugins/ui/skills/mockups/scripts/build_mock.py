@@ -49,14 +49,27 @@ def load_design_system(ds: Path) -> tuple[dict, dict, str]:
         if not ok:
             sys.exit(f'{ds}: missing {what}')
 
+    def read_json(name: str) -> dict:
+        try:
+            data = json.loads((ds / name).read_text())
+        except json.JSONDecodeError as e:
+            sys.exit(f'{ds}: {name} is not valid JSON ({e})')
+        need(isinstance(data, dict), f'{name} object')
+        return data
+
     for name in ('design-system.json', 'tokens.json', 'components/bundle.css'):
         need((ds / name).is_file(), name)
-    meta = json.loads((ds / 'design-system.json').read_text())
-    tokens = json.loads((ds / 'tokens.json').read_text())
+    meta = read_json('design-system.json')
+    tokens = read_json('tokens.json')
     need(bool(meta.get('prefix')), 'design-system.json prefix')
     for group in TOKEN_GROUPS:
-        need(isinstance(tokens.get(group, {}).get('tokens'), list), f'tokens.json {group}.tokens')
-    families = tokens.get('type', {}).get('families')
+        entry = tokens.get(group)
+        need(isinstance(entry, dict) and isinstance(entry.get('tokens'), list), f'tokens.json {group}.tokens')
+        for i, token in enumerate(entry['tokens']):
+            for key in ('name', 'value'):
+                need(isinstance(token, dict) and key in token, f'tokens.json {group}.tokens[{i}].{key}')
+    need(isinstance(tokens.get('type'), dict), 'tokens.json type')
+    families = tokens['type'].get('families')
     need(isinstance(families, dict) and 'heading' in families and 'body' in families, 'tokens.json type.families')
     return meta, tokens, (ds / 'components/bundle.css').read_text()
 
@@ -95,7 +108,22 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     failed = False
     for body_path in map(Path, sys.argv[3:]):
-        title, _, body = body_path.read_text().partition('\n')
+        def skip(reason: str) -> None:
+            print(f'{body_path.name}: {reason}', file=sys.stderr)
+
+        if not body_path.is_file():
+            skip('not found')
+            failed = True
+            continue
+        if (out / body_path.name).resolve() == body_path.resolve():
+            skip('out dir would overwrite the body; build into another folder')
+            failed = True
+            continue
+        title, newline, body = body_path.read_text().partition('\n')
+        if not newline or not title.strip() or '<' in title:
+            skip('no title line; the first line is the page title')
+            failed = True
+            continue
         unknown_icons: list[str] = []
 
         def icon(m: re.Match) -> str:

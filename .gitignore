@@ -1,3 +1,4 @@
 .planning/
 .superpowers/
 plugins/*/evals/results/
+__pycache__/

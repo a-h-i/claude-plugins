@@ -8,9 +8,10 @@ skill, else the built-in `run` skill, else ask). The user signs in first.
 1. Seed routes from the app's router or navigation; on each page, collect same-origin links to find
    more. Keep one screen per distinct page type, not one per record.
 2. Per screen at a fixed viewport (1440×900): navigate, wait for the page to settle, screenshot
-   into `shots/<name>.png`, run `scripts/probe.js` as a function in the page and save its JSON to
-   a scratch folder as `<name>.json`.
-3. `python3 scripts/aggregate.py <scratch>/*.json > <scratch>/aggregate.json`. The stderr lists
+   into `shots/<name>.png`, run `scripts/probe.js` in the page and save its JSON as
+   `<scratch>/probes/<name>.json`. The file is a function: Claude in Chrome's `javascript_tool`
+   needs it called, `(<probe.js>)()`; Playwright's `browser_evaluate` takes it as the `function`.
+3. `python3 scripts/aggregate.py <scratch>/probes/*.json > <scratch>/aggregate.json`. The stderr lists
    the most used radius, colors, fonts, shadows, gaps and paddings; the JSON holds per-component
    style signatures, where several signatures for one component mean drift.
 4. Drop shots of error pages, loading states, duplicates and anything with personal data.
