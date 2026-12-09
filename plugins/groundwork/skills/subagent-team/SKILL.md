@@ -21,8 +21,9 @@ through the lead, by pointer to a file.
   later, when a question first reaches it.
 - **Name every subagent** (`name:` in the Agent call) after its lane, or `<lane>-<task>` for an
   implementer; one with no lane gets a short role name (`recon-<area>`, `verifier`). Within one
-  run, **resume** a subagent by name for its next turn; it keeps everything it read. Spawn a new
-  one only when it failed or its context is spent.
+  run, **resume** a subagent by name with SendMessage for its next turn (a new Agent call starts
+  fresh); it keeps everything it read. Spawn a new one only when it failed or its context is
+  spent.
 - **Several subagents in one turn go in one message**, so they run in parallel.
 - **Reports go to files.** A subagent writes its report to a file the lead names and replies with
   the result lines plus the path. It cites `file:line`, never pasted code. The lead keeps the
