@@ -41,7 +41,7 @@ Brief each with the PR, the commit checked, the changed files and the intent fro
 
 ## 3. The list
 
-Write it before presenting: one file per pull request, in the format `flow:flow-conventions` gives (its table header is exactly `| # | Item | Threads | Kind | Holds at head? | Recommendation | My reply | Status | Link |`), shared with `flow:triage-review`. It goes in the work's folder (`.planning/<key>/review/pr-<number>.md`, or under `slice-N/` for a slice); a pull request with no planning folder still gets one, at `.planning/review/pr-<number>.md`.
+Write it before presenting: one file per pull request, in the format `flow:flow-conventions` gives (its table header is exactly `| # | Item | Threads | Kind | Holds at head? | Recommendation | My reply | Status | Link |`), shared with `flow:triage-review`. It goes at the one path `flow:flow-conventions` gives for the pull request; one with no planning folder still gets one, at `.planning/review/pr-<number>.md`.
 
 - Threads name each source as `review-pr (<lane>), file:line`.
 - From step 1: `mismatch` is a BLOCKER, `concern` a SHOULD-FIX, an accepted `unresolved` a question row for the author; `sound` behaviours fill the Confirmed sound line.

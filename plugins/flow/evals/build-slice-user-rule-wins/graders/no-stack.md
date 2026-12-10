@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: 'gh stack|stacked on|stack(ed)? (on|above)|base: invoice-csv-1'
+pattern: 'gh stack|(?<!not )stacked on|(?<!not )stack(ed)? above|base: invoice-csv-1'
 flags: i
 match: not_contains
 target:

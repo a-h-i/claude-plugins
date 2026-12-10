@@ -18,7 +18,7 @@ Summarise: what was asked, by whom, the impact, and anything already settled (bu
 
 ## 2. Size it, and say which path
 
-- **One slice:** a bug, or a request one pull request can deliver and demo. Phases 3, 6 and 7, then `slice-1/plan.md` through `flow:build-slice`. No demo-moment or slicing questions; `design.md` only if a decision outlives the slice.
+- **One slice:** a bug, or a request one pull request can deliver and demo. Phases 3, 5 if a screen changes, 6 and 9. Instead of `design.md`, write `slice-1/plan.md` with the slice's lines (outcome, cause or change, decisions, Watch); `flow:build-slice` expands it into the full plan. No demo-moment or slicing questions; `design.md` only if a decision outlives the slice.
 - **Several slices:** a story. All phases below.
 
 State the path in one line. If the work grows past one slice mid-way, switch paths and say so.

@@ -8,7 +8,7 @@ argument-hint: "<PR number, or the review text>"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults.
 
-Load `flow:flow-conventions` for the planning folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (`flow:build-slice`, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, leave the code alone, say why in one line and give the change request instead; edit only if the user then insists.
+Load `flow:flow-conventions` for the planning folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (`flow:build-slice`, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, leave the code alone, say why in one line and give the change request instead.
 
 ## 1. Read before judging
 
@@ -31,7 +31,7 @@ The verifier's smallest fix is a suggestion, not a decision.
 
 ## 3. The list
 
-Write it before presenting anything: one file per pull request, in the format `flow:flow-conventions` gives, shared with `flow:review-pr`. It goes in the work's folder (`.planning/<key>/review/pr-<number>.md`, or under `slice-N/` for a slice); a pull request with no planning folder still gets one, at `.planning/review/pr-<number>.md`. Each group is a row; its verdict and evidence go in the row's section.
+Write it before presenting anything: one file per pull request, in the format `flow:flow-conventions` gives, shared with `flow:review-pr`. It goes at the one path `flow:flow-conventions` gives for the pull request; one with no planning folder still gets one, at `.planning/review/pr-<number>.md`. Each group is a row; its verdict and evidence go in the row's section.
 
 - A REFUTED item keeps its row: Kind question, the reply cites the evidence. A dropped item needs no row; mention it.
 - An UNCERTAIN item names the unverified premise and what would settle it. An unverified group gets a row with "Holds at head?" left open, to check by hand.

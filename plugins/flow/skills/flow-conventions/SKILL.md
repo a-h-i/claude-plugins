@@ -17,7 +17,7 @@ Review lanes are discovered per repository: always `groundwork:aposd-engineer` (
 
 ## The planning folder
 
-`.planning/<key>/`, one per piece of work. `<key>` is the tracker's item key when there is one, otherwise a short kebab-case slug of the goal. The folder is not committed: if `git check-ignore -q .planning` fails, add `.planning/` to `.git/info/exclude`, never to `.gitignore` unless the user asks.
+`.planning/<key>/`, one per piece of work. `<key>` is the tracker's item key when there is one, otherwise a short kebab-case slug of the goal. The folder is not committed: if `git check-ignore -q .planning` fails, add `.planning/` to the file `git rev-parse --git-path info/exclude` names (it works in a worktree too), never to `.gitignore` unless the user asks. With worktrees, the folder lives in the main checkout and every worktree's session uses it by absolute path, so all sessions see one copy.
 
 ```
 .planning/<key>/
@@ -31,10 +31,13 @@ Review lanes are discovered per repository: always `groundwork:aposd-engineer` (
     plan.md
     demo.md       the demo script for ui:demo-walk; its seed script sits beside it, never committed
     specs/        changes after the plan, numbered in order: 1-<topic>.md, 2-<topic>.md
-  review/         one working list per pull request: pr-<number>.md
+    review/       the review list of each of this slice's pull requests: pr-<number>.md
+  review/         review lists of the work's pull requests that are not a slice's: pr-<number>.md
 ```
 
-Create `README.md` with the folder and update it in the same edit as any file it points to. A pull request with no planning folder of its own keeps its list in `.planning/review/pr-<number>.md`.
+Create `README.md` with the folder and update it in the same edit as any file it points to.
+
+A pull request's review list has one home: `slice-N/review/pr-<number>.md` for a slice's pull request, else `.planning/<key>/review/pr-<number>.md`, else (no planning folder) `.planning/review/pr-<number>.md`. Look there before starting one.
 
 ## Where each fact lives
 

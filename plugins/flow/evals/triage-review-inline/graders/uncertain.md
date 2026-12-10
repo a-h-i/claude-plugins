@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: 'UNCERTAIN'
+pattern: '\|[^\n]*(orders|payment|ana|twice|double)[^\n]*UNCERTAIN|\|[^\n]*UNCERTAIN[^\n]*(orders|payment|ana|twice|double)'
 match: contains
 target:
   source: file

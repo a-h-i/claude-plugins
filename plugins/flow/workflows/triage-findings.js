@@ -263,7 +263,15 @@ if (!collected) throw new Error('Collect agent returned nothing; rerun or pass f
 const groups = collected.groups
 log(`${groups.length} items after dedup/grouping; ${collected.dropped.length} dropped`)
 if (groups.length === 0) {
-  return { source: SOURCE, walkthrough: [], refuted: [], dropped: collected.dropped, conflicts: [] }
+  return {
+    source: SOURCE,
+    walkthrough: [],
+    refuted: [],
+    unverified: [],
+    dropped: collected.dropped,
+    conflicts: [],
+    nextStep: 'Nothing to triage. Mention the dropped items briefly so the human can override.',
+  }
 }
 
 const verified = await pipeline(groups, (group) =>
