@@ -20,7 +20,7 @@
     {
       "name": "flow",
       "source": "./plugins/flow",
-      "description": "flow-conventions, shape-story, build-slice, review-pr, triage-review; finding-verifier agent; triage-findings workflow",
+      "description": "flow-conventions, shape-story, build-slice, review-pr, triage-review",
       "category": "development"
     }
   ],

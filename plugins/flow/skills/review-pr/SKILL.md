@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Use when reviewing a pull request, branch or commits, your own or a teammate's, before merge — including "review this PR", "what do you think of these changes" or a review a reviewer asked you to prepare. Confirms the change's intent first (from the planning folder, the tracker, or by asking only about what is written nowhere), runs the repo's review lanes, writes the findings into the pull request's review list and prints the review; never edits code.
+description: Use when reviewing a pull request, branch or commits, your own or a teammate's, before merge — including "review this PR", "what do you think of these changes" or a review a reviewer asked you to prepare. Confirms the change's intent first (from the planning folder, the tracker, or by asking only about what is written nowhere), reviews the change against that intent, writes the findings into the pull request's review list and prints the review; never edits code.
 argument-hint: "[PR number or URL | commit SHAs]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[PR number or URL | commit SHAs]"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults.
 
-Load `flow:flow-conventions` (planning folder, review list) and `groundwork:subagent-team` (spawning reviewers, the findings format). This session reviews, records and decides with the user; it never edits code.
+Load `flow:flow-conventions` (planning folder, review list) and `groundwork:subagent-team` (the findings format). This session reviews, records and decides with the user; it never edits code.
 
 A reviewer reading a diff has the code but not the requirements; most business-logic bugs are code that does exactly what it says, which is not what was wanted. Step 1 closes that gap before anything is judged.
 
@@ -26,24 +26,17 @@ A reviewer reading a diff has the code but not the requirements; most business-l
 
 Tag each behaviour once its intent is settled: `sound` (matches), `concern` (matches, with a risk worth flagging), `mismatch` (contradicts the intended rule), `unresolved` (still open; accepted as known-open by the user).
 
-## 2. Lanes
+## 2. Review
 
 Classify the blast radius first: a destructive or irreversible migration, async or eventually consistent work, authorization, data crossing a tenant or trust boundary, money or scoring math, or none of these. Classification only ever adds scrutiny; it never shortens the review.
 
-Spawn reviewers in one message, as `groundwork:subagent-team` says, whatever the size of the change:
-
-- always `groundwork:aposd-engineer` for the design of the change;
-- `groundwork:clean-code-engineer` when the change adds or reshapes code worth a readability pass;
-- the repository's own agents (`.claude/agents/`) whose description matches the changed areas or a high-risk class, and its `.claude/review/` rules, given to the lanes they concern;
-- the router of any installed plugin that covers the stack, for its lanes.
-
-Brief each with the PR, the commit checked, the changed files and the intent from step 1. A design finding is SHOULD-FIX or NOTE, never BLOCKER, unless the only fix would hide an error a caller needs. While the lanes run, make the lead's own pass: correctness, security, edge cases, missing tests, and the high-risk work no lane owns.
+Review it yourself against the intent from step 1: correctness, security, edge cases, missing tests, the design of the change, and the repository's `.claude/review/` rules where it has them. Spend the most care on the high-risk classes. A design finding is SHOULD-FIX or NOTE, never BLOCKER, unless the only fix would hide an error a caller needs. Spawn reviewer agents only when the user asks for them.
 
 ## 3. The list
 
 Write it before presenting: one file per pull request, in the format `flow:flow-conventions` gives (its table header is exactly `| # | Item | Threads | Kind | Holds at head? | Recommendation | My reply | Status | Link |`), shared with `flow:triage-review`. It goes at the one path `flow:flow-conventions` gives for the pull request; one with no planning folder still gets one, at `.planning/review/pr-<number>.md`.
 
-- Threads name each source as `review-pr (<lane>), file:line`.
+- Threads name each source as `review-pr, file:line`, or `review-pr (<agent>)` for a reviewer agent's finding.
 - From step 1: `mismatch` is a BLOCKER, `concern` a SHOULD-FIX, an accepted `unresolved` a question row for the author; `sound` behaviours fill the Confirmed sound line.
 - A finding that contradicts a recorded decision, the design or the slice's scope names the entry or line; the user decides whether it stands, and a change is recorded as a new decision.
 - **Recommendation** is yours; **My reply** is the text that would go on the pull request.

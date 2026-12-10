@@ -28,7 +28,7 @@ On recent Claude Code versions, one step also works:
 | :- | :- |
 | `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `describe-pr`, `visualize`, `groundwork-router` |
 | `ui` | `design-system` (a project's design system as a repo folder), `mockups`, `demo-walk` |
-| `flow` | `flow-conventions`, `shape-story`, `build-slice`, `review-pr`, `triage-review`, the `finding-verifier` agent and the `triage-findings` workflow |
+| `flow` | `flow-conventions`, `shape-story`, `build-slice`, `review-pr` and `triage-review` |
 
 ## Develop
 

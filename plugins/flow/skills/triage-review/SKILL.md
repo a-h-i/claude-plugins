@@ -18,16 +18,11 @@ The work's `design.md`, `decisions.md`, and the slice's `plan.md` when the pull 
 
 Get the review: `gh pr view` and the review threads when `gh` works, else the text the user gave. If neither is available, say what could not be read and ask for the comments; never invent findings.
 
-Then, in the first way available:
+Then, yourself:
 
-1. **Workflow tool:** run `flow:triage-findings` (if the name is unknown, `scriptPath: ${CLAUDE_PLUGIN_ROOT}/workflows/triage-findings.js`) with `{pr}` or `{findings}` (the review text). It collects, groups, verifies each group and orders the walkthrough.
-2. **Inline**, with the fields in `references/finding-fields.md`:
-   - Collect: split, grade, dedupe and group the comments yourself, or with one subagent for a large review.
-   - Verify: one `flow:finding-verifier` agent per group, all spawned in one message so they run in parallel, each given the item, the head commit and where the code is. Do this even for a review of one or two comments: the verdict is worth having from a reader who did not write the triage; only `simple-batch` NOTE nits skip it.
-   - Apply the premise rule: any `unverified` premise makes the verdict UNCERTAIN; a verifier that failed leaves its group unverified.
-   - Recommend: merge items one fix covers, list conflicting recommendations, order BLOCKER first, then what others depend on, then SHOULD-FIX, then NOTE.
-
-The verifier's smallest fix is a suggestion, not a decision.
+- **Collect:** split the comments into findings and grade each: BLOCKER for a bug, data loss, a security or authorization hole, a data-isolation or API-contract break; SHOULD-FIX for a likely problem or a clear convention violation; NOTE for a nit, style or something optional. Findings with one root cause or one fix are one item. Drop only feedback with no request, or a thread whose concern is visibly fixed at the head, and say which.
+- **Verify** each item against the code at the head: name the premises the claim rests on and settle each from the code, by running it, or mark it unverified. Any unverified premise makes the verdict UNCERTAIN.
+- **Recommend** the smallest fix that resolves each item, as a suggestion, not a decision. Merge items one fix covers; order BLOCKER first, then what others depend on, then SHOULD-FIX, then NOTE.
 
 ## 3. The list
 
@@ -40,7 +35,7 @@ Write it before presenting anything: one file per pull request, in the format `f
 
 ## 4. Decide with the user
 
-Present the open rows in walkthrough order, each with a recommendation; ask the verifier's question where it has one. Record each decision as `flow:flow-conventions` says; the row links to it.
+Present the open rows in walkthrough order, each with a recommendation; ask the open question where an item has one. Record each decision as `flow:flow-conventions` says; the row links to it.
 
 ## 5. Hand over
 
