@@ -28,7 +28,8 @@ On recent Claude Code versions, one step also works:
 
 `scripts/validate.sh` checks manifests, names, cross-references and routers;
 `scripts/test-validate.sh` checks the validator; `python3 -m unittest discover -s tests` tests the plugins' scripts. Each plugin's `evals/` holds
-`claude plugin eval` cases: `claude plugin eval plugins/<name> --trust-plugin --no-publish`.
+`claude plugin eval` cases: `scripts/eval.sh <name> --trust-plugin --no-publish` (a plugin with
+dependencies needs the script: `claude plugin eval` doesn't load one that declares any).
 
 ## License
 

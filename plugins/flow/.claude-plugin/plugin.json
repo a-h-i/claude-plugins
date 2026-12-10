@@ -1,0 +1,9 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "description": "From a problem to merged slices: shape the work, build it slice by slice, review a pull request and triage its review comments, with one planning folder per piece of work.",
+  "author": { "name": "Ahmed Ismail" },
+  "license": "GPL-3.0-only",
+  "keywords": ["planning", "slices", "review", "pull-request", "workflow"],
+  "dependencies": ["groundwork", "ui", "superpowers@claude-plugins-official"]
+}
