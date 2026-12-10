@@ -68,7 +68,7 @@ Any open BLOCKER makes the verdict "changes needed". Then put the open rows to t
 ## 5. After the decisions
 
 - **A teammate's pull request:** post only when the user asks, as one pending review with a comment per row at its `file:line`, from the My reply column, with the text shown to the user first. Mark the rows `replied`.
-- **The user's own pull request:** when the user says so, send each decided change to the session building it (the `build-slice` skill for a slice) as a reviewer's finding: the commit checked, `file:line`, what is wrong, the change wanted. Mark the row `done in <sha>` when its commit lands.
+- **The user's own pull request:** when the user says so, send each decided change to the session building it (`flow:build-slice` for a slice) as a reviewer's finding: the commit checked, `file:line`, what is wrong, the change wanted. Mark the row `done in <sha>` when its commit lands.
 
 ## Common mistakes
 

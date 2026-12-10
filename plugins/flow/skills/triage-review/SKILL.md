@@ -8,7 +8,7 @@ argument-hint: "<PR number, or the review text>"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults.
 
-Load `flow:flow-conventions` for the planning folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (the `build-slice` skill, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, leave the code alone, say why in one line and give the change request instead; edit only if the user then insists.
+Load `flow:flow-conventions` for the planning folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (`flow:build-slice`, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, leave the code alone, say why in one line and give the change request instead; edit only if the user then insists.
 
 ## 1. Read before judging
 
