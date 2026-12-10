@@ -9,6 +9,12 @@ The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.m
 
 Every fact about a piece of work has one home, so a later session or a compacted one finds it without re-deriving it. Once `design.md` exists, a decision costs two edits, its entry in `decisions.md` and the matching line in `design.md`.
 
+## How the flow skills fit
+
+`flow:shape-story` → `flow:build-slice` per slice → `flow:review-pr` on the draft, in a separate session → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-slice`. A bug or small request is shaped as one slice. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
+
+Review lanes are discovered per repository: always `groundwork:aposd-engineer` (and `groundwork:clean-code-engineer` where code is added or reshaped), then the repository's own agents in `.claude/agents/` that match the change, its `.claude/review/` rules, and the router of any installed plugin that covers the stack.
+
 ## The planning folder
 
 `.planning/<key>/`, one per piece of work. `<key>` is the tracker's item key when there is one, otherwise a short kebab-case slug of the goal. The folder is not committed: if `git check-ignore -q .planning` fails, add `.planning/` to `.git/info/exclude`, never to `.gitignore` unless the user asks.
