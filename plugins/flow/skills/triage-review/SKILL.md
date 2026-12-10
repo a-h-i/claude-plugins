@@ -31,7 +31,7 @@ The verifier's smallest fix is a suggestion, not a decision.
 
 ## 3. The list
 
-Write it before presenting anything: one file per pull request, in the format `flow:flow-conventions` gives, shared with the `review-pr` skill. It goes in the work's folder (`.planning/<key>/review/pr-<number>.md`, or under `slice-N/` for a slice); a pull request with no planning folder still gets one, at `.planning/review/pr-<number>.md`. Each group is a row; its verdict and evidence go in the row's section.
+Write it before presenting anything: one file per pull request, in the format `flow:flow-conventions` gives, shared with `flow:review-pr`. It goes in the work's folder (`.planning/<key>/review/pr-<number>.md`, or under `slice-N/` for a slice); a pull request with no planning folder still gets one, at `.planning/review/pr-<number>.md`. Each group is a row; its verdict and evidence go in the row's section.
 
 - A REFUTED item keeps its row: Kind question, the reply cites the evidence. A dropped item needs no row; mention it.
 - An UNCERTAIN item names the unverified premise and what would settle it. An unverified group gets a row with "Holds at head?" left open, to check by hand.

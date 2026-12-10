@@ -12,7 +12,7 @@ cp -r "$src" "$tmp/$name"
 rm -rf "$tmp/$name/evals/results"
 
 python3 - "$tmp/$name" "$root" "${AHI_PLUGIN_CACHE:-$HOME/.claude/plugins/cache}" <<'PY'
-import json, os, shutil, sys
+import json, os, re, shutil, sys
 dest, root, cache = sys.argv[1:4]
 mp = json.load(open(f"{root}/.claude-plugin/marketplace.json"))["name"]
 manifest = f"{dest}/.claude-plugin/plugin.json"
@@ -42,6 +42,17 @@ while queue:
             if os.path.exists(target): sys.exit(f"{kind}/{entry} from {path} clashes with one already in the copy")
             (shutil.copytree if os.path.isdir(f"{path}/{kind}/{entry}") else shutil.copy2)(f"{path}/{kind}/{entry}", target)
 json.dump(plugin, open(manifest, "w"), indent=2)
+
+# In the copy every merged skill and agent is <plugin>:<name>, so references to a dependency's prefix follow it.
+deps = {os.path.basename(os.path.dirname(p)) if os.path.dirname(p).startswith(cache) else os.path.basename(p) for p in seen}
+prefix = re.compile(r"(?<![\w/.-])(" + "|".join(map(re.escape, sorted(deps))) + r"):(?=[a-z])") if deps else None
+for dp, _, fns in os.walk(dest) if prefix else []:
+    for fn in fns:
+        if not fn.endswith((".md", ".js")) or "/evals" in dp: continue
+        f = os.path.join(dp, fn)
+        text = open(f, errors="replace").read()
+        new = prefix.sub(f"{plugin['name']}:", text)
+        if new != text: open(f, "w").write(new)
 PY
 
 args=("$@")
