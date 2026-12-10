@@ -1,0 +1,378 @@
+diff --git a/src/billing/api.py b/src/billing/api.py
+index 46d7b75..7ead707 100644
+--- a/src/billing/api.py
++++ b/src/billing/api.py
+@@ -2,10 +2,11 @@
+ 
+ from __future__ import annotations
+ 
+-from billing import events, invoices, pricing
+-from billing.errors import BadRequest
++from billing import accounts, events, invoices, pricing
++from billing.errors import BadRequest, Conflict, NotFound
+ from billing.events import EventType
+ from billing.models import Account, Subscription, SubscriptionStatus, User
++from billing.proration import prorate_change
+ from billing.routing import Request, Response, Router
+ from billing.store import Store
+ 
+@@ -24,6 +25,13 @@ def _field(body: dict, name: str) -> str:
+     return str(value)
+ 
+ 
++def _int_field(body: dict, name: str) -> int:
++    try:
++        return int(_field(body, name))
++    except ValueError:
++        raise BadRequest(f"{name} must be a number") from None
++
++
+ def _subscription_view(store: Store, subscription: Subscription) -> dict:
+     cancels_on = events.cancellation_date(store, subscription.id)
+     return {
+@@ -98,3 +106,60 @@ def close_account(store: Store, user: User, body: dict, account: Account) -> dic
+             data={"effective_on": subscription.period_end, "reason": "account closed"},
+         )
+     return {"cancelled": [subscription.id for subscription in closing]}
++
++
++@router.route("POST", "/plan-changes")
++def change_plan(store: Store, user: User, body: dict) -> dict:
++    """Move a subscription to another plan from today; the proration is billed at the next renewal."""
++    account = accounts.require_account_access(store, user, _int_field(body, "account_id"))
++    subscription = store.subscriptions.get(_int_field(body, "subscription_id"))
++    if subscription is None:
++        raise NotFound("no such subscription")
++    if subscription.status is SubscriptionStatus.ENDED:
++        raise Conflict("subscription has ended")
++    new_plan = pricing.get_plan(_field(body, "plan_code"))
++    if new_plan.code == subscription.plan_code:
++        raise Conflict(f"already on the {new_plan.name} plan")
++    proration = prorate_change(subscription, new_plan.code, store.now().date())
++    events.record(
++        store,
++        EventType.PLAN_CHANGED,
++        account_id=account.id,
++        subscription_id=subscription.id,
++        data={
++            "from_plan": subscription.plan_code,
++            "to_plan": new_plan.code,
++            "changed_on": proration.changed_on,
++            "credit_cents": proration.credit_cents,
++            "charge_cents": proration.charge_cents,
++        },
++    )
++    subscription.plan_code = new_plan.code
++    return {
++        **_subscription_view(store, subscription),
++        "proration": {
++            "credit_cents": proration.credit_cents,
++            "charge_cents": proration.charge_cents,
++            "net_cents": proration.net_cents,
++        },
++    }
++
++
++@router.route("POST", "/subscriptions/{subscription_id}/cancel", load="subscription")
++def cancel_subscription(store: Store, user: User, body: dict, subscription: Subscription) -> dict:
++    """Cancel at the end of the current period; the subscription stays active until then."""
++    if subscription.status is SubscriptionStatus.ENDED:
++        raise Conflict("subscription has ended")
++    if events.cancellation_date(store, subscription.id) is not None:
++        raise Conflict("subscription is already cancelled")
++    events.record(
++        store,
++        EventType.SUBSCRIPTION_CANCELLED,
++        account_id=subscription.account_id,
++        data={
++            "subscription_id": subscription.id,
++            "effective_on": subscription.period_end,
++            "reason": body.get("reason", ""),
++        },
++    )
++    return {"id": subscription.id, "status": str(subscription.status), "ends_on": subscription.period_end.isoformat()}
+diff --git a/src/billing/events.py b/src/billing/events.py
+index 58a289d..06ddc83 100644
+--- a/src/billing/events.py
++++ b/src/billing/events.py
+@@ -19,6 +19,7 @@ class EventType(StrEnum):
+     SUBSCRIPTION_CANCELLED = "subscription.cancelled"
+     SUBSCRIPTION_ENDED = "subscription.ended"
+     INVOICE_ISSUED = "invoice.issued"
++    PLAN_CHANGED = "subscription.plan_changed"
+ 
+ 
+ def record(
+@@ -55,3 +56,12 @@ def cancellation_date(store: Store, subscription_id: int) -> date | None:
+     if not cancellations:
+         return None
+     return cancellations[-1].data["effective_on"]
++
++
++def plan_changes(store: Store, subscription_id: int, start: date, end: date) -> list[Event]:
++    """The subscription's plan changes made from ``start`` up to, but not including, ``end``."""
++    return [
++        event
++        for event in for_subscription(store, subscription_id, EventType.PLAN_CHANGED)
++        if start <= event.at.date() < end
++    ]
+diff --git a/src/billing/invoices.py b/src/billing/invoices.py
+index a0106d6..67753bc 100644
+--- a/src/billing/invoices.py
++++ b/src/billing/invoices.py
+@@ -3,11 +3,12 @@
+ from __future__ import annotations
+ 
+ from calendar import monthrange
++from collections.abc import Sequence
+ from datetime import date
+ 
+ from billing import discounts, events, pricing, tax
+ from billing.events import EventType
+-from billing.models import Account, Invoice, InvoiceLine, Subscription, SubscriptionStatus
++from billing.models import Account, Event, Invoice, InvoiceLine, Subscription, SubscriptionStatus
+ from billing.store import Store
+ 
+ 
+@@ -17,8 +18,16 @@ def next_period_end(start: date) -> date:
+     return date(year, month, min(start.day, monthrange(year, month)[1]))
+ 
+ 
+-def issue_invoice(store: Store, account: Account, subscription: Subscription) -> Invoice:
+-    """Invoice the subscription's current period: the plan charge, less any coupon, plus tax."""
++def issue_invoice(
++    store: Store,
++    account: Account,
++    subscription: Subscription,
++    adjustments: Sequence[InvoiceLine] = (),
++) -> Invoice:
++    """Invoice the subscription's current period: the plan charge, less any coupon, plus tax.
++
++    ``adjustments`` are proration lines carried over from the previous period.
++    """
+     plan = pricing.get_plan(subscription.plan_code)
+     charge = plan.monthly_cents
+     discount = discounts.discount_cents(account.coupon_code, charge)
+@@ -27,7 +36,8 @@ def issue_invoice(store: Store, account: Account, subscription: Subscription) ->
+         InvoiceLine(
+             f"{plan.name} plan, {subscription.period_start:%d %b} to {subscription.period_end:%d %b %Y}",
+             charge,
+-        )
++        ),
++        *adjustments,
+     ]
+     invoice = Invoice(
+         id=store.next_id(),
+@@ -51,8 +61,21 @@ def issue_invoice(store: Store, account: Account, subscription: Subscription) ->
+     return invoice
+ 
+ 
++def adjustment_lines(changes: Sequence[Event]) -> list[InvoiceLine]:
++    """Invoice lines for the credit and the charge of each plan change."""
++    lines = []
++    for change in changes:
++        old = pricing.get_plan(change.data["from_plan"])
++        new = pricing.get_plan(change.data["to_plan"])
++        changed_on = change.data["changed_on"]
++        lines.append(InvoiceLine(f"Unused {old.name} plan from {changed_on:%d %b}", change.data["credit_cents"]))
++        lines.append(InvoiceLine(f"{new.name} plan from {changed_on:%d %b}", change.data["charge_cents"]))
++    return lines
++
++
+ def renew(store: Store, subscription: Subscription) -> Invoice:
+-    """Start the subscription's next period and invoice it."""
++    """Start the subscription's next period and invoice it, with the closing period's plan changes."""
++    changes = events.plan_changes(store, subscription.id, subscription.period_start, subscription.period_end)
+     subscription.period_start = subscription.period_end
+     subscription.period_end = next_period_end(subscription.period_start)
+     events.record(
+@@ -62,7 +85,8 @@ def renew(store: Store, subscription: Subscription) -> Invoice:
+         subscription_id=subscription.id,
+         data={"period_start": subscription.period_start},
+     )
+-    return issue_invoice(store, store.accounts[subscription.account_id], subscription)
++    account = store.accounts[subscription.account_id]
++    return issue_invoice(store, account, subscription, adjustment_lines(changes))
+ 
+ 
+ def run_renewals(store: Store, today: date) -> list[Invoice]:
+diff --git a/src/billing/proration.py b/src/billing/proration.py
+new file mode 100644
+index 0000000..ec8c33c
+--- /dev/null
++++ b/src/billing/proration.py
+@@ -0,0 +1,54 @@
++"""Proration of a plan change made part-way through a billing period."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from datetime import date
++from decimal import ROUND_HALF_EVEN, Decimal
++
++from billing import pricing
++from billing.errors import BadRequest
++from billing.models import Subscription
++
++
++@dataclass(frozen=True)
++class Proration:
++    """What a plan change adds to the next invoice, in cents: a credit (negative) and a charge."""
++
++    changed_on: date
++    remaining_days: int
++    period_days: int
++    credit_cents: int
++    charge_cents: int
++
++    @property
++    def net_cents(self) -> int:
++        return self.credit_cents + self.charge_cents
++
++
++def days_between(start: date, end: date) -> int:
++    """The number of billing days from ``start`` to ``end``, counting both."""
++    return (end - start).days + 1
++
++
++def prorate(amt: int, days: int, period_days: int) -> int:
++    """The part of a monthly amount that ``days`` of a ``period_days``-day period cost, in cents."""
++    share = Decimal(amt) * days / period_days
++    return int(share.quantize(Decimal(1), rounding=ROUND_HALF_EVEN))
++
++
++def prorate_change(subscription: Subscription, new_plan_code: str, changed_on: date) -> Proration:
++    """Prorate moving the subscription to another plan on ``changed_on``, which is billed on the new plan."""
++    if not subscription.period_start <= changed_on < subscription.period_end:
++        raise BadRequest("a plan change must fall in the current period")
++    old = pricing.get_plan(subscription.plan_code)
++    new = pricing.get_plan(new_plan_code)
++    period_days = days_between(subscription.period_start, subscription.period_end)
++    remaining = days_between(changed_on, subscription.period_end)
++    return Proration(
++        changed_on=changed_on,
++        remaining_days=remaining,
++        period_days=period_days,
++        credit_cents=-prorate(old.monthly_cents, remaining, period_days),
++        charge_cents=prorate(new.monthly_cents, remaining, period_days),
++    )
+diff --git a/tests/test_plan_changes.py b/tests/test_plan_changes.py
+new file mode 100644
+index 0000000..b8f3751
+--- /dev/null
++++ b/tests/test_plan_changes.py
+@@ -0,0 +1,66 @@
++from datetime import date
++
++from billing import events, invoices
++from billing.events import EventType
++from support import call, subscribe, world
++
++
++def change(w, token, account, subscription_id, plan_code, key=None):
++    body = {"account_id": account.id, "subscription_id": subscription_id, "plan_code": plan_code}
++    return call(w, "POST", "/plan-changes", token, body, key=key)
++
++
++def test_change_plan_records_proration():
++    w = world()
++    created = subscribe(w, "tok-alice", w.alice_account, "basic")
++    response = change(w, "tok-alice", w.alice_account, created["id"], "team")
++    assert response.status == 200, response.body
++    assert response.body["plan"] == "team"
++    assert response.body["proration"] == {"credit_cents": -1900, "charge_cents": 4900, "net_cents": 3000}
++    assert len(events.for_subscription(w.store, created["id"], EventType.PLAN_CHANGED)) == 1
++
++
++def test_change_to_same_plan_is_a_conflict():
++    w = world()
++    created = subscribe(w, "tok-alice", w.alice_account, "team")
++    assert change(w, "tok-alice", w.alice_account, created["id"], "team").status == 409
++
++
++def test_change_needs_access_to_the_account():
++    w = world()
++    created = subscribe(w, "tok-alice", w.alice_account)
++    assert change(w, "tok-bob", w.alice_account, created["id"], "team").status == 403
++
++
++def test_renewal_bills_the_plan_change():
++    w = world()
++    created = subscribe(w, "tok-bob", w.bob_account, "basic")
++    change(w, "tok-bob", w.bob_account, created["id"], "team")
++    [invoice] = invoices.run_renewals(w.store, date(2026, 4, 1))
++    assert [line.amount_cents for line in invoice.lines] == [4900, -1900, 4900]
++    assert invoice.total_cents == 7900
++
++
++def test_plan_change_is_billed_once():
++    w = world()
++    created = subscribe(w, "tok-bob", w.bob_account, "basic")
++    change(w, "tok-bob", w.bob_account, created["id"], "team")
++    invoices.run_renewals(w.store, date(2026, 4, 1))
++    [invoice] = invoices.run_renewals(w.store, date(2026, 5, 1))
++    assert [line.amount_cents for line in invoice.lines] == [4900]
++
++
++def test_cancel_ends_at_period_end():
++    w = world()
++    created = subscribe(w, "tok-alice", w.alice_account)
++    response = call(w, "POST", f"/subscriptions/{created['id']}/cancel", "tok-alice", {"reason": "too expensive"})
++    assert response.status == 200, response.body
++    assert response.body == {"id": created["id"], "status": "active", "ends_on": "2026-04-01"}
++    cancelled = [e for e in events.for_account(w.store, w.alice_account.id) if e.type == EventType.SUBSCRIPTION_CANCELLED]
++    assert len(cancelled) == 1
++
++
++def test_cancel_other_customers_subscription_is_forbidden():
++    w = world()
++    created = subscribe(w, "tok-alice", w.alice_account)
++    assert call(w, "POST", f"/subscriptions/{created['id']}/cancel", "tok-bob").status == 403
+diff --git a/tests/test_proration.py b/tests/test_proration.py
+new file mode 100644
+index 0000000..e903e6b
+--- /dev/null
++++ b/tests/test_proration.py
+@@ -0,0 +1,42 @@
++from datetime import date
++
++from billing.errors import BadRequest
++from billing.models import Subscription
++from billing.proration import prorate, prorate_change
++
++
++def march(plan_code: str = "basic") -> Subscription:
++    return Subscription(1, 1, plan_code, date(2026, 3, 1), date(2026, 4, 1))
++
++
++def test_prorate_share_of_a_month():
++    assert prorate(4900, 15, 30) == 2450
++    assert prorate(1900, 0, 30) == 0
++    assert prorate(0, 10, 30) == 0
++
++
++def test_prorate_ties_round_to_even():
++    assert prorate(25, 1, 2) == 12
++    assert prorate(75, 1, 2) == 38
++    assert prorate(-25, 1, 2) == -12
++
++
++def test_change_on_first_day_swaps_the_whole_period():
++    proration = prorate_change(march("basic"), "team", date(2026, 3, 1))
++    assert proration.credit_cents == -1900
++    assert proration.charge_cents == 4900
++    assert proration.net_cents == 3000
++
++
++def test_downgrade_nets_a_credit():
++    proration = prorate_change(march("business"), "basic", date(2026, 3, 1))
++    assert proration.net_cents == -11000
++
++
++def test_change_outside_the_period_is_rejected():
++    for day in (date(2026, 2, 28), date(2026, 4, 1)):
++        try:
++            prorate_change(march(), "team", day)
++        except BadRequest:
++            continue
++        raise AssertionError(f"expected BadRequest for {day}")
