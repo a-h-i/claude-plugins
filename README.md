@@ -8,14 +8,16 @@ rules, and to the repository's.
 ## Install
 
 ```
+/plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add a-h-i/claude-plugins
 /plugin install groundwork@ahi
 /plugin install ui@ahi
 /plugin install flow@ahi
 ```
 
-`flow` depends on `groundwork`, `ui` and `superpowers` (from `claude-plugins-official`), which
-install with it.
+`flow` depends on `groundwork`, `ui` and `superpowers`. `groundwork` and `ui` install with it;
+`superpowers` installs with it only when the `claude-plugins-official` marketplace is added, and
+`flow` does not load without it.
 
 On recent Claude Code versions, one step also works:
 `/plugin install groundwork --marketplace a-h-i/claude-plugins`.
