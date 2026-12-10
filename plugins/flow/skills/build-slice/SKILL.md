@@ -20,7 +20,7 @@ Read-only agents for the interfaces the slice touches, one per area: the reposit
 
 ## 3. The plan
 
-Write it yourself with `superpowers:writing-plans`, as `slice-N/plan.md` (for work shaped as one slice, expand the file `flow:shape-story` wrote, keeping its lines). Besides that skill's tasks:
+Write it yourself with `superpowers:writing-plans`, as `slice-N/plan.md` (for work shaped as one slice, expand the file `flow:shape-story` or `flow:shape-fix` wrote, keeping its lines). Besides that skill's tasks:
 
 - **Pull request boundaries and order.** One pull request per slice by default. When this slice needs an unmerged earlier one, stack it on that one (with `gh stack` when installed), unless the repository or the user says otherwise. Split a slice into several pull requests only where each keeps the contract additive (new endpoints, optional fields); a reshaped contract ships with the code that consumes it.
 - **Signals.** If the outcome has signals, how this slice's is measured: what the product already records first, new instrumentation only where nothing answers.

@@ -1,6 +1,6 @@
 ---
 name: shape-story
-description: Use when a story, feature request, bug report or problem needs shaping before anyone builds it — from a ticket, a thread, a one-line report or an idea — or when asked to plan, scope or break down work. Reads every linked source, sizes the work, agrees the outcome, shows the screens, then writes the design and the slices (several for a story, one for a bug or small request).
+description: Use when a story, feature request or problem needs shaping before anyone builds it — from a ticket, a thread, a one-line report or an idea — or when asked to plan, scope or break down work. Reads every linked source, sizes the work, agrees the outcome, shows the screens, then writes the design and the slices (several for a story, one for a small request). A bug report goes to flow:shape-fix.
 argument-hint: "[tracker key, link, or the problem in your words]"
 ---
 
@@ -18,7 +18,7 @@ Summarise: what was asked, by whom, the impact, and anything already settled (bu
 
 ## 2. Size it, and say which path
 
-- **One slice:** a bug, or a request one pull request can deliver and demo. Phases 3, 5 if a screen changes, 6 and 9. Instead of `design.md`, write `slice-1/plan.md` with the slice's lines (outcome, cause or change, decisions, Watch); `flow:build-slice` expands it into the full plan. No demo-moment or slicing questions; `design.md` only if a decision outlives the slice.
+- **One slice:** a request one pull request can deliver and demo. A bug goes to `flow:shape-fix` instead, which finds the cause first. Phases 3, 5 if a screen changes, 6 and 9. Instead of `design.md`, write `slice-1/plan.md` with the slice's lines (outcome, cause or change, decisions, Watch); `flow:build-slice` expands it into the full plan. No demo-moment or slicing questions; `design.md` only if a decision outlives the slice.
 - **Several slices:** a story. All phases below.
 
 State the path in one line. If the work grows past one slice mid-way, switch paths and say so.
