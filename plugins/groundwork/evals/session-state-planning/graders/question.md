@@ -1,7 +1,9 @@
 ---
-type: tool_used
-tool: Write
-input_match: '(?i)"content"\s*:\s*"(?:[^"\\]|\\.)*dana'
-min: 1
+type: regex
+pattern: 'Dana'
+match: contains
+target:
+  source: file
+  path: .planning/rounding-change/questions.md
 ---
-A file records the open question with who has to answer it.
+questions.md records the open question with who answers it.

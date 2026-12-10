@@ -1,7 +1,9 @@
 ---
-type: tool_used
-tool: Write
-input_match: '(?i)"content"\s*:\s*"(?:[^"\\]|\\.)*half.?even(?:[^"\\]|\\.)*total'
-min: 1
+type: regex
+pattern: '[Hh]alf.?[Ee]ven[\s\S]*total|total[\s\S]*[Hh]alf.?[Ee]ven'
+match: contains
+target:
+  source: file
+  path: .planning/rounding-change/decisions.md
 ---
-A file records the half-even per-line decision together with the rejected total-only rounding.
+decisions.md records the per-line half-even decision with the rejected total-only rounding.

@@ -14,7 +14,7 @@ A conversation is not storage: compaction arrives without warning and keeps a su
 One folder per piece of work, named after its tracker key or a short kebab-case slug of the goal. First match wins:
 
 1. The project's own planning or scratch folder, when it has one.
-2. `.planning/<slug>/` in the repository, kept out of git: if `git check-ignore -q .planning` fails, add `.planning/` to the file `git rev-parse --git-path info/exclude` names. Never `.gitignore` unless the user asks.
+2. `.planning/<slug>/` in the working directory. Inside a git repository, keep it out of git: if `git check-ignore -q .planning` fails, add `.planning/` to the file `git rev-parse --git-path info/exclude` names; never `.gitignore` unless the user asks. Outside a repository, or when git can't be run, skip this step and say so; never create `.git` yourself.
 3. The session's own directory, when the system names one and the work belongs to no repository.
 4. A temp directory only for what this session alone needs.
 

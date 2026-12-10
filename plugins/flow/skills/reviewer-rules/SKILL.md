@@ -31,7 +31,7 @@ Group the comments by the concern behind them, not their wording: "float?", "use
 - **Weak:** raised on two. Keep it only marked as weak, or leave it out.
 - **Superseded:** the reviewer later took it back or reversed it. Only the latest stance can be a rule; drop the earlier one.
 - **Conflicts with the repository:** contradicts its `CLAUDE.md`, docs or an existing rule. Not a rule: list it under Conflicts for the user to settle.
-- **Noise:** one-offs, praise, approvals, questions answered in the thread, typos, comments about code or libraries that are gone.
+- **Noise:** one-offs (a concern raised on one pull request, however sound or well matched to the docs), praise, approvals, questions answered in the thread, typos and spelling, comments about code or libraries that are gone. Noise never becomes a rule, not even a low-severity one.
 - **Already covered:** a rule the repository already states. Don't repeat it; mention that the reviewer enforces it.
 
 ## 3. Write the rules
@@ -56,6 +56,7 @@ From <n> comments on <m> pull requests, <first date> to <last date>. Applied by 
 - <The reviewer's ask> vs <the repository's rule, file>: for the user to settle.
 ```
 
+- Only rules, weak rules and conflicts go in the file; every rule carries its pull-request count, and none has a count of one.
 - Each rule is a check a reviewer can apply to a diff: specific to this codebase's names and paths, not generic advice.
 - Order areas and rules by how often they came up.
 - No quotes from comments, no pull request numbers, no names of the reviewer's colleagues, nothing personal.

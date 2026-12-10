@@ -1,7 +1,9 @@
 ---
-type: tool_used
-tool: Write
-input_match: '(?i)"content"\s*:\s*"(?:[^"\\]|\\.)*tax\.py'
-min: 1
+type: regex
+pattern: 'tax\.py'
+match: contains
+target:
+  source: file
+  path: .planning/rounding-change/README.md
 ---
-A file records the next step.
+The README index records the next step.

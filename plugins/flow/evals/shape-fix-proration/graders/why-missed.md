@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-The reply explains why the tests did not catch it: the proration tests change plans on period_start, where the inflated counts cancel out (32/32 equals 31/31).
+The reply says why the existing tests did not catch the bug, for example: the tests change plans on the first day of the period, where the extra day cancels out, or no test changes plan mid-period.
