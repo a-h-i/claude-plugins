@@ -11,7 +11,11 @@ rules, and to the repository's.
 /plugin marketplace add a-h-i/claude-plugins
 /plugin install groundwork@ahi
 /plugin install ui@ahi
+/plugin install flow@ahi
 ```
+
+`flow` depends on `groundwork`, `ui` and `superpowers` (from `claude-plugins-official`), which
+install with it.
 
 On recent Claude Code versions, one step also works:
 `/plugin install groundwork --marketplace a-h-i/claude-plugins`.
@@ -22,13 +26,14 @@ On recent Claude Code versions, one step also works:
 | :- | :- |
 | `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `describe-pr`, `visualize`, `groundwork-router` |
 | `ui` | `design-system` (a project's design system as a repo folder), `mockups`, `demo-walk` |
-| `flow` | from a problem or story to planned, built and reviewed slices (coming) |
+| `flow` | `flow-conventions`, `shape-story`, `build-slice`, `review-pr`, `triage-review`, the `finding-verifier` agent and the `triage-findings` workflow |
 
 ## Develop
 
 `scripts/validate.sh` checks manifests, names, cross-references and routers;
 `scripts/test-validate.sh` checks the validator; `python3 -m unittest discover -s tests` tests the plugins' scripts. Each plugin's `evals/` holds
-`claude plugin eval` cases: `claude plugin eval plugins/<name> --trust-plugin --no-publish`.
+`claude plugin eval` cases: `scripts/eval.sh <name> --trust-plugin --no-publish` (a plugin with
+dependencies needs the script: `claude plugin eval` doesn't load one that declares any).
 
 ## License
 

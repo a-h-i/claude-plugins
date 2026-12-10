@@ -3,7 +3,9 @@
 ## Measure the running app
 
 Needs a browser tool (Claude in Chrome or Playwright MCP) and the app running (the repo's own run
-skill, else the built-in `run` skill, else ask). The user signs in first.
+skill, else the built-in `run` skill, else ask). The user signs in first. `<scratch>` below is the
+work's planning folder if there is one, else the session's scratchpad; probe output never goes in
+the design system.
 
 1. Seed routes from the app's router or navigation; on each page, collect same-origin links to find
    more. Keep one screen per distinct page type, not one per record.
