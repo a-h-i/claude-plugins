@@ -1,0 +1,9 @@
+[project]
+name = "billing"
+version = "0.9.0"
+description = "Subscription billing service"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
