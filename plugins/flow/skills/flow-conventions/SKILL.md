@@ -87,7 +87,7 @@ Confirmed sound: <what a review checked and found right>; …
 - **One row per root cause.** When several reviewers or lanes raise the same thing, it is one row listing every thread.
 - **Item** opens with the severity (BLOCKER, SHOULD-FIX or NOTE) when the row comes from a review of the code; its section holds the finding in `groundwork:subagent-team`'s format.
 - **Kind:** a *question* gets an answer, not a change, unless the user decides otherwise; a *change* wants different code; *out of scope* gets a reply saying where it is handled, and a separable problem becomes a follow-up in the README, filed in the tracker only after asking.
-- **Holds at head?** is checked against the pull request's head commit.
+- **Holds at head?** is checked against the pull request's head commit: CONFIRMED, REFUTED, or UNCERTAIN with the premise nobody could check.
 - A reply that pushes back on a done or answered row reopens it; its earlier status and reply stay visible.
 - A post to the pull request (a reply, a review) is shown to the user first and sent only after a yes, citing the commit when it answers a change.
 
