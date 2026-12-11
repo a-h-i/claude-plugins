@@ -15,6 +15,8 @@ work can need several rows.
 | judge or write code by Clean Code rules: names, function shape, SOLID, YAGNI, DRY vs WET | `groundwork:principles` | `groundwork:clean-code-engineer` |
 | spawn, brief, name or resume subagents; set their models and findings format | `groundwork:subagent-team` | none |
 | a pull request description from commits or a PR | `groundwork:describe-pr` | none |
+| keep a long piece of work's decisions, questions, progress and findings in files; resume it | `groundwork:session-state` | none |
+| turn a problem found along the way into a follow-up ticket | `groundwork:follow-up-ticket` | none |
 | explain a flow, pipeline, layered architecture or interacting components as a picture | `groundwork:visualize` | none |
 
 Both agents preload `groundwork:principles`, so a spawn prompt never repeats it. A skill with no

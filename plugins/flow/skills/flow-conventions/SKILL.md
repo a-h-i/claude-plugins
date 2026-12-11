@@ -7,13 +7,13 @@ description: Use when starting, resuming or recording a piece of work in its pla
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults. A repository with its own planning layout keeps it; these conventions fill what it leaves open.
 
-Every fact about a piece of work has one home, so a later session or a compacted one finds it without re-deriving it. Once `design.md` exists, a decision costs two edits, its entry in `decisions.md` and the matching line in `design.md`.
+This is `groundwork:session-state`'s layout for flow work. Every fact about a piece of work has one home, so a later session or a compacted one finds it without re-deriving it. Once `design.md` exists, a decision costs two edits, its entry in `decisions.md` and the matching line in `design.md`.
 
 ## How the flow skills fit
 
-`flow:shape-story` → `flow:build-slice` per slice → `flow:review-pr` on the draft, in a separate session → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-slice`. A bug or small request is shaped as one slice. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
+`flow:shape-story` → `flow:build-slice` per slice → `flow:review-pr` on the draft, in a separate session → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-slice`. A small request is shaped as one slice; a bug is shaped by `flow:shape-fix`, also as one slice. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
 
-Review lanes are discovered per repository: always `groundwork:aposd-engineer` (and `groundwork:clean-code-engineer` where code is added or reshaped), then the repository's own agents in `.claude/agents/` that match the change, its `.claude/review/` rules, and the router of any installed plugin that covers the stack.
+Review lanes are discovered per repository: always `groundwork:aposd-engineer` (and `groundwork:clean-code-engineer` where code is added or reshaped), then the repository's own agents in `.claude/agents/` that match the change, its `.claude/review/` rules (a reviewer's own, from `flow:reviewer-rules`), and the router of any installed plugin that covers the stack.
 
 ## The planning folder
 
@@ -86,7 +86,7 @@ Confirmed sound: <what a review checked and found right>; …
 
 - **One row per root cause.** When several reviewers or lanes raise the same thing, it is one row listing every thread.
 - **Item** opens with the severity (BLOCKER, SHOULD-FIX or NOTE) when the row comes from a review of the code; its section holds the finding in `groundwork:subagent-team`'s format.
-- **Kind:** a *question* gets an answer, not a change, unless the user decides otherwise; a *change* wants different code; *out of scope* gets a reply saying where it is handled, and a separable problem becomes a follow-up in the README, filed in the tracker only after asking.
+- **Kind:** a *question* gets an answer, not a change, unless the user decides otherwise; a *change* wants different code; *out of scope* gets a reply saying where it is handled, and a separable problem becomes a follow-up in the README, written with `groundwork:follow-up-ticket` and filed in the tracker only after asking.
 - **Holds at head?** is checked against the pull request's head commit: CONFIRMED, REFUTED, or UNCERTAIN with the premise nobody could check.
 - A reply that pushes back on a done or answered row reopens it; its earlier status and reply stay visible.
 - A post to the pull request (a reply, a review) is shown to the user first and sent only after a yes, citing the commit when it answers a change.

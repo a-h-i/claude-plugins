@@ -8,7 +8,7 @@
     {
       "name": "groundwork",
       "source": "./plugins/groundwork",
-      "description": "principles, subagent-team, describe-pr, visualize, groundwork-router; aposd-engineer and clean-code-engineer agents",
+      "description": "principles, subagent-team, session-state, follow-up-ticket, describe-pr, visualize, groundwork-router; aposd-engineer and clean-code-engineer agents",
       "category": "development"
     },
     {
@@ -20,7 +20,7 @@
     {
       "name": "flow",
       "source": "./plugins/flow",
-      "description": "flow-conventions, shape-story, build-slice, review-pr, triage-review",
+      "description": "flow-conventions, shape-story, shape-fix, build-slice, review-pr, triage-review, reviewer-rules",
       "category": "development"
     }
   ],
