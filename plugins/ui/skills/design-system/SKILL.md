@@ -37,11 +37,13 @@ another path (on a client's repo, often the gitignored planning folder). Its for
 Small first, grown as screens need it; never a blocking piece of work.
 
 1. Ask what the product is, who uses it, and any colors, logo or sites it should feel like.
-2. Offer two or three directions, each a name, a one-line feel, a palette (primary, neutral,
-   one status set), a font pair, a radius and a spacing step. Recommend one and say why.
-3. On the user's pick, write the folder in the `references/format.md` format with only those
-   tokens (every group present, empty ones included) and the components the first mockup needs
-   (button, input, card, page shell). Brand identity is the `README.md`'s `## Brand` section.
+2. Offer two or three directions, each a name, a one-line feel, a palette (one accent, neutral
+   surfaces, a status set), display and body fonts, a radius and a spacing step. Recommend one
+   and say why.
+3. On the user's pick, write the brand kit's first pass (`references/brand-kit.md`), then the
+   design-system folder from it in the `references/format.md` format: its tokens (every group
+   present, empty ones included) and the components the first mockup needs (button, input,
+   card, page shell).
 4. Each later mockup or screen that needs a token or component adds it here, with its `usage`
    note; show the user what was added.
 
