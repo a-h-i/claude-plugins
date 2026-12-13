@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use before mockups, prototypes or UI work in a product that has no design system yet, or whose design system may have drifted from the code — to make one or reuse one, so mockups and code share one theme — and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. The design system is a folder in the repo (default `design-system/`).
+description: Use before mockups, prototypes or UI work in a product that has no design system yet (including a new product with no UI or brand identity), or whose design system may have drifted from the code — to make, start or reuse one, so mockups and code share one theme — and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. The design system is a folder in the repo (default `design-system/`).
 ---
 
 # Design system
@@ -30,6 +30,22 @@ another path (on a client's repo, often the gitignored planning folder). Its for
    - **reuse** one that exists elsewhere (another path, a published page, a design file): bring it
      into the folder format;
    - **skip**: mockups build from the code's own CSS and say so.
+4. Not found and no UI code to take it from (a new product) → **start one**, below.
+
+## Start one
+
+Small first, grown as screens need it; never a blocking piece of work.
+
+1. Ask what the product is, who uses it, and any colors, logo or sites it should feel like.
+2. Offer two or three directions, each a name, a one-line feel, a palette (one accent, neutral
+   surfaces, a status set), display and body fonts, a radius and a spacing step. Recommend one
+   and say why.
+3. On the user's pick, write the brand kit's first pass (`references/brand-kit.md`), then the
+   design-system folder from it in the `references/format.md` format: its tokens (every group
+   present, empty ones included) and the components the first mockup needs (button, input,
+   card, page shell).
+4. Each later mockup or screen that needs a token or component adds it here, with its `usage`
+   note; show the user what was added.
 
 ## Make or refresh
 

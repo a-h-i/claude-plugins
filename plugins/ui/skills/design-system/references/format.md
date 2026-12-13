@@ -7,7 +7,7 @@ contract between `design-system`, which writes it, and `mockups`, which builds p
 | :- | :- |
 | `design-system.json` | The index: `name`, `prefix` (the class prefix, e.g. `ds`), `sources` (theme and style files read), `lastChange` |
 | `tokens.json` | Color, spacing, radius, shadow, layout and type tokens, each with a `usage` note |
-| `README.md` | The rules: layout patterns, when to use which component, a `## Screens` pointer, `## Known gaps` |
+| `README.md` | A `## Brand` section first when the system was started from nothing (one line and a pointer to the brand kit, `references/brand-kit.md`), then the rules: layout patterns, when to use which component, a `## Screens` pointer, `## Known gaps` |
 | `screens.md` | One entry per screen: name, route, where it sits, what it shows, its shot |
 | `components/<Name>/README.md` | One component: when to use it, its variants, its rules |
 | `components/<Name>/preview.html` | A live preview of the component using `bundle.css` |

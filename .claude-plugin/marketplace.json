@@ -14,7 +14,7 @@
     {
       "name": "ui",
       "source": "./plugins/ui",
-      "description": "design-system, mockups, demo-walk",
+      "description": "design-system, mockups, implement-prototype, demo-walk",
       "category": "development"
     },
     {
