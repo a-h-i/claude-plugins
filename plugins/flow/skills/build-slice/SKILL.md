@@ -8,7 +8,7 @@ argument-hint: "<key> <slice number>"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults. A repository rule about branches, pull requests or stacking wins over anything below.
 
-Load `flow:flow-conventions` and `groundwork:subagent-team`. Work from the slice's lines in `design.md` (Demo, Brings, Watch, Mock, Signal), or from `slice-1/plan.md` for work shaped as one slice.
+Load `flow:flow-conventions`, `groundwork:subagent-team` and `groundwork:code-conventions` (pass it to implementers and reviewers too). Work from the slice's lines in `design.md` (Demo, Brings, Watch, Mock, Signal), or from `slice-1/plan.md` for work shaped as one slice.
 
 ## 1. Before building
 

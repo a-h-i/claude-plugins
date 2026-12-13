@@ -1,0 +1,22 @@
+---
+name: code-conventions
+description: Use when writing, planning or reviewing a feature's code in any language — before implementing a task, when a complexity check fails, when deciding whether to extract a shared helper, when adding validation, a metric or a log line.
+---
+
+# Code conventions
+
+The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+prompt, then this plugin. For splits, merges and abstractions, `groundwork:principles` holds the
+reasoning.
+
+- **Complexity limits are guides.** Don't split code only to meet a number (CCN 10, a line
+  count); split when the result reads better: a named concept, reuse, a testable unit.
+- **Not everything is shared.** Two or three callers doing a similar small read or trigger each
+  write their own; a helper only when it hides real logic.
+- **Validation on both sides.** The backend is the authority; the frontend runs the same rules
+  live. That duplication is intended.
+- **Metric labels are typed.** Every fixed set of label values is an enum beside its metric (a
+  `StrEnum` in Python, a string union or enum in TypeScript), and recording helpers take that
+  type, never a bare string. Open-set labels (HTTP status, endpoint) stay strings.
+- **Log levels follow volume.** Per item, or per collection on every pass: debug. Rare lifecycle
+  events: info. Actionable faults: error. Counts go in metrics, not logs.
