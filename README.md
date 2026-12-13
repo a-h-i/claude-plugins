@@ -27,7 +27,7 @@ On recent Claude Code versions, one step also works:
 | Plugin | What it gives you |
 | :- | :- |
 | `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `orca-workers` (nesting limits and cleanup for Orca workers), `session-state` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `visualize`, `groundwork-router` |
-| `ui` | `design-system` (a project's design system as a repo folder), `mockups`, `demo-walk` |
+| `ui` | `design-system` (a project's design system as a repo folder, or a small start with a brand for a new product), `mockups`, `implement-prototype` (code from a prototype on the product's theme), `demo-walk` |
 | `flow` | `flow-conventions`, `shape-story`, `shape-fix` (a bug from report to root cause to plan), `build-slice`, `review-pr`, `triage-review` and `reviewer-rules` (a reviewer's past comments as repository review rules) |
 
 ## Develop
