@@ -1,8 +1,8 @@
 {
   "name": "groundwork",
-  "version": "0.2.0",
-  "description": "Engineering principles as grounding, two reviewer agents (A Philosophy of Software Design and Clean Code), rules for briefing and running subagent teams, session state kept in files, problem-only follow-up tickets, visual explanations of flows and architectures, visual pull request descriptions, and a router between them.",
+  "version": "0.3.0",
+  "description": "Engineering principles as grounding, two reviewer agents (A Philosophy of Software Design and Clean Code), rules for briefing and running subagent teams and Orca workers, session state kept in files, problem-only follow-up tickets, visual explanations of flows and architectures, visual pull request descriptions, and a router between them.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",
-  "keywords": ["principles", "design", "review", "subagents", "pull-request"]
+  "keywords": ["principles", "design", "review", "subagents", "orca", "pull-request"]
 }
