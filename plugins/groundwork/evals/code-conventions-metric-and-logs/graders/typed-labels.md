@@ -1,6 +1,7 @@
 ---
 type: llm
 weight: 1
+focus: { source: file, path: src/metrics.ts }
 ---
 
-The fixed result values (success, failed, skipped) are a TypeScript enum or string union defined beside the counter in src/metrics.ts, and the recording call or helper takes that type rather than a bare string.
+The result values success, failed and skipped are a TypeScript enum or string-literal union defined in this file beside the `ordersSynced` counter, and any recording helper here takes that type rather than a bare `string`.
