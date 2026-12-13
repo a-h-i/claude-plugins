@@ -1,6 +1,6 @@
 ---
 name: principles
-description: Use when judging or shaping a design, a refactor, a split or merge of code, a new abstraction, layer or extension point, or a review for complexity — including when someone proposes splitting code "to keep it simple" or adding a seam "for later". Not for routine edits such as renames or formatting.
+description: Use when judging or shaping a design, a refactor, a split or merge of code, a new abstraction, layer or extension point, an abstraction that has grown flags or no longer fits, whether to extract duplicated code or build options "we will need", or a review for complexity — including when someone proposes splitting code "to keep it simple" or adding a seam "for later". Not for routine edits such as renames or formatting.
 ---
 
 # Principles
@@ -39,6 +39,22 @@ matter here, and how they bear on each other in a larger system.
   decision stays even with one implementation. A factory or strategy with one strategy goes.
 - **DRY serves information hiding.** Merge duplicated knowledge so one module owns it; merging
   code that only looks alike couples parts that should change apart.
+
+## Abstractions over time
+
+Expect change, most of all in a young project: requirements move, and today's guess about what
+varies is usually wrong. Optimise for code that is cheap to change, not for code that never repeats.
+
+- **Avoid hasty abstractions.** Duplication is far cheaper than the wrong abstraction. Two copies
+  stay copies; the third is the cue to look, not a licence to extract. Extract only when the
+  copies hold the same knowledge and change for the same reason, and the shape is clear from the
+  real uses, not guessed.
+- **Watch for a wrong abstraction's signs:** a flag or parameter added per new caller, branches on
+  who is calling, callers working around it, a change that has to touch every user anyway.
+- **Sunk cost is no reason to keep one.** What it took to build, or how many callers it has,
+  doesn't justify it; what it costs the next change does.
+- **Undo it by inlining.** Copy the abstraction back into each caller, delete what that caller
+  doesn't use, run the tests, and let a new abstraction emerge from what is left, if one does.
 
 ## In practice
 
