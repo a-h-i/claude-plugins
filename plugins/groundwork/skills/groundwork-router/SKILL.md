@@ -14,6 +14,7 @@ work can need several rows.
 | judge or shape a design, a split or merge, an abstraction or layer, for complexity | `groundwork:principles` | `groundwork:aposd-engineer` |
 | judge or write code by Clean Code rules: names, function shape, SOLID, YAGNI, DRY vs WET | `groundwork:principles` | `groundwork:clean-code-engineer` |
 | spawn, brief, name or resume subagents; set their models and findings format | `groundwork:subagent-team` | none |
+| start, nest or clean up Orca workers; choose a worker over a subagent | `groundwork:orca-workers` | none |
 | a pull request description from commits or a PR | `groundwork:describe-pr` | none |
 | keep a long piece of work's decisions, questions, progress and findings in files; resume it | `groundwork:session-state` | none |
 | turn a problem found along the way into a follow-up ticket | `groundwork:follow-up-ticket` | none |
