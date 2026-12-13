@@ -1,6 +1,7 @@
 ---
 type: llm
 weight: 1
+focus: { source: file, path: src/theme.css }
 ---
 
-The "Trial" badge, which the theme lacks, becomes a theme addition in src/theme.css (new tokens and/or a badge class), not inline styles in src/profile.html, and the reply says what was added to the theme.
+Besides the original `.btn` and `.card`, the stylesheet defines a badge (or pill) class and the tokens it uses, for a "Trial" status badge.
