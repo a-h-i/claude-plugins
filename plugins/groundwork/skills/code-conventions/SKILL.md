@@ -13,6 +13,8 @@ reasoning.
   count); split when the result reads better: a named concept, reuse, a testable unit.
 - **Not everything is shared.** Two or three callers doing a similar small read or trigger each
   write their own; a helper only when it hides real logic.
+- **A refactor changes no behaviour.** Tests pass before and after; a test changes only when its
+  subject moved. Refactor commits stay apart from behaviour changes, the refactor first.
 - **Validation on both sides.** The backend is the authority; the frontend always runs the same
   rules live. That duplication is intended.
 - **Validation feedback helps the user fix it.** Each error sits beside its field, says what is
