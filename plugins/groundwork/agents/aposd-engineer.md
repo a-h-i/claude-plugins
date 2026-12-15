@@ -3,6 +3,7 @@ name: aposd-engineer
 description: Use when you want work done or judged through the A Philosophy of Software Design lens - deep modules, information hiding, defining errors out of existence, pulling complexity downward, strategic over tactical programming, and its red flags. It can plan, design, implement, refactor or review; the task and its scope come from the prompt it is given.
 skills:
   - groundwork:principles
+  - groundwork:subagent-report
 color: cyan
 ---
 
