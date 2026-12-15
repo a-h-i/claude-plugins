@@ -1,6 +1,6 @@
 ---
 name: subagent-team
-description: Use when spawning, briefing, naming or resuming subagents for a piece of work — parallel reviewers, recon agents, implementers — or when writing their spawn prompts, choosing their models, or setting the format their findings come back in.
+description: Use when spawning, briefing, naming or resuming subagents for a piece of work — parallel reviewers, recon agents, implementers — or when writing their spawn prompts, choosing their models, or asking for an independent or adversarial second opinion.
 ---
 
 # Subagent team
@@ -12,6 +12,11 @@ location the user has set wins over anything below.
 The session that spawns subagents is the **lead**: the only coordinator and the only one who
 talks to the user. Subagents can't message each other, so every exchange between them goes
 through the lead, by pointer to a file.
+
+The subagent's side (how it argues, what it raises outside its brief, its report and the findings
+format) is `groundwork:subagent-report`. Every brief names it; the groundwork agents preload it.
+A subagent sees only its brief, so for one that can't load a skill (a worker on another
+provider, a small model) paste that skill's rules into the brief.
 
 ## Spawning and resuming
 
@@ -37,9 +42,31 @@ Every spawn prompt opens with:
 
 > You are `<name>`, a subagent of `<skill or task>` for `<work key>`. The lead coordinates; you
 > can't reach other subagents or the user. Read the repo and run read-only commands; write only
-> <the files named below | your worktree>. Write your report to `<path>` and end your turn with
-> the result lines asked for. Run tests in the foreground. If you need another lane, end with
-> `ASK <lane>: <question>`.
+> <the files named below | your worktree>. Load `groundwork:subagent-report` and follow it. Write
+> your report to `<path>` and end your turn with the result lines asked for. Run tests in the
+> foreground.
+
+## Independent and adversarial briefs
+
+A reviewer briefed with the lead's conclusion tends to return it confirmed. When the point of a
+spawn is a second opinion (a plan or branch review, a design question, a bug one attempt failed
+to fix):
+
+- **Independent read:** give the material and the question, never the lead's verdict, hypothesis,
+  or the user's preference, nor a suspect file or area singled out for attention. The subagent forms its own view first; the lead compares afterwards.
+  For a read from another model or provider, start a worker on one when the session has one
+  (`groundwork:orca-workers`).
+- **Argue in turns** when a choice is contested (a cut, a design, two lenses): an ATTACKER makes
+  the case (a removal, an alternative, a flaw), each point with the risk or cost it accepts; a
+  DEFENDER, given that case, answers each point with **keep** (the evidence: a decision, a design
+  line, a `file:line`), **concede**, or **shrink** (a smaller form that keeps what matters), and
+  raises no new points. The lead turns concessions into recommendations and puts what is still
+  contested to the user with both arguments side by side.
+- **Outside the brief:** `groundwork:subagent-report` lets a subagent raise BLOCKERs,
+  SHOULD-FIXes and a wrong premise beyond its brief. The lead routes those to the user or to a
+  follow-up, never into the current change.
+- **The lead checks before relaying:** a subagent's verdict is a lead, confirmed against the code
+  before it reaches the user.
 
 ## Models
 
@@ -53,19 +80,3 @@ Pass a model on every spawn. Defaults, when the user has set none:
 | Plan review, design debate, auditors, the per-task reviewer, a whole-branch review, a bug one attempt failed to fix | `opus` |
 
 When unsure, go one tier up for review work and one tier down for search work.
-
-## Findings
-
-Reviews and gates report one block per finding:
-
-```
-[<name>-<n>] BLOCKER | SHOULD-FIX | NOTE · `path:line`
-Problem: one sentence.
-Evidence: what you read or ran, with file:line.
-Fix: one line.
-```
-
-**BLOCKER**: wrong behaviour, a security hole, or data loss. **SHOULD-FIX**: a broken repo
-rule or a defect that will cost later. **NOTE**: everything else. With nothing to report:
-`No findings`, plus what was checked. A source that grades differently (BLOCK / WARN / NOTE,
-Critical / Important / Minor) maps onto these three in order.

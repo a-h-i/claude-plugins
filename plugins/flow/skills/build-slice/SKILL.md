@@ -32,7 +32,7 @@ Also write `slice-N/demo.md` in `ui:demo-walk`'s shape: the starting state, and 
 
 ## 4. Plan review
 
-Two rounds, whatever the plan's size: a small plan is where an unrequested task slips through unnoticed. Each reviewer gets the plan's path and: "review the plan as if it were the diff, check its claims against the code, don't re-argue agreed decisions unless their implementation is the problem, flag anything a task produces that nothing uses and any missing piece", findings in `groundwork:subagent-team`'s format.
+Two rounds, whatever the plan's size: a small plan is where an unrequested task slips through unnoticed. Each reviewer gets the plan's path and: "review the plan as if it were the diff, check its claims against the code, don't re-argue agreed decisions unless their implementation is the problem, flag anything a task produces that nothing uses and any missing piece", findings in `groundwork:subagent-report`'s format.
 
 **Round 1, design and audit**, in one message: `groundwork:aposd-engineer`, `groundwork:clean-code-engineer`, and each repository agent or `.claude/review/` rule that matches what the plan touches.
 

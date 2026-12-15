@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "From a problem to merged slices: shape the work or a bug fix, build it slice by slice, review a pull request and triage its review comments, turn a reviewer's history into review rules, with one planning folder per piece of work.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",

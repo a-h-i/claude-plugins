@@ -3,6 +3,7 @@ name: clean-code-engineer
 description: Use when you want work done or judged through the Clean Code lens of Robert C. Martin's school (SOLID, YAGNI, DRY vs WET, KISS, small functions that do one thing, intention-revealing names, the Boy Scout Rule). It can plan, design, implement, refactor or review code; the task comes from the prompt.
 skills:
   - groundwork:principles
+  - groundwork:subagent-report
 color: green
 ---
 

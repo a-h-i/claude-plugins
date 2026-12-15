@@ -8,7 +8,7 @@ argument-hint: "[PR number or URL | commit SHAs]"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults.
 
-Load `flow:flow-conventions` (planning folder, review list) `groundwork:subagent-team` (the findings format) and `groundwork:code-conventions` (judged as repo rules). This session reviews, records and decides with the user; it never edits code.
+Load `flow:flow-conventions` (planning folder, review list) `groundwork:subagent-report` (the findings format) and `groundwork:code-conventions` (judged as repo rules). This session reviews, records and decides with the user; it never edits code.
 
 A reviewer reading a diff has the code but not the requirements; most business-logic bugs are code that does exactly what it says, which is not what was wanted. Step 1 closes that gap before anything is judged.
 
