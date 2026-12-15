@@ -27,6 +27,8 @@ State the path in one line. If the work grows past one slice mid-way, switch pat
 
 "Ship an export button" is an output; the outcome is what changes for users and how we'd know. Ask for it first, before data, code or screens, with your guess for the user to correct: what should change, and the signal that shows it. Prefer simple signals; a qualitative one is fine; an unknown baseline ("how long does this take today?") is a question, not a number to invent. If the work belongs to a larger goal that already states an outcome, name what this work moves instead of a new one. On the one-slice path the outcome is usually the expected behaviour the report already states: say it in one line as your reading and go straight on to the code in the same turn; ask only when it is unclear.
 
+With the outcome agreed, argue the cut before any screens (several slices): make the strongest case for not building it, or for a smaller thing that tests the outcome first (a manual step, a flag for a few users, an existing feature stretched, a fake door), with what each risks. The user decides; record it in `decisions.md`. Skip it only when the user has already ruled it out.
+
 ## 4. The demo moment (several slices)
 
 "Picture someone clicking through it for the first time: what do they do, and what would make you wince if it were missing?" The answer is the demo path.
@@ -41,7 +43,7 @@ Only now read the code: read-only agents in parallel, one per area, briefed with
 
 ## 7. Slices, as a playback (several slices)
 
-Propose the cut as a short numbered list. Each slice is vertical and demoable end to end, with one line each of **Demo** (what someone clicks through), **Signal** (what it moves or lets us measure: data the product already records where that answers), **Brings** and **Watch**. Order so the outcome shows as early as possible, then by dependency. Challenge a slice that serves no signal: cut it, merge it, or say why it stays.
+Propose the cut as a short numbered list. Each slice is vertical and demoable end to end, with one line each of **Demo** (what someone clicks through), **Signal** (what it moves or lets us measure: data the product already records where that answers), **Brings** and **Watch**. Order so the outcome shows as early as possible, then by dependency. Challenge a slice that serves no signal: cut it, merge it, or say why it stays. A slice that only grows an outcome the first slice has not yet shown waits on that signal: say so, and let the user decide whether to build it now.
 
 ## 8. `design.md` (several slices)
 
@@ -62,6 +64,7 @@ A fresh-context agent reads `design.md` (or `slice-1/plan.md` on the one-slice p
 |---|---|
 | Starting from the data model or the code | The outcome, then the demo moment, then the screens; recon after |
 | Taking the requested output as the goal | Ask what changes for users and how we'd know |
+| Building the full feature before the outcome is shown | Argue the cut: not building it, or a smaller test of the outcome first |
 | Re-asking what a source settles | Build on it; ask only what's open |
 | Running every phase for a one-line bug | Size it first; the one-slice path |
 | Slices by layer (backend, then frontend) | Vertical slices, each with a Demo line and a signal |

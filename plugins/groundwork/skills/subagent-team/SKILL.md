@@ -41,6 +41,26 @@ Every spawn prompt opens with:
 > the result lines asked for. Run tests in the foreground. If you need another lane, end with
 > `ASK <lane>: <question>`.
 
+## Independent and adversarial briefs
+
+A reviewer briefed with the lead's conclusion tends to return it confirmed. When the point of a
+spawn is a second opinion (a plan or branch review, a design question, a bug one attempt failed
+to fix):
+
+- **Independent read:** give the material and the question, never the lead's verdict, hypothesis,
+  or the user's preference. The subagent forms its own view first; the lead compares afterwards.
+  For a read from another model, start a Codex worker with `groundwork:orca-workers`.
+- **Argue in turns** when a choice is contested (a cut, a design, two lenses): an ATTACKER makes
+  the case (a removal, an alternative, a flaw), each point with the risk or cost it accepts; a
+  DEFENDER, given that case, answers each point with **keep** (the evidence: a decision, a design
+  line, a `file:line`), **concede**, or **shrink** (a smaller form that keeps what matters), and
+  raises no new points. The lead turns concessions into recommendations and puts what is still
+  contested to the user with both arguments side by side.
+- **Every brief says:** argue freely in the report, change only what the brief allows. An
+  objection names what would change the subagent's mind.
+- **The lead checks before relaying:** a subagent's verdict is a lead, confirmed against the code
+  before it reaches the user.
+
 ## Models
 
 Pass a model on every spawn. Defaults, when the user has set none:

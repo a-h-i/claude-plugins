@@ -30,6 +30,8 @@ agent is loaded by name in the spawn prompt.
   APoSD lens (`groundwork:aposd-engineer`).
 - **Duplication, speculative code:** the Clean Code lens (`groundwork:clean-code-engineer`).
 - **Names, function length and shape, comments (and small classes against depth), test-first,
-  how to report an error callers must handle:** the two lenses give opposite answers. Run both
-  and present both readings with the cost of each, with no verdict between them; the user picks.
+  how to report an error callers must handle:** the two lenses give opposite answers. Set them
+  against each other: run both independently, then give each the other's reading for one
+  rebuttal (concede or hold each point, with the evidence). Present what is still contested as
+  both readings with the cost of each, with no verdict between them; the user picks.
 - **Any other topic where they disagree:** the same.
