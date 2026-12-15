@@ -49,7 +49,8 @@ to fix):
 
 - **Independent read:** give the material and the question, never the lead's verdict, hypothesis,
   or the user's preference. The subagent forms its own view first; the lead compares afterwards.
-  For a read from another model, start a Codex worker with `groundwork:orca-workers`.
+  For a read from another model or provider, start a worker on one when the session has one
+  (`groundwork:orca-workers`).
 - **Argue in turns** when a choice is contested (a cut, a design, two lenses): an ATTACKER makes
   the case (a removal, an alternative, a flaw), each point with the risk or cost it accepts; a
   DEFENDER, given that case, answers each point with **keep** (the evidence: a decision, a design
