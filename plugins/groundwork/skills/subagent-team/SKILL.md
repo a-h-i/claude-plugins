@@ -59,6 +59,11 @@ to fix):
   contested to the user with both arguments side by side.
 - **Every brief says:** argue freely in the report, change only what the brief allows. An
   objection names what would change the subagent's mind.
+- **Outside the brief:** a subagent raises only what it would raise with the author even unasked:
+  a BLOCKER, a SHOULD-FIX, or a premise of the brief that is wrong, with no limit on those. A
+  premise challenge comes first in the report; the rest follow the in-scope findings in their own
+  `OUT OF SCOPE` section. Style, taste and nice-to-haves outside the brief are left out. The lead
+  routes these to the user or to a follow-up, never into the current change.
 - **The lead checks before relaying:** a subagent's verdict is a lead, confirmed against the code
   before it reaches the user.
 
