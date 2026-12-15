@@ -58,7 +58,8 @@ to fix):
   raises no new points. The lead turns concessions into recommendations and puts what is still
   contested to the user with both arguments side by side.
 - **Every brief says:** argue freely in the report, change only what the brief allows. An
-  objection names what would change the subagent's mind.
+  objection names what would change the subagent's mind. It also carries the next rule, since a
+  subagent sees only its brief.
 - **Outside the brief:** a subagent raises only what it would raise with the author even unasked:
   a BLOCKER, a SHOULD-FIX, or a premise of the brief that is wrong, with no limit on those. A
   premise challenge comes first in the report; the rest follow the in-scope findings in their own
