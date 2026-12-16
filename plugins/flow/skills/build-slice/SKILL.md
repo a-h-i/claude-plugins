@@ -8,7 +8,7 @@ argument-hint: "<key> <slice number>"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults. A repository rule about branches, pull requests or stacking wins over anything below.
 
-Load `flow:flow-conventions`, `groundwork:subagent-team` and `groundwork:code-conventions` (pass it to implementers and reviewers too). Work from the slice's lines in `design.md` (Demo, Brings, Watch, Mock, Signal), or from `slice-1/plan.md` for work shaped as one slice.
+Load `flow:flow-conventions`, `groundwork:subagent-team` and `groundwork:code-conventions` (pass it to implementers and reviewers too). Work from the slice's lines in `design.md` (Demo, Brings, Watch, Mock, Signal) and the `outline.md` it serves, or from `slice-1/plan.md` for work shaped as one slice.
 
 ## 1. Before building
 
@@ -20,7 +20,7 @@ Read-only agents for the interfaces the slice touches, one per area: the reposit
 
 ## 3. The plan
 
-Write it yourself with `superpowers:writing-plans`, as `slice-N/plan.md` (for work shaped as one slice, expand the file `flow:shape-story` or `flow:shape-fix` wrote, keeping its lines). Besides that skill's tasks:
+Write it yourself with `superpowers:writing-plans`, as `slice-N/plan.md` (for work shaped as one slice, expand the file `flow:shape-idea` or `flow:shape-fix` wrote, keeping its lines). Besides that skill's tasks:
 
 - **Pull request boundaries and order.** One pull request per slice by default. When this slice needs an unmerged earlier one, stack it on that one (with `gh stack` when installed), unless the repository or the user says otherwise. Split a slice into several pull requests only where each keeps the contract additive (new endpoints, optional fields); a reshaped contract ships with the code that consumes it.
 - **Signals.** If the outcome has signals, how this slice's is measured: what the product already records first, new instrumentation only where nothing answers.

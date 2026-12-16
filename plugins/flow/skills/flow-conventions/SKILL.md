@@ -11,7 +11,7 @@ This is `groundwork:session-state`'s layout for flow work. Every fact about a pi
 
 ## How the flow skills fit
 
-`flow:shape-story` → `flow:build-slice` per slice → `flow:review-pr` on the draft, in a separate session → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-slice`. A small request is shaped as one slice; a bug is shaped by `flow:shape-fix`, also as one slice. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
+`flow:shape-idea` → `flow:build-slice` per slice → `flow:review-pr` on the draft, in a separate session → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-slice`. Shaping ends in an outline the user agrees to or a recorded no; the design follows a yes to build. A small request is shaped as one slice; a bug is shaped by `flow:shape-fix`, also as one slice. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
 
 Review lanes are discovered per repository: always `groundwork:aposd-engineer` (and `groundwork:clean-code-engineer` where code is added or reshaped), then the repository's own agents in `.claude/agents/` that match the change, its `.claude/review/` rules (a reviewer's own, from `flow:reviewer-rules`), and the router of any installed plugin that covers the stack.
 
@@ -22,6 +22,7 @@ Review lanes are discovered per repository: always `groundwork:aposd-engineer` (
 ```
 .planning/<key>/
   README.md       index: the goal in one line, where things stand, the next step, a table of the files
+  outline.md      what is wanted and why, as the user agreed it
   design.md       what the system does now
   decisions.md    why, and what was rejected
   ledger.md       progress of a plan being built: tasks, state, commits
@@ -43,6 +44,7 @@ A pull request's review list has one home: `slice-N/review/pr-<number>.md` for a
 
 | File | Holds | How it's written |
 |---|---|---|
+| `outline.md` | what is wanted and why: the outcome, the demo moment, the first version, what is left out, the choices costly to reverse | At most a page; changed only with the user's yes. `design.md` links to it and doesn't repeat it. |
 | `design.md` | what the system does now: behaviour, architecture, contracts across slices, each slice's demo and scope | Present tense; no dates or history. The line a decision changes is rewritten in the same edit that records the decision. Where a reader may ask "why not X?", end the line with `(why: decisions.md, "<entry title>")`. |
 | `decisions.md` | why, and what was rejected | One dated entry per decision, append-only. |
 | `README.md` | where things stand | Reading order, the slice table (tracker item, PR, branch, status), follow-ups with their status. |

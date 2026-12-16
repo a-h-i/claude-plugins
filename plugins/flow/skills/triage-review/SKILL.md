@@ -12,7 +12,7 @@ Load `flow:flow-conventions` for the planning folder and the review list. This s
 
 ## 1. Read before judging
 
-The work's `design.md`, `decisions.md`, and the slice's `plan.md` when the pull request is a slice. A pull request with no planning folder may have a tracker item: read it if a connector can; its comments may hold the plan. A comment is judged against these as well as the code.
+The work's `outline.md`, `design.md`, `decisions.md`, and the slice's `plan.md` when the pull request is a slice. A pull request with no planning folder may have a tracker item: read it if a connector can; its comments may hold the plan. A comment is judged against these as well as the code.
 
 ## 2. Collect and verify
 

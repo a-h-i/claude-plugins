@@ -20,7 +20,7 @@ A reviewer reading a diff has the code but not the requirements; most business-l
 
 > **N. When `<trigger or condition>`, the system `<does what>`.** *Implemented by:* `a()`, `b()` · *Touches:* `<writes, state change, external call, or nothing>`
 
-**Find the intent of each behaviour,** in this order: the work's `design.md` and `decisions.md` (`.planning/<key>/`, key from the branch, PR or commits), the slice's `plan.md`, the tracker item if a connector can read it, the PR body. The PR body and tracker are claims to check, not authorities. If a source can't be read (no connector, no planning folder), say which and go on.
+**Find the intent of each behaviour,** in this order: the work's `outline.md`, `design.md` and `decisions.md` (`.planning/<key>/`, key from the branch, PR or commits), the slice's `plan.md`, the tracker item if a connector can read it, the PR body. The PR body and tracker are claims to check, not authorities. If a source can't be read (no connector, no planning folder), say which and go on.
 
 **Ask only about the gaps.** A behaviour whose intent no source records, or whose code contradicts its source, becomes a question for the user. Ask one at a time, each with your recommended answer and the suspicion behind it ("action 2 charges on day one — I'd expect a grace period; is no grace period intended?"); a "yes" accepts the recommendation; stop when no gap is left. The map is shown with the first question, so the user can also correct a misread of the code. When every behaviour's intent is recorded and matched, ask nothing and say where the intent came from.
 
@@ -47,7 +47,7 @@ Write it before presenting: one file per pull request, in the format `flow:flow-
 # Review: <PR title or commit range> (checked at <sha>)
 
 In plain English: <one or two sentences on what the change does>
-Intent: <from design.md / decisions.md / the tracker | confirmed with the user | not confirmed: <which sources were missing>>
+Intent: <from outline.md / design.md / decisions.md / the tracker | confirmed with the user | not confirmed: <which sources were missing>>
 
 <open rows, BLOCKERs first: #, severity, item, file:line, recommendation>
 
