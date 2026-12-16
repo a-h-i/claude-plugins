@@ -19,7 +19,7 @@ system** decides the look.
 
 ## Steps
 
-1. **Find the design system**: the `design-system/` folder or the path the repo names (format in
+1. **Find the design system**: `design/system/`, or the path the repo names (format in
    the `design-system` skill's `references/format.md`). None → say so and offer `ui:design-system`
    first; if the user declines, build from the code's own CSS variables and say that in the basis.
    Never invent colors, fonts or radii.

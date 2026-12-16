@@ -12,7 +12,7 @@ Email notifications on the settings page
     <dl class="mock-basis">
       <dt>Today</dt><dd>Profile editing: dialog at <code>src/settings.html:5</code></dd>
       <dt>Change</dt><dd>An email notifications toggle under Time zone.</dd>
-      <dt>System</dt><dd>design-system/ (or "none: built from src/styles.css")</dd>
+      <dt>System</dt><dd>design/system/ (or "none: built from src/styles.css")</dd>
     </dl>
   </header>
 

@@ -23,6 +23,7 @@ Review lanes are discovered per repository: always `groundwork:aposd-engineer` (
 design/
   README.md            index: one line per page
   <area>.md            how a part works, and why
+  system/              the design system, made by ui:design-system
   research/<subject>.md  facts about a tool or a provider, each with its source
   not-doing.md         ideas decided against: why, and what would reopen them
   plans/<name>/

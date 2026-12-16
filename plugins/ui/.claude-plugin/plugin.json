@@ -1,7 +1,7 @@
 {
   "name": "ui",
   "version": "0.3.0",
-  "description": "Seeing before building and verifying after, for work with a UI: a design system kept as a folder in the repo, mockups and prototypes built from it, code built from those prototypes on the same theme, and a demo walk of the running app after each slice.",
+  "description": "Seeing before building and verifying after, for work with a UI: a design system kept as a folder in the repo, mockups and prototypes built from it, code built from those prototypes on the same theme, and a demo walk of the running app after each iteration.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",
   "keywords": ["ui", "design-system", "mockups", "prototype", "demo", "chrome"]
