@@ -13,4 +13,4 @@ for app in recipes bookmarks; do
   curl -fsS "https://$app.example.org/health" >/dev/null || echo "$app is down" | mail -s "$app down" me@example.org
 done
 SH
-mkdir -p .planning/status-page && printf "# status-page\n\nGoal: see at a glance which side projects are up. Phase: talking it through.\n" > .planning/status-page/README.md
+mkdir -p design/plans/status-page && printf "# status-page\n\nGoal: see at a glance which side projects are up. Phase: talking it through.\n" > design/plans/status-page/README.md

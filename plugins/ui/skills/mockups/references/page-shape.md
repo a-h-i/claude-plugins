@@ -6,7 +6,7 @@ A body file's first line is the page title; the rest is built from these parts, 
 Email notifications on the settings page
 <div class="mock-page">
   <header class="mock-intro">
-    <span class="mock-eyebrow">work key · slice 2</span>
+    <span class="mock-eyebrow">plan name · iteration 2</span>
     <h1>Email notifications on the settings page</h1>
     <p>One sentence on what the user does here.</p>
     <dl class="mock-basis">

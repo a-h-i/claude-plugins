@@ -9,7 +9,7 @@ A picture removes ambiguity between agent and user only if it looks like the pro
 code share one theme through this folder.
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
-prompt, then this plugin, then superpowers' defaults.
+prompt, then this plugin.
 
 - Mockups, prototypes, screenshots and design-system pages stay private until the user says who sees them.
 - The user signs in. Never type a password or guess an account.

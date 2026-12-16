@@ -1,6 +1,6 @@
 ---
 name: demo-walk
-description: Use when a slice, feature or fix with a user-facing part is built and needs to be shown working — to prepare a demo script, set up its starting data, walk it in the running app (Chrome or Playwright, or a terminal for CLI and TUI apps) and record what was seen — or when asked to demo, walk through, smoke-test by hand or record a walk of a change.
+description: Use when an iteration, feature or fix with a user-facing part is built and needs to be shown working — to prepare a demo script, set up its starting data, walk it in the running app (Chrome or Playwright, or a terminal for CLI and TUI apps) and record what was seen — or when asked to demo, walk through, smoke-test by hand or record a walk of a change.
 ---
 
 # Demo walk
@@ -9,7 +9,7 @@ A walk verifies the work: the change is shown working in the running app, step b
 expected results written before the walk.
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
-prompt, then this plugin, then superpowers' defaults.
+prompt, then this plugin.
 
 - The user signs in. Never type a password or guess an account.
 - No personal data in a saved screenshot: use seed or demo data, or crop it out.
@@ -17,7 +17,8 @@ prompt, then this plugin, then superpowers' defaults.
 
 ## The demo script
 
-`demo.md` in the work's planning folder (beside the plan, or the slice's folder):
+`demo.md` in the plan's gitignored `work/` folder (`work/demo/<iteration>/`), or the project's own
+planning folder; with neither, in `design/work/<slug>/`, kept out of git:
 
 ```markdown
 # Demo: <title>

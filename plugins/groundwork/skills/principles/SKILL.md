@@ -6,7 +6,7 @@ description: Use when judging or shaping a design, a refactor, a split or merge 
 # Principles
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
-prompt, then this plugin, then superpowers' defaults.
+prompt, then this plugin.
 
 These are grounding, not a lesson: you know what each principle says. What follows is which ones
 matter here, and how they bear on each other in a larger system.

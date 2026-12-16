@@ -1,6 +1,6 @@
 ---
 name: shape-idea
-description: Use when the user brings an idea, a feature, a story or a problem to think through before anyone builds it — a product feature, infrastructure or tooling, from a ticket, a thread or a loose thought — or asks to plan, scope or break down work, or carries on shaping something already started (its outcome, screens, outline or slices). Talks the idea through until it is mature, then writes a short outline of what is wanted and why, or records why not; after a yes to build, writes the design and its slices. Not for a passing "let's brainstorm" about one detail of work under way. A bug report goes to flow:shape-fix.
+description: Use when the user brings an idea, a feature, a story or a problem to think through before anyone builds it — a product feature, infrastructure or tooling, from a ticket, a thread or a loose thought — or asks to shape or scope one, or carries on shaping something already started (its outcome, demo moment, screens or outline). Talks the idea through until it is mature, then writes a short outline of what is wanted and why, or records why not. Architecture and iterations come after, in flow:plan-iterations. Not for a passing "let's brainstorm" about one detail of work under way. A bug report goes to flow:shape-fix.
 argument-hint: "[the idea in your words, a tracker key, or a link]"
 ---
 
@@ -8,9 +8,9 @@ argument-hint: "[the idea in your words, a tracker key, or a link]"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin.
 
-Shaping ends in one of two results: an **outline** the user says yes to, or a **no** with its reason. Both are successes. The design comes after a yes to build.
+Shaping ends in one of two results: an **outline** the user says yes to, or a **no** with its reason. Both are successes. Architecture and iterations belong to `flow:plan-iterations`, after a yes to build.
 
-Load `flow:flow-conventions` for the planning folder, created once there is something to record, and `groundwork:subagent-team` before spawning an agent. Record each decision in `decisions.md` as it lands.
+Load `flow:flow-conventions` for the plan folder, `design/plans/<name>/`, created on a branch of its own once there is something to record. Record each decision in `decisions.md` as it lands.
 
 ## How to talk
 
@@ -30,17 +30,17 @@ A question has to mature the idea, not collect a setting.
 
 Read every source linked in the request, and one hop further inside what you fetch. When a source can't be read, say which and ask for it to be pasted; never invent its content. When two sources want different things, name the gap.
 
-Take a quick look yourself at what exists: the code or setup the idea touches, past decisions, earlier ideas in `.planning/`. Enough to have something to bring; the detailed recon comes after the yes.
+Take a quick look yourself at what exists: the code or setup the idea touches, its pages in `design/`, other plans, and `design/not-doing.md`: an idea turned down before comes back with what has changed since. Enough to have something to bring; the detailed recon belongs to planning.
 
-**A small, clear request** (one pull request can deliver and demo it) skips the outline: state the outcome in one line as your reading, do the recon, and write `slice-1/plan.md` with its outcome, change, decisions and Watch lines. Hand over as below. Say you are taking this path, and switch if the work grows.
+**A small, clear request** (one pull request can deliver and demo it) needs no shaping: say so and go to `flow:plan-iterations`.
 
 ## Ground to cover
 
 - **Outcome, not output.** "Ship an export button" is an output; the outcome is what changes, for whom, and how we'd know. Offer your guess. A qualitative signal is fine; never invent a number.
 - **The case against.** Once the outcome is agreed, make the strongest case for not building it, or for a smaller thing that tests the outcome first (a manual step, an existing feature stretched), with what that risks. Do it before offering screens; when the user asks for the screens, draw them and put the case beside them. The user decides.
 - **The demo moment.** "Picture the first time it's used: what happens, and what would make you wince if it were missing?" For infrastructure or tooling it is the command someone runs, or the chore that stops.
-- **Screens,** when there are any: `ui:mockups`, one per surface, with options side by side where the direction is open. Private until the user says who sees them.
-- **What talk can't settle.** If a few minutes of reading or a quick test would answer it, do that now and bring the result. If it needs longer, make the first slice a spike: one question, a time limit.
+- **Screens,** as far as the demo moment needs them: `ui:mockups`, with options side by side where the direction is open. Private until the user says who sees them.
+- **What talk can't settle.** If a few minutes of reading or a quick test would answer it, do that now and bring the result. If it needs longer, the outline carries it as an open question for a spike.
 
 ## The outline, or a no
 
@@ -56,21 +56,6 @@ Costly choices:  <each, as decided, with its reason>
 Assuming:        <what still rests on a default>
 ```
 
-If it doesn't sound right to the user, keep talking. On a yes, save it as `outline.md`, at most a page, readable by someone who wasn't in the conversation. Then ask whether to design it now or park it; a parked idea's `README.md` says so.
+If it doesn't sound right to the user, keep talking. On a yes, save it as `outline.md`, at most a page, readable by someone who wasn't in the conversation. Then ask whether to plan it now or park it; a parked idea's `README.md` says so, and its folder merges as it is. Planning is `flow:plan-iterations`, on the same branch: carry on in this session when the idea is small, otherwise suggest a fresh one.
 
-On a no, record the idea, why not, and what would make us look again in `decisions.md`, and mark the `README.md` "not doing". Stop there.
-
-## The design, after a yes to build
-
-1. **Recon:** read-only agents in parallel, one per area, briefed with the outline and asked for facts with `file:line`, prior art and gotchas, into `reports/<area>.md`. Check yourself any claim that would change the plan. A finding that changes the outline goes back to the user; a technical one becomes a Watch line; a separable problem becomes a follow-up in the `README.md`.
-2. **Slices,** proposed as a short numbered list: each vertical and demoable end to end, with one line each of **Demo**, **Signal** (what it moves or lets us measure), **Brings** and **Watch**. The outcome shows as early as possible. Cut or merge a slice that serves no signal; one that grows an outcome not yet shown waits for that signal, unless the user decides otherwise.
-3. **`design.md`:** a link to `outline.md`, whose content it doesn't repeat; Architecture (where data lives and how it moves, guards as allow-lists, surfaces); Slices (Demo / Brings / Watch / Mock / Signal); Calls made without the user; Left to the builder. Go no deeper than that: `flow:build-slice` plans each slice when it is picked up.
-
-## Hand over
-
-Except for a small request, a fresh-context agent first reads what you wrote as the builder of slice 1 and lists its questions; answer what you can, and ask the user the rest in one round. Then give:
-
-- the calls made without the user, numbered;
-- the one to three parts most worth the user's own review, and why;
-- an offer to create one tracker item per slice, if there is a tracker, with the text shown first;
-- the next step: `flow:build-slice` for slice 1.
+On a no, add one entry to `design/not-doing.md`: the idea, why not, and what would reopen it. Remove the plan folder if there is one, and stop there.

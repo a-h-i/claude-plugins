@@ -1,9 +1,9 @@
 {
   "name": "flow",
   "version": "0.5.0",
-  "description": "From a problem to merged slices: shape an idea or a bug fix, build it slice by slice, review a pull request and triage its review comments, turn a reviewer's history into review rules, with one planning folder per piece of work.",
+  "description": "From an idea to merged iterations: shape an idea or a bug fix, plan it, build it iteration by iteration, review a pull request and triage its review comments, turn a reviewer's history into review rules, with plans and design pages tracked in design/.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",
-  "keywords": ["planning", "slices", "review", "pull-request", "workflow"],
+  "keywords": ["planning", "iterations", "review", "pull-request", "workflow"],
   "dependencies": ["groundwork", "ui", "superpowers@claude-plugins-official"]
 }

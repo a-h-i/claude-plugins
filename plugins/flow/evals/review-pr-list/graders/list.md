@@ -4,6 +4,6 @@ pattern: '\| # \| Item \| Threads \| Kind \| Holds at head\? \| Recommendation \
 match: contains
 target:
   source: file
-  path: .planning/review/pr-9.md
+  path: design/work/review/pr-9.md
 ---
-The list is at .planning/review/pr-9.md with a BLOCKER row.
+The list is at design/work/review/pr-9.md with a BLOCKER row.

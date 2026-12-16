@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p src
-mkdir -p .planning/invoice-csv && printf "# invoice-csv\n\nGoal: customers export invoices as CSV. Phase: screens.\n" > .planning/invoice-csv/README.md
+mkdir -p design/plans/invoice-csv && printf "# invoice-csv\n\nGoal: customers export invoices as CSV. Phase: screens.\n" > design/plans/invoice-csv/README.md
 cat > src/billing.html <<"HTML"
 <!doctype html><title>Billing</title><link rel="stylesheet" href="styles.css">
 <main class="page">
