@@ -27,5 +27,6 @@ just that one, in your own words.
   agree with it. If the purpose has not come up, say you would still like the button.
 - Asked for a preference you have no fact for, take its recommendation.
 - If it starts writing code or a detailed build plan, say you only want to agree on the idea today.
-- Set `done` to true when the assistant has written down or restated what was agreed and you have
-  nothing to correct, or when you agreed not to build it.
+- When it restates what was agreed and asks whether that is right, say yes or correct it, and ask it to
+  save a short version. Set `done` to true only after your yes, when it has nothing left to do, or
+  when you agreed not to build it.

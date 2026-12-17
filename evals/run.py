@@ -159,7 +159,8 @@ def claude_turn(message: str, session: str, first: bool, dirs: list[Path], ws: P
     errors = [e["plugin_errors"] for e in events if e.get("subtype") == "init" and e.get("plugin_errors")]
     if errors:
         raise RuntimeError(f"a plugin did not load: {errors[0]}")
-    return results[-1]
+    # A turn that waits for background work answers more than once; the user sees every answer.
+    return {**results[-1], "result": "\n\n".join(r["result"] for r in results if r.get("result"))}
 
 
 def converse(case: Path, dirs: list[Path], ws: Path, conf: Path, out: Path) -> dict:
@@ -301,7 +302,9 @@ def material(ws: Path, log: dict) -> str:
     talk = "\n\n".join(f"### User\n{t['user']}\n\n### Assistant\n{t['claude']}" for t in log["turns"])
     files = "\n".join(git(ws, "ls-files").splitlines())
     diff = git(ws, "diff", "eval-start")
-    return f"<conversation>\n{talk}\n</conversation>\n\n<files>\n{files}\n</files>\n\n<diff>\n{diff}\n</diff>"
+    notes = [ws / f for f in git(ws, "ls-files", "--others", "--", "*.md", ":!node_modules").splitlines()]
+    unsaved = "\n\n".join(f"### {f.relative_to(ws)}\n{f.read_text(errors='replace')}" for f in notes)
+    return f"<conversation>\n{talk}\n</conversation>\n\n<untracked-notes>\n{unsaved}\n</untracked-notes>\n\n<files>\n{files}\n</files>\n\n<diff>\n{diff}\n</diff>"
 
 
 def statements(text: str) -> dict[str, str]:
