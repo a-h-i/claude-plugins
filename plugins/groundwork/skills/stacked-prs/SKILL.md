@@ -1,61 +1,57 @@
 ---
 name: stacked-prs
-description: Use when creating, linking, submitting, restacking, merging or reviewing stacked pull requests (GitHub Stacks via the `gh stack` extension), when a pull request has to build on another that isn't merged yet or takes another PR's branch as its base, or when a commit lands on a lower PR of a stack and the PRs above need updating.
+description: Use when planning, creating, restacking, merging or reviewing stacked pull requests (GitHub Stacks, `gh stack`), when splitting a large pull request or branch into smaller ones, or when a pull request builds on one that isn't merged yet.
 ---
 
 # Stacked pull requests
 
-The user's own `CLAUDE.md` and rules come first, then the repository's, then this skill.
+The user's and the repository's own rules come first.
 
-## A base branch is not a stack
+## What goes in each PR
 
-On GitHub a stack is its own object, with a number and an ordered list of PRs. **Pointing PRs at each other's branches doesn't create one.** `git push`, `gh pr create --base <branch below>` and `gh pr edit --base` only set base branches; GitHub never turns that chain into a stack by itself. Only the `gh stack` extension creates it:
+Split by feature, one iteration per PR: each does something a reviewer can understand, try and judge without opening the next one.
 
-- no PRs yet: `gh stack init <bottom> … <top>`, then `gh stack submit --auto`;
-- PRs already open, chained by base or not: `gh stack link <bottom PR> … <top PR>`;
-- one more PR for an existing stack: `gh stack link <stack number> <new PR>`.
+- **Never split by area** (backend then frontend, models then API then UI). Each PR goes through every layer its piece needs.
+- **Everything in a PR is used in that PR.** A column, helper, endpoint, flag or component needed only by a later PR goes in that later PR.
+- A refactor may come first as its own PR when it makes sense by itself and changes no behaviour; name the PR that needs it.
+- If a piece can't stand alone, merge it into its neighbour. One larger PR beats two that only make sense together.
 
-Then check on GitHub, for any PR of the stack:
+Example, for saved searches: *save a search and open it again* → *rename and delete* → *share with a teammate*. Not *table and API* → *UI*.
+
+**Splitting a large PR:**
+
+1. List what it lets someone do that they couldn't before, ordered so each works without the next. Agree that split with the user, one line per PR, before moving code.
+2. From the large branch's merge base, build each branch on the one below: `git restore --source=<large branch> -- <paths>`, then cut from shared files what belongs higher up.
+3. Each branch passes the tests by itself, and `git diff <large branch> <top branch>` is empty. The original PR stays open until the user says to close it.
+
+## Create it
+
+**PRs whose bases point at each other are not a stack.** On GitHub a stack is its own object, and only `gh stack` creates it:
+
+- from branches: `gh stack init <bottom> … <top>`, then `gh stack submit --auto` (opens drafts; then write each title and description with `groundwork:describe-pr`);
+- from open PRs: `gh stack link <bottom PR> … <top PR>`; to add one: `gh stack link <stack number> <PR>`.
+
+Report a stack only once GitHub shows it, with every PR in order:
 
 ```bash
 gh api graphql -F owner='{owner}' -F repo='{repo}' -F pr=<number> -f query='
   query($owner:String!,$repo:String!,$pr:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$pr){
-    stack{number size entries(first:50){nodes{position pullRequest{number}}}}}}}' \
+    stack{number entries(first:50){nodes{position pullRequest{number}}}}}}}' \
   --jq '.data.repository.pullRequest.stack // "NOT IN A STACK"'
 ```
 
-Say a stack exists only when this shows its number with every PR in the right order. Base branches, `gh pr view` and the local `gh stack view` don't prove it.
+If `gh stack` isn't installed, ask the user to run `gh extension install github/gh-stack`; don't chain bases instead.
 
-Without the extension (`gh stack --version` fails), stop and ask the user to install it: `gh extension install github/gh-stack`. Don't chain base branches instead and call it a stack.
+## Restack
 
-## Run it without prompts
+Each branch must contain the tip of the one below. The bottom needs no rebase onto the default branch unless it conflicts, or CI fails because of a change there.
 
-Several commands open an editor or a picker in a terminal. Always pass what they would ask for:
+- After a change lower down, from the changed branch: `gh stack rebase --upstack --no-trunk`, then `gh stack push`.
+- During a bottom-up review, restack only the PR reviewed next, once the one before is done: from its branch, `gh stack rebase --downstack --no-trunk`, then push that branch alone with `--force-with-lease`.
+- A stack made with `link` isn't tracked locally: for each branch, `git rebase --onto <new tip below> <old tip below>`, then push with `--force-with-lease`.
 
-- `gh stack init <bottom> … <top>` tracks branches locally, existing ones included; nothing reaches GitHub until `submit`. `gh stack view --json` shows the stack and which branches need a rebase.
-- `gh stack submit --auto` pushes, opens the missing PRs as drafts with generated titles, and links them. Then give each PR its real title and description (`groundwork:describe-pr`).
-- `gh stack link <bottom> … <top>` links branches or PRs on GitHub without tracking them locally. It pushes branches and opens missing PRs too.
-- Never `gh stack modify` or `switch`: they are interactive only.
-- `gh stack merge` **merges the whole stack without asking** when it has no terminal. Run it only when the user asked for the merge, with the highest PR to merge and the method: `gh stack merge <pr> --yes --squash`.
+Each PR's diff must still hold only its own change. A push can clear approvals: tell the user before restacking an approved stack.
 
-## Keep it mergeable
+## Merge
 
-A stack merges only when each branch contains the tip of the branch below it. The bottom only has to merge with the default branch without conflicts; it doesn't need that branch's latest commit, so don't rebase onto it for its own sake. The exception: CI tests each PR merged with the default branch, so when it fails on code the stack doesn't touch, a change there broke it and the stack does need the rebase.
-
-After a commit lands on a lower PR, restack the ones above:
-
-- **Tracked stack, all of them:** from the changed branch, `gh stack rebase --upstack --no-trunk`, then `gh stack push`.
-- **Tracked stack, only up to one PR:** from that PR's branch, `gh stack rebase --downstack --no-trunk`, then push that branch alone.
-- **Not tracked:** for each branch, bottom up, `git rebase --onto <new tip of the branch below> <its old tip>`. Note the old tip before you change the lower branch.
-
-Check that each PR's diff still holds only its own change, then push with `--force-with-lease`, never a plain `--force`. `gh stack sync` rebases onto the default branch and pushes every branch, so use it only when that is what you want, such as after a lower PR merged.
-
-Two repository settings to expect:
-
-- **Approvals dismissed on push:** a restack then clears the approval of every PR it pushes. Before restacking an approved stack, tell the user.
-- **A limit on branches per push:** when a push of several branches is refused, push them one at a time.
-
-## During review
-
-- While someone reviews the stack bottom up, restack only the PR they review next, and only once they finish the one before. Restacking the rest moves code under them and has to be repeated after the next fix.
-- A stack that merges as one unit is reviewed as one unit: something a lower PR lacks and a higher one adds is not a finding.
+Only when the user asks, and always with the highest PR to merge: `gh stack merge <pr> --yes --squash`. Without a number it merges the whole stack, with no prompt. A stack that merges as one unit is reviewed as one unit.
