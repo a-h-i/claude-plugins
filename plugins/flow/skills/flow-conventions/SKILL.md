@@ -5,7 +5,7 @@ description: Use when starting, resuming, recording or closing a piece of work i
 
 # Flow conventions
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin. A repository that documents its own layout for plans keeps it; these conventions fill what it leaves open.
+The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin. A repository with its own layout for plans is offered this one once, with `flow:design-folder`; until the user says yes it keeps its own, and these conventions fill what that leaves open.
 
 Design lives in the repository, tracked and visible. `design/` describes what is built, `design/plans/` what is not built yet, and a plan shrinks as its iterations ship until its folder is removed.
 
@@ -42,7 +42,7 @@ docs/                  how to use what is built
 
 `<name>` is a short kebab-case name for the goal; the tracker item is linked from the README. Create only the files the work needs: work of one iteration may have nothing but its iteration plan.
 
-**Setting it up.** The first plan in a repository creates `design/README.md` and adds `design/**/work/` to `.gitignore`. In a repository with other owners and no `design/` folder, ask once before adding it; on a no, use the same folders and keep them out of git with `design/` in the file `git rev-parse --git-path info/exclude` names.
+**Setting it up.** About to write a plan in a repository without `design/README.md`, use `flow:design-folder` first: it creates the folder in a new project, and offers to move design docs and plans kept elsewhere. A review or a triage never starts that. In a repository with other owners that turns the folder down and has no place of its own for plans, use the same folders and keep them out of git with `design/` in the file `git rev-parse --git-path info/exclude` names.
 
 **`work/` is the only untracked part:** progress ledger (`ledger.md`), raw agent reports (`reports/<area>.md`), mockups (`mockups/`), demo scripts, seed scripts and recordings (`demo/<n>/`), and review lists (`review/pr-<number>.md`). With worktrees it lives in the main checkout, and every session uses it by absolute path. What the plan rests on moves from a report into `findings.md`.
 
