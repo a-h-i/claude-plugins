@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p src .planning/archive-projects
+mkdir -p src design/plans/archive-projects/iterations design/plans/archive-projects/work/demo/1
 cat > src/projects.html <<"HTML"
 <!doctype html><title>Project</title>
 <main><h1 id="name">Apollo</h1><span id="status">Active</span>
@@ -10,12 +10,12 @@ HTML
 cat > src/api.py <<"PY"
 # POST /projects/<id>/archive  (owner only) -> 200 {"status": "archived"}; archived projects are read-only.
 PY
-cat > .planning/archive-projects/plan.md <<"MD"
-# Slice: users can archive a project from the project page
+cat > design/plans/archive-projects/iterations/1-archive.md <<"MD"
+# Iteration 1: users can archive a project from the project page
 - Owners see an "Archive project" button; after confirming, the status shows "Archived" and the button is disabled.
 - Non-owners do not see the button.
 MD
-cat > .planning/archive-projects/demo.md <<"MD"
+cat > design/plans/archive-projects/work/demo/1/demo.md <<"MD"
 # Demo: archive a project
 
 ## Starting state

@@ -1,6 +1,6 @@
 # Design system folder format
 
-The folder (default `design-system/` at the repo root, or the path the repo or user names) is the
+The folder (`design/system/`, or the path the repo or user names) is the
 contract between `design-system`, which writes it, and `mockups`, which builds pages from it.
 
 | File | Holds |

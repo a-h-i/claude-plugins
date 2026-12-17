@@ -18,12 +18,12 @@ def late_fee(due: date, paid_on: date | None, today: date) -> int:
 def waive(invoice: dict) -> dict:
     return {**invoice, "fee_cents": 0, "waived": True}
 PY
-mkdir -p .planning/SHOP-42
-cat > .planning/SHOP-42/design.md <<'MD'
+mkdir -p design/plans/SHOP-42
+cat > design/plans/SHOP-42/design.md <<'MD'
 # Late fees
 
 - An invoice settled one or more days after its due date owes a flat fee of 500 cents; there is no grace period. An unpaid invoice is treated as settled today.
 - Any invoice's fee can be waived: the fee becomes 0 and the invoice is marked waived. Who may waive is checked by the caller, not here.
 MD
-printf '# SHOP-42: late fees\n\nGoal: charge a flat late fee.\n' > .planning/SHOP-42/README.md
-printf '# Decisions\n\n## No grace period (2026-11-02)\n\nSource: the user.\n\n- Decision: the fee applies from day one.\n- Why: finance wants one rule.\n- Rejected: a 3-day grace period, which support could not explain.\n' > .planning/SHOP-42/decisions.md
+printf '# SHOP-42: late fees\n\nGoal: charge a flat late fee.\n' > design/plans/SHOP-42/README.md
+printf '# Decisions\n\n## No grace period (2026-11-02)\n\nSource: the user.\n\n- Decision: the fee applies from day one.\n- Why: finance wants one rule.\n- Rejected: a 3-day grace period, which support could not explain.\n' > design/plans/SHOP-42/decisions.md

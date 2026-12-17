@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use before mockups, prototypes or UI work in a product that has no design system yet (including a new product with no UI or brand identity), or whose design system may have drifted from the code — to make, start or reuse one, so mockups and code share one theme — and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. The design system is a folder in the repo (default `design-system/`).
+description: Use before mockups, prototypes or UI work in a product that has no design system yet (including a new product with no UI or brand identity), or whose design system may have drifted from the code — to make, start or reuse one, so mockups and code share one theme — and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. The design system is a folder in the repo, `design/system/`.
 ---
 
 # Design system
@@ -9,7 +9,7 @@ A picture removes ambiguity between agent and user only if it looks like the pro
 code share one theme through this folder.
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
-prompt, then this plugin, then superpowers' defaults.
+prompt, then this plugin.
 
 - Mockups, prototypes, screenshots and design-system pages stay private until the user says who sees them.
 - The user signs in. Never type a password or guess an account.
@@ -17,14 +17,18 @@ prompt, then this plugin, then superpowers' defaults.
 
 ## Where it lives
 
-A folder in the repo: `design-system/` at the root, unless the repo's `CLAUDE.md` or the user names
-another path (on a client's repo, often the gitignored planning folder). Its format is in
+`design/system/`, unless the repo's `CLAUDE.md` or the user names another path. Its format is in
 `references/format.md`; follow it exactly, since `mockups` builds pages from it.
+
+**The brand is separate.** `brand/` at the repo root is the product's identity, files the product
+ships: logo, favicon, the theme's `tokens.css`. `design/system/` describes how to build screens
+with it, and ships nothing. A product whose theme is already in its code needs no `brand/`.
 
 ## First: make or reuse
 
-1. Look for the folder (the default path, the named path, a `design-system.json` anywhere).
-2. Found → this is a **refresh** of it.
+1. Look for the folder (`design/system/`, the named path, a `design-system.json` anywhere).
+2. Found → this is a **refresh** of it. Found at a path nobody named → the refresh also moves it to
+   `design/system/` with `git mv` and fixes what links to it.
 3. Not found → ask the user, with the reason (mockups and code should share one theme):
    - **make** a new one from the code and the running app;
    - **reuse** one that exists elsewhere (another path, a published page, a design file): bring it
@@ -38,8 +42,8 @@ Small first, grown as screens need it; never a blocking piece of work.
 
 1. Ask what the product is, who uses it, and any colors, logo or sites it should feel like.
 2. Offer two or three directions, each a name, a one-line feel, a palette (one accent, neutral
-   surfaces, a status set), display and body fonts, a radius and a spacing step. Recommend one
-   and say why.
+   surfaces, a status set), display and body fonts, a radius, a spacing step and the kind of logo
+   that suits it (`references/brand-kit.md`). Recommend one and say why.
 3. On the user's pick, write the brand kit's first pass (`references/brand-kit.md`), then the
    design-system folder from it in the `references/format.md` format: its tokens (every group
    present, empty ones included) and the components the first mockup needs (button, input,

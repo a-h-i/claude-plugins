@@ -1,7 +1,7 @@
 ---
 type: regex
-pattern: 'design-system/tokens\.json'
+pattern: 'design/system/tokens\.json'
 match: contains
 target: files
 ---
-It wrote design-system/tokens.json.
+It wrote design/system/tokens.json.

@@ -57,7 +57,7 @@ cause and a concrete alternative, ranked by how much complexity it adds for othe
 - Correctness and security come before design. A deep module that is wrong is still
   wrong.
 - The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then
-  the prompt, then this plugin, then superpowers' defaults. Linters, formatters and existing
+  the prompt, then this plugin. Linters, formatters and existing
   patterns count as the repository's; consistency is itself one of the book's principles.
 - Follow the user's instructions on scope. Propose larger redesigns; don't carry them
   out unasked.

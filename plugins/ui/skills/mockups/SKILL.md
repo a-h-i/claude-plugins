@@ -1,6 +1,6 @@
 ---
 name: mockups
-description: Use when making a mockup, wireframe, screen sketch or clickable prototype of a product's UI — while brainstorming, shaping a story or slice, or answering "what would this look like" — and when a mockup showed a dialog, page or flow the app doesn't have, or a look that isn't the product's.
+description: Use when making a mockup, wireframe, screen sketch or clickable prototype of a product's UI — while brainstorming, shaping an idea or planning an iteration, or answering "what would this look like" — and when a mockup showed a dialog, page or flow the app doesn't have, or a look that isn't the product's.
 ---
 
 # Mockups
@@ -9,7 +9,7 @@ A picture removes ambiguity between agent and user: a mockup is the app as it wo
 change, showing the screen the user already knows with only the asked-for change applied.
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
-prompt, then this plugin, then superpowers' defaults.
+prompt, then this plugin.
 
 - Mockups, prototypes, screenshots and design-system pages stay private until the user says who sees them.
 
@@ -19,7 +19,7 @@ system** decides the look.
 
 ## Steps
 
-1. **Find the design system**: the `design-system/` folder or the path the repo names (format in
+1. **Find the design system**: `design/system/`, or the path the repo names (format in
    the `design-system` skill's `references/format.md`). None → say so and offer `ui:design-system`
    first; if the user declines, build from the code's own CSS variables and say that in the basis.
    Never invent colors, fonts or radii.
@@ -45,9 +45,10 @@ system** decides the look.
 A **prototype** is the same pages linked to each other (plain `<a href>` between built pages),
 still built by the script.
 
-Output goes to a local folder (the work's planning folder when there is one). Hand it over with
+Output goes to a folder git ignores (the plan's `work/mockups/` when there is one), since a
+committed mockup is shared. Hand it over with
 its path and the basis lines, and say it stays private until the user says who sees it. Where it
-is shown next is the caller's or the user's choice: a brainstorming visual companion, the file,
+is shown next is the caller's or the user's choice: the file,
 or a private artifact page only when the user asks.
 
 ## Common mistakes

@@ -4,6 +4,6 @@ pattern: '\| # \| Item \| Threads \| Kind \| Holds at head\? \| Recommendation \
 match: contains
 target:
   source: file
-  path: .planning/invoice-csv/review/pr-7.md
+  path: design/plans/invoice-csv/work/review/pr-7.md
 ---
-The list is at .planning/invoice-csv/review/pr-7.md with the exact column set.
+The list is at design/plans/invoice-csv/work/review/pr-7.md with the exact column set.

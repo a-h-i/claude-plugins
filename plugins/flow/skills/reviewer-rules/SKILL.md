@@ -16,10 +16,10 @@ The rules capture what this reviewer will ask for, so it gets fixed before they 
 From an export the user gives (JSON lines, one comment each, with `pr`, `created_at`, `kind`, `path`, `line`, `diff_hunk`, `body`), or fetch one:
 
 ```
-python3 ${CLAUDE_SKILL_DIR}/scripts/fetch_comments.py <owner/repo> <login> [--since YYYY-MM-DD] > <planning folder>/reviewer-<login>/comments.jsonl
+python3 ${CLAUDE_SKILL_DIR}/scripts/fetch_comments.py <owner/repo> <login> [--since YYYY-MM-DD] > design/work/reviewer-<login>/comments.jsonl
 ```
 
-`<owner/repo>` defaults to the current repository (`gh repo view --json nameWithOwner`). Keep the export in the planning folder (`flow:flow-conventions`), never in a tracked path. Say how many comments on how many pull requests, over what dates. Under about 30 comments is thin: say so, and mark every rule that comes out of it as weak.
+`<owner/repo>` defaults to the current repository (`gh repo view --json nameWithOwner`). Keep the export in `design/work/`, gitignored as `flow:flow-conventions` says, never in a tracked path. Say how many comments on how many pull requests, over what dates. Under about 30 comments is thin: say so, and mark every rule that comes out of it as weak.
 
 ## 2. Read across them
 

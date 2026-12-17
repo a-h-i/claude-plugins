@@ -62,7 +62,7 @@ them in order.
 
 - Correctness and security come before style. A clean bug is still a bug.
 - The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then
-  the prompt, then this plugin, then superpowers' defaults. Linter and formatter settings and
+  the prompt, then this plugin. Linter and formatter settings and
   established local patterns count as the repository's. Follow them, and mention a conflict
   with this school only if it matters.
 - The user's instructions set the scope. Don't widen it: suggest larger refactors as

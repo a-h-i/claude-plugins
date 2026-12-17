@@ -6,7 +6,7 @@ description: Use when spawning, briefing, naming or resuming subagents for a pie
 # Subagent team
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
-prompt, then this plugin, then superpowers' defaults. A model, a naming scheme or a report
+prompt, then this plugin. A model, a naming scheme or a report
 location the user has set wins over anything below.
 
 The session that spawns subagents is the **lead**: the only coordinator and the only one who
