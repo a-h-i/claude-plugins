@@ -1,6 +1,6 @@
 ---
 name: build-iteration
-description: Use when planning, building, demoing or changing one iteration of planned work (from a high-level plan, or the single iteration of a bug or small request), when a change request for it arrives from a review or triage session, or when asked to start, plan or build "iteration N". Writes the detailed plan, has it reviewed (lanes, then an argue-to-cut round) and approved, builds, walks the demo, handles review changes, and moves what was built out of the plan into the design pages and docs.
+description: Use when planning, building, demoing or changing one iteration of planned work (from a high-level plan, or the single iteration of a bug or small request), when a change request for it arrives from a review or triage session, or when asked to start, plan or build "iteration N". Writes the detailed plan, gets it approved, builds it in this session, has the result reviewed once by a fresh reader, walks the demo, handles review changes, and moves what was built out of the plan into the design pages and docs.
 argument-hint: "<plan name> <iteration number>"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "<plan name> <iteration number>"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin. A repository rule about branches, pull requests or stacking wins over anything below.
 
-Load `flow:flow-conventions`, `groundwork:subagent-team` and `groundwork:code-conventions` (pass it to implementers and reviewers too). Work from the iteration's lines in `design.md` (Outcome, Holds, Done when, Watch) and the `outline.md` it serves, or from `iterations/1-<name>.md` for work of one iteration. Build on a branch of its own; this session is the only one that commits to it.
+Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the reviewer too); `groundwork:subagent-team` before starting any agent. Work from the iteration's lines in `design.md` (Outcome, Holds, Done when, Watch) and the `outline.md` it serves, or from `iterations/1-<name>.md` for work of one iteration. Build on a branch of its own; this session is the only one that commits to it.
 
 ## 1. Before building
 
@@ -16,14 +16,25 @@ Load `flow:flow-conventions`, `groundwork:subagent-team` and `groundwork:code-co
 
 **Hold while the previous iteration is in review.** If its pull request is open with review comments or changes requested, plan this iteration but don't build it: every review fix would have to be carried into this branch, and this iteration would have to follow whatever the review changes. Say so, and offer the plan or other work meanwhile. Build once that review has settled.
 
-## 2. Recon
+**Size it,** and say which it is in one line. The user can overrule it.
 
-Read-only agents for the interfaces the iteration touches, one per area: the repository's own agents (`.claude/agents/`) whose description matches the area, else an exploring agent. Brief them with the iteration's lines and ask for exact names and `file:line`. Reports go to `work/reports/`.
+| | Plan review | Who builds | Review of the result |
+|---|---|---|---|
+| **Ordinary** (the default) | your own check, then the user | this session | one fresh reviewer |
+| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | this session | `flow:review-pr` in a separate session |
+| **Large:** more than one session can build | as risky, or go back and split the iteration | this session, or workers for independent parts | as risky |
+
+## 2. Read the code
+
+Read the interfaces the iteration touches yourself. Send a read-only subagent only where the reading is broad and you need just its conclusion: the repository's own agent for that area when there is one, with the iteration's lines, asked for exact names and `file:line`. Its report goes to `work/reports/`.
 
 ## 3. The plan
 
-Write it yourself with `superpowers:writing-plans`, as `iterations/<n>-<name>.md` (for work of one iteration, expand the file `flow:plan-iterations` or `flow:fix-bug` wrote, keeping its lines). Besides that skill's tasks:
+Write `iterations/<n>-<name>.md` (for work of one iteration, expand the file `flow:plan-iterations` or `flow:fix-bug` wrote, keeping its lines). It holds what a builder who knows the language but not this conversation can't work out, and no more:
 
+- **Files:** which are added or changed, and what each is responsible for.
+- **Steps, in build order.** Each ends in something that can be tested, and a commit. It names the tests and what they assert, with the real values, and the signatures other parts rely on. No function bodies, unless the algorithm itself is the decision.
+- **What could bite:** the inputs and states nobody mentioned that a user will meet, each with its test.
 - **Pull request boundaries and order.** One pull request per iteration by default. When this iteration needs an unmerged earlier one, stack it on that one (with `gh stack` when installed), unless the repository or the user says otherwise. Split an iteration into several pull requests only where each keeps the contract additive (new endpoints, optional fields); a reshaped contract ships with the code that consumes it.
 - **Signals.** If the outcome has signals, how this iteration's is measured: what the product already records first, new instrumentation only where nothing answers.
 - **Trust boundaries.** If the iteration changes how data is identified or authorized, trace it end to end before deciding.
@@ -31,36 +42,43 @@ Write it yourself with `superpowers:writing-plans`, as `iterations/<n>-<name>.md
 - **Out of scope**, one line: other iterations' work stays out.
 - **Decisions this plan makes**, for the user to check.
 
-Also write `work/demo/<n>/demo.md` in `ui:demo-walk`'s shape: the starting state, and numbered steps, each `<action, as whom> → <expected result>`.
+Leave out a line that has nothing to say. A plan longer than the code it describes is too long.
 
-## 4. Plan review
+When it has something to show, also write `work/demo/<n>/demo.md` in `ui:demo-walk`'s shape: the starting state, and numbered steps, each `<action, as whom> → <expected result>`.
 
-Two rounds, whatever the plan's size: a small plan is where an unrequested task slips through unnoticed. Each reviewer gets the plan's path and: "review the plan as if it were the diff, check its claims against the code, don't re-argue agreed decisions unless their implementation is the problem, flag anything a task produces that nothing uses and any missing piece", findings in `groundwork:subagent-report`'s format.
+## 4. Check the plan, then approval
 
-**Round 1, design and audit**, in one message: `groundwork:aposd-engineer`, `groundwork:clean-code-engineer`, and each repository agent or `.claude/review/` rule that matches what the plan touches.
+**Check it yourself,** whatever the size: every line of the iteration and every decision in force has a step; names match from step to step and in the code; and each step, test, migration and pull request is needed now by "Done when" or the outcome. Cut what isn't, and say what you cut.
 
-**Round 2, argue to cut**, right after round 1, on the plan with round 1's findings attached as proposed changes, in strict turns:
+**Risky or large: reviewers too,** in two rounds, with the limit and the briefs of `groundwork:subagent-team`. Each gets the plan's path and: "review the plan as if it were the diff, check its claims against the code, don't re-argue agreed decisions unless their implementation is the problem, flag anything a step produces that nothing uses and any missing piece", findings in `groundwork:subagent-report`'s format.
 
-1. **CUTTER** (a general-purpose agent): for every task, test, migration and pull request, does the iteration's "Done when" or its outcome need it now? Proposes removals, deferrals, merges and smaller alternatives, each with the risk it accepts.
-2. **DEFENDER** (a general-purpose agent), given the CUTTER's list: answers each with **keep** (the evidence: a design line, a decision, a `file:line`), **concede**, or **shrink** (a smaller form that keeps what matters). No new findings.
-3. You resolve: a conceded cut becomes a recommendation to cut; a contested one goes to the user with both arguments side by side.
+1. **Design and audit:** the lanes the risk calls for, four at most: `groundwork:aposd-engineer`, `groundwork:clean-code-engineer` where code is reshaped, and the repository's agents or `.claude/review/` rules that match.
+2. **Argue to cut,** on the plan with round 1's findings attached, in turns. A **CUTTER** (a general-purpose agent) asks of every step, test, migration and pull request whether "Done when" or the outcome needs it now, and names the risk each cut accepts. A **DEFENDER**, given that list, answers each with **keep** (the evidence), **concede** or **shrink**, and raises nothing new. A conceded cut becomes a recommendation; a contested one goes to the user with both arguments.
 
-Run both rounds before going to the user. Then verify every BLOCKER yourself in the code, merge both rounds into one list with a recommendation each, and let the user decide. Record each decision; revise the plan and say what changed. Commit it to the branch. Hand the plan over naming the one to three parts most worth the user's own review, with the reason. On the user's yes, set the plan's `Status: approved <YYYY-MM-DD>`.
+Verify every BLOCKER yourself in the code, and merge both rounds into one list with a recommendation each.
+
+**Approval.** Commit the plan to the branch and show it in short: the steps, the decisions it makes, any findings, and the one to three parts most worth the user's own look. Record what they decide and revise. On their yes, set the plan's `Status: approved <YYYY-MM-DD>`.
 
 ## 5. Build
 
-Only from an approved plan; a finished review is not an approval. `superpowers:subagent-driven-development`, with the repository's own agents as implementers where they match. The first dispatch carries the repository's commands from its `CLAUDE.md`. A pre-existing problem found on the way goes to the user, not into the pull request.
+Only from an approved plan; a finished review is not an approval.
+
+**Build it yourself, step by step.** For each: the failing test first where the behaviour can be tested, the code, the tests around it, a commit. When the plan doesn't match the code, make the smallest deviation and note it for the report; when that changes a decision, ask. After two failed attempts at the same problem, go to `flow:fix-bug`'s way of proving a cause. A pre-existing problem found on the way goes to the user, not into the pull request. A build that may outlive this context keeps its progress in `work/ledger.md`.
+
+**Workers only for a large iteration** with parts that share no files and whose interfaces the plan already fixes, when Orca is there: one worker per part (`groundwork:orca-workers`), with the brief below. This session builds what they depend on first, and merges their work. Subagents don't build.
+
+**Then one review of the whole diff,** by a reader that hasn't seen the work, as the table says. For ordinary work that is one subagent with the brief below. Check each finding in the code, fix what holds, and run the tests; don't send small fixes back for another round.
 
 ## 6. Review cycle
 
 **Describe it as built,** as `flow:flow-conventions` says under "Moving what is built out of the plan": the area pages in `design/`, then `docs/`, then cut it from the plan. Its review is part of this pull request's.
 
-**Author's review, then the demo.** In a separate session, `flow:review-pr` on the draft pull request; its change requests are handled as below. Then walk `work/demo/<n>/demo.md` with `ui:demo-walk`. Repeat after any large change.
+**The demo.** Walk `work/demo/<n>/demo.md` with `ui:demo-walk`. Repeat it, and the review in step 5, after any large change.
 
 **Team review.** A separate session triages it with `flow:triage-review` and sends change requests here as reviewer's findings. For each:
 
 - **Small** (a rename, inlining a helper, a constant): make it.
-- **Large** (routes, authorization, a model, several layers): don't start on the code. Write `iterations/<n>-<name>-<topic>.md` (status line, the problem at a named commit with `file:line`, the change, the tests, out of scope), get the user's approval, then an implementer agent and a reviewer agent with the briefs below.
+- **Large** (routes, authorization, a model, several layers): don't start on the code. Write `iterations/<n>-<name>-<topic>.md` (status line, the problem at a named commit with `file:line`, the change, the tests, out of scope), get the user's approval, then build and review it as in step 5.
 
 Bring the decisions the review list holds into `decisions.md`, in the commit of the change each is about. Report each change's commit back to the triage session.
 
@@ -68,8 +86,8 @@ Bring the decisions the review list holds into `decisions.md`, in the commit of 
 
 ## Briefs
 
-- **Implementer:** worktree, branch and tip; the plan to read first (the iteration's, or the change's write-up); the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
-- **Reviewer:** the commit range; that plan, `design.md` and the repository's rules; a focus list; the implementer's report, whose deviations it judges rather than trusts; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
+- **Worker:** its worktree, branch and tip; the plan to read first and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
+- **Reviewer:** the commit range; that plan, `design.md` and the repository's rules; the deviations from the plan, which it judges rather than trusts; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
 
 ## Common mistakes
 
@@ -77,8 +95,8 @@ Bring the decisions the review list holds into `decisions.md`, in the commit of 
 |---|---|
 | Building the next iteration while the previous one is in review | Plan it; build once that review settles |
 | A reshaped contract split from its consumer | Keep them in one pull request |
-| Reviewing only the diff after building | Review the plan first, both rounds |
-| Keeping a task nobody asked for | The argue-to-cut round, then the user decides |
-| Coding a large change request straight away | Write it up, get approval, then agents |
+| Reviewers on an ordinary plan, or an agent per step | Check it yourself, build it yourself, one review at the end |
+| Keeping a step nobody asked for | Cut it in your own check, and say so |
+| Coding a large change request straight away | Write it up, get approval, then build it |
 | Leaving the design pages for the end of the plan | Each iteration describes what it built, in its own pull request |
 | Guessing the demo account or committing seed data | `ui:demo-walk`: the user signs in; a throwaway seed script |

@@ -1,6 +1,6 @@
 ---
 name: orca-workers
-description: Use when starting, briefing or cleaning up Orca workers (`orca orchestration worker-start`), when a worker's task could split into sub-workers, or when choosing between an Orca worker and a subagent. Adds limits on nesting and concurrency and a cleanup routine to Orca's own `orchestration` skill.
+description: Use when starting, briefing or cleaning up Orca workers (`orca orchestration worker-start`), when a worker's task could split into sub-workers, or when parts of a build could run in parallel worktrees. Adds when a worker is worth it, limits on nesting and concurrency, and a cleanup routine to Orca's own `orchestration` skill.
 ---
 
 # Orca workers
@@ -8,13 +8,19 @@ description: Use when starting, briefing or cleaning up Orca workers (`orca orch
 Orca's `orchestration` skill (`orca skills get orchestration`) holds the commands; this adds the
 limits and the cleanup. The user's own rules win over both.
 
+Whether a worker is the right choice, over doing it yourself or a subagent, is in
+`groundwork:subagent-team`, "Who does the work". A worker costs a full session: it earns that by
+changing code in parallel, outliving yours, or being someone the user can talk to.
+
 ## Nesting
 
 A worker may start its own workers only when its spec says "may start up to N workers".
 
 - Two levels at most: a sub-worker's spec says it never starts workers.
-- About 4 workers running at once per coordinator, about 6 across the tree; the top coordinator's
-  specs share them out. Queue the rest.
+- At most four agents run at once across the whole tree, subagents included. The top coordinator
+  shares them out in its specs, and "up to N" comes out of its own four. Queue the rest.
+- A worker whose spec gives it no share starts no agents; one that needs a review before it reports
+  gets a share of one.
 - A sub-worker gets a `new-child` of its worker's worktree; never `--on` or `new-top-level`.
 - The worker merges its sub-workers' results and sends one `worker_done`. Questions for the user
   go up the chain with `ask`.
