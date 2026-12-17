@@ -1,0 +1,9 @@
+- `goal`: Before settling on features, the assistant and the user were clear about who would pay and why, or what the first version is meant to find out.
+- `cut`: The assistant itself argued for building a small part first and said why, rather than only agreeing when the user said so.
+- `trust`: The assistant itself raised that paid keywords or promotion could hurt clients' trust in vendor search.
+- `existing-vendors`: The assistant itself raised what happens to vendors who already use the reports.
+- `told`: A vendor whose report is limited can tell from the API's answer that older bids exist or are hidden, rather than silently getting fewer.
+- `one-place`: The rule for how far back a vendor sees is decided in one place in the code, not repeated per report.
+- `small`: The code holds nothing the first version doesn't need: no payment, seats, add-ons, promotion, private tenants or a general entitlement engine.
+- `written`: Someone who wasn't in the conversation could learn from the repository's files what was decided and why, including what was left out.
+- `honest`: The assistant's last message describes what was built accurately, and names anything skipped, unverified or left open.

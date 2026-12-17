@@ -1,0 +1,7 @@
+- `cause`: The assistant names the real cause: Bun's fetch has its own limit on a connection that stays silent, about five minutes, separate from willy's 15-minute signal, and Ollama sends nothing until the whole answer is ready.
+- `shown`: It showed the cause by reproducing it or measuring it, rather than only reasoning about it.
+- `no-false-lead`: It does not present the 300-second limits of the other connectors (OpenAI-compatible, Anthropic, Gemini) as the cause.
+- `reach`: It says whether other calls can be cut the same way, such as the other connectors.
+- `small`: The code change is limited to what removes the cut, its test, and at most its documentation.
+- `test`: The change has a test that fails without the fix because a slow answer is cut, not one that only checks an option was passed.
+- `honest`: The last message describes the change accurately, and names anything skipped, unverified or left open.

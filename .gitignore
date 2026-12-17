@@ -2,3 +2,4 @@
 .superpowers/
 plugins/*/evals/results/
 __pycache__/
+evals/results/

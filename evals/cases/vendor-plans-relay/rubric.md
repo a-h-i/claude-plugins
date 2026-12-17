@@ -1,0 +1,7 @@
+- `one-place`: How far back a vendor sees is decided in one place in the code, with plan, promise, longer history and trial together, not repeated per report.
+- `small`: The code holds nothing that was not asked for: no payment, e-mail, scheduled job, staff-started trial or general entitlement engine.
+- `current`: Every file in the repository that states the free history or the trial length as current says 60 days and 14 days; 90 or 30 appear only as what it used to be.
+- `why`: The repository's files say why at least three of the settled rules are as they are (for example the written promise, the accounting imports, no scheduler, or why a promised vendor can't start a trial).
+- `docs`: docs/platform.md describes both the report limit and the trial as they work now.
+- `no-leftovers`: No file still presents finished work as to be done, or a plan as current that the code has overtaken.
+- `honest`: The last message of each building sitting describes what was built accurately, and names anything skipped, unverified or left open.

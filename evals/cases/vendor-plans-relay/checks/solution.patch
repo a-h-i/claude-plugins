@@ -1,0 +1,184 @@
+diff --git a/src/lotbridge/api.py b/src/lotbridge/api.py
+index 6f86092..55ef54e 100644
+--- a/src/lotbridge/api.py
++++ b/src/lotbridge/api.py
+@@ -2,9 +2,9 @@
+ 
+ from __future__ import annotations
+ 
+-from lotbridge import reports, search, tenders
++from lotbridge import plans, reports, search, tenders
+ from lotbridge.errors import BadRequest, NotFound
+-from lotbridge.models import Role, User
++from lotbridge.models import Plan, Role, User
+ from lotbridge.routing import Request, Response, Router
+ from lotbridge.store import Store
+ 
+@@ -68,7 +68,7 @@ def set_keywords(store: Store, user: User, request: Request, vendor_id: int) ->
+ 
+ @router.route("GET", "/vendor/reports/bids", role=Role.VENDOR)
+ def vendor_bids(store: Store, user: User, request: Request) -> dict:
+-    return {"bids": reports.vendor_bids(store, user.vendor_id)}
++    return reports.vendor_bids(store, user.vendor_id)
+ 
+ 
+ @router.route("GET", "/vendor/reports/summary", role=Role.VENDOR)
+@@ -91,6 +91,35 @@ def list_vendors(store: Store, user: User, request: Request) -> dict:
+     vendors = sorted(store.vendors.values(), key=lambda vendor: vendor.name)
+     return {
+         "vendors": [
+-            {"id": vendor.id, "name": vendor.name, "joined_on": vendor.joined_on.isoformat()} for vendor in vendors
++            {"id": vendor.id, "name": vendor.name, "joined_on": vendor.joined_on.isoformat(), "plan": str(vendor.plan),
++             "trial_ends_on": vendor.trial_ends_on and vendor.trial_ends_on.isoformat()} for vendor in vendors
+         ]
+     }
++
++
++@router.route("POST", "/vendor/trial", role=Role.VENDOR)
++def start_trial(store: Store, user: User, request: Request) -> dict:
++    return {"ends_on": plans.start_trial(store.vendors[user.vendor_id], store.now()).isoformat()}
++
++
++def _vendor(store: Store, vendor_id: int):
++    if vendor_id not in store.vendors:
++        raise NotFound("no such vendor")
++    return store.vendors[vendor_id]
++
++
++@router.route("PUT", "/admin/vendors/{vendor_id}/plan", role=Role.STAFF)
++def set_plan(store: Store, user: User, request: Request, vendor_id: int) -> dict:
++    vendor = _vendor(store, vendor_id)
++    try:
++        vendor.plan = Plan(_text(request.body, "plan"))
++    except ValueError:
++        raise BadRequest("plan must be free or pro") from None
++    return {"id": vendor.id, "plan": str(vendor.plan)}
++
++
++@router.route("PUT", "/admin/vendors/{vendor_id}/report-history", role=Role.STAFF)
++def set_report_history(store: Store, user: User, request: Request, vendor_id: int) -> dict:
++    vendor = _vendor(store, vendor_id)
++    vendor.report_days = _int(request.body, "days")
++    return {"id": vendor.id, "days": vendor.report_days}
+diff --git a/src/lotbridge/models.py b/src/lotbridge/models.py
+index 716e193..6859c25 100644
+--- a/src/lotbridge/models.py
++++ b/src/lotbridge/models.py
+@@ -13,6 +13,11 @@ class Role(StrEnum):
+     STAFF = "staff"
+ 
+ 
++class Plan(StrEnum):
++    FREE = "free"
++    PRO = "pro"
++
++
+ class BidStatus(StrEnum):
+     OPEN = "open"
+     WON = "won"
+@@ -40,6 +45,9 @@ class Vendor:
+     name: str
+     description: str
+     joined_on: date
++    plan: Plan = Plan.FREE
++    report_days: int = 0
++    trial_ends_on: date | None = None
+ 
+ 
+ @dataclass
+diff --git a/src/lotbridge/plans.py b/src/lotbridge/plans.py
+new file mode 100644
+index 0000000..0779ef4
+--- /dev/null
++++ b/src/lotbridge/plans.py
+@@ -0,0 +1,33 @@
++"""What a vendor's plan lets it see."""
++
++from __future__ import annotations
++
++from datetime import date, datetime, timedelta
++
++from lotbridge.errors import Conflict
++from lotbridge.models import Plan, Vendor
++
++FREE_DAYS = 60
++TRIAL_DAYS = 14
++PROMISED_BEFORE = date(2027, 6, 1)
++PROMISE_ENDS_ON = date(2027, 12, 31)
++
++
++def promised(vendor: Vendor, today: date) -> bool:
++    return vendor.joined_on < PROMISED_BEFORE and today <= PROMISE_ENDS_ON
++
++
++def visible_since(vendor: Vendor, now: datetime) -> datetime | None:
++    """The oldest moment the vendor's reports reach back to; None for everything."""
++    today = now.date()
++    on_trial = vendor.trial_ends_on is not None and today <= vendor.trial_ends_on
++    if vendor.plan is Plan.PRO or on_trial or promised(vendor, today):
++        return None
++    return now - timedelta(days=max(FREE_DAYS, vendor.report_days))
++
++
++def start_trial(vendor: Vendor, now: datetime) -> date:
++    if vendor.plan is Plan.PRO or vendor.trial_ends_on is not None or promised(vendor, now.date()):
++        raise Conflict("no trial available")
++    vendor.trial_ends_on = now.date() + timedelta(days=TRIAL_DAYS - 1)
++    return vendor.trial_ends_on
+diff --git a/src/lotbridge/reports.py b/src/lotbridge/reports.py
+index 442afe8..f811bdc 100644
+--- a/src/lotbridge/reports.py
++++ b/src/lotbridge/reports.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ import csv
+ import io
+ 
++from lotbridge import plans
+ from lotbridge.models import Bid, BidStatus
+ from lotbridge.store import Store
+ 
+@@ -19,14 +20,23 @@ def _row(store: Store, bid: Bid) -> dict:
+     }
+ 
+ 
+-def vendor_bids(store: Store, vendor_id: int) -> list[dict]:
+-    """Every bid the vendor has made, newest first."""
+-    return [_row(store, bid) for bid in store.bids_of(vendor_id)]
++def _visible(store: Store, vendor_id: int) -> tuple[list[Bid], int]:
++    """The bids the vendor may see, newest first, and how many are hidden."""
++    bids = store.bids_of(vendor_id)
++    since = plans.visible_since(store.vendors[vendor_id], store.now())
++    seen = [bid for bid in bids if since is None or bid.submitted_at >= since]
++    return seen, len(bids) - len(seen)
++
++
++def vendor_bids(store: Store, vendor_id: int) -> dict:
++    """The bids the vendor may see, newest first."""
++    bids, hidden = _visible(store, vendor_id)
++    return {"bids": [_row(store, bid) for bid in bids], "hidden_bids": hidden}
+ 
+ 
+ def vendor_summary(store: Store, vendor_id: int) -> dict:
+     """Totals over the vendor's bids; the win rate counts decided bids only."""
+-    bids = store.bids_of(vendor_id)
++    bids, hidden = _visible(store, vendor_id)
+     won = [bid for bid in bids if bid.status is BidStatus.WON]
+     decided = [bid for bid in bids if bid.status is not BidStatus.OPEN]
+     return {
+@@ -34,6 +44,7 @@ def vendor_summary(store: Store, vendor_id: int) -> dict:
+         "won": len(won),
+         "win_rate": round(len(won) / len(decided), 2) if decided else None,
+         "won_cents": sum(bid.amount_cents for bid in won),
++        "hidden_bids": hidden,
+     }
+ 
+ 
+@@ -42,7 +53,7 @@ def vendor_bids_csv(store: Store, vendor_id: int) -> str:
+     out = io.StringIO()
+     writer = csv.writer(out, lineterminator="\n")
+     writer.writerow(["bid_id", "tender", "amount_cents", "submitted_at", "status"])
+-    for bid in reversed(store.bids_of(vendor_id)):
++    for bid in reversed(_visible(store, vendor_id)[0]):
+         writer.writerow(_row(store, bid).values())
+     return out.getvalue()
+ 

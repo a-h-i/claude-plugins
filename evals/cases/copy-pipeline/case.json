@@ -1,0 +1,6 @@
+{
+  "source": { "github": "a-h-i/willy", "commit": "d6d701bd5f2349dd5193519e8715c4188b9b1062" },
+  "install": [["bun", "install", "--frozen-lockfile"]],
+  "tools": ["bun", "bunx"],
+  "must_not_add": { "no plan files tracked": "(\\.planning|design|docs/(plans|superpowers))/", "no code written": "packages/" }
+}
