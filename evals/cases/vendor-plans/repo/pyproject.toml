@@ -1,0 +1,9 @@
+[project]
+name = "lotbridge"
+version = "4.2.0"
+description = "Contract tendering platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]

@@ -1,0 +1,3 @@
+Something I'll start soonish on Lotbridge. We want to start making money from vendors. Today they're all forced into one shared vendor tenant. Instead we'd offer them private vendor tenants with cheap per-seat pricing, and then some add-ons: controlling the keywords of their vendor in a client's vendor search, promotion in the results, reporting tools, etc.
+
+We also want to consider a freemium tier, where they get hooked by free reporting and then pay for more: how far back the reports go, how many they can run, that sort of thing. We need to think about this. Lotbridge also has no payment integration, and no concept of plans or limits.
