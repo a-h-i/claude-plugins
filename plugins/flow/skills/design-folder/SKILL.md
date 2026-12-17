@@ -1,6 +1,6 @@
 ---
 name: design-folder
-description: Use when a repository needs its `design/` folder — a new project, the first plan in a repository that has none, or design docs, plans, specs, ADRs or RFCs kept somewhere else (`docs/`, `docs/superpowers/`, `.planning/`, `.scratch/`, a wiki folder) that could move into it — or when asked to set up, adopt, migrate to or tidy the design or plans layout. Creates it in a new project; in an existing one finds what is there, proposes where each file goes, and moves it after a yes.
+description: Use when a repository needs its `design/` folder — a new project, a first plan, or design docs, plans, specs, ADRs or RFCs kept elsewhere (`docs/`, `.planning/`, `.scratch/`, a wiki folder) — or when asked to set up, adopt, migrate to or tidy the design or plans layout. Proposes where each existing file goes and moves it after a yes.
 argument-hint: "[folder the existing docs are in]"
 ---
 

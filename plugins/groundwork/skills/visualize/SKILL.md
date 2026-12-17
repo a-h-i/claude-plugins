@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Use when explaining or discussing a flow, a pipeline, a request or data path, a layered architecture, a state machine, or several components that interact, and when the user asks to visualize, draw, diagram or "show me" something. Explains with concise diagrams and code-shape sketches (pseudocode, call trees, file and component trees, diffs of shapes, Mermaid) instead of prose.
+description: Use when explaining or discussing a flow, a pipeline, a request or data path, a layered architecture, a state machine or several interacting components, and when asked to visualize, draw, diagram or "show me" something. Uses concise diagrams and code-shape sketches instead of prose.
 ---
 
 # Visualize

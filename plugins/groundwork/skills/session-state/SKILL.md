@@ -1,6 +1,6 @@
 ---
 name: session-state
-description: Use when a piece of work will outlive the conversation's context — a build over several tasks, a long design discussion, a review round, an investigation with many findings, orchestrating subagents, or work the user says will continue later — to keep its decisions, open questions, progress and findings in files a later or compacted session can resume from. Also when resuming such work.
+description: Use when work will outlive the conversation's context (a build over several tasks, a long design discussion, a review round, an investigation with many findings, orchestrating subagents, work to continue later), or when resuming such work. Keeps its decisions, open questions, progress and findings in files a later session can resume from.
 ---
 
 # Session state

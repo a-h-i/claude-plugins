@@ -1,6 +1,6 @@
 ---
 name: triage-review
-description: Use when a pull request has review comments to triage (your own or a teammate's, from people or bots), when new comments arrive on a pull request already triaged, or when asked to go through, sort out or answer a review. Collects every thread, verifies each finding against the code, keeps one working list per pull request and decides with the user; never edits code.
+description: Use when a pull request has review comments to go through, sort out, triage or answer (your own or a teammate's, from people or bots), or new ones arrive on one already triaged. Verifies each finding against the code, keeps one list per pull request and decides with the user; never edits code.
 argument-hint: "<PR number, or the review text>"
 ---
 

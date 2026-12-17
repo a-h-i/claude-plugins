@@ -1,6 +1,6 @@
 ---
 name: orca-workers
-description: Use when a lead session sends work to Orca workers and manages them, when starting, briefing, answering or cleaning up workers (`orca orchestration worker-start`), when a worker's task could split into sub-workers, or when parts of a build could run in parallel worktrees. Adds how the lead hands over, answers and checks work while it keeps talking to the user, limits on nesting and concurrency, and a cleanup routine to Orca's own `orchestration` skill.
+description: Use when a lead session sends work to Orca workers — starting, briefing, answering, checking or cleaning them up (`orca orchestration worker-start`), or when a worker's task could split into sub-workers or parallel worktrees. Adds handover, limits and cleanup to Orca's own `orchestration` skill.
 ---
 
 # Orca workers

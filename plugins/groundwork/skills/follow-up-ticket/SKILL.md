@@ -1,6 +1,6 @@
 ---
 name: follow-up-ticket
-description: Use when a problem found during other work (a review, a build, an investigation) should become a follow-up ticket or issue instead of being fixed now, or when asked to write, draft or file a follow-up, tech-debt or bug ticket. Writes the problem only, from the code, shows the text, and files it in the tracker only after a yes.
+description: Use when a problem found during other work should become a follow-up ticket or issue instead of being fixed now, or when asked to write, draft or file a follow-up, tech-debt or bug ticket. Writes the problem only, from the code, and files it only after a yes.
 argument-hint: "[the problem, a review finding, or a file:line]"
 ---
 

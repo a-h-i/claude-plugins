@@ -1,6 +1,6 @@
 ---
 name: fix-bug
-description: Use when something is broken and the user wants to know why or wants it fixed — a bug report, an error, a failing or flaky test, an incident, a slowdown, wrong data, "this is wrong", "find out why and fix it" — from a ticket, a thread, a customer report or a one-line symptom, or when a fix already tried didn't hold. Reproduces it, proves the root cause before changing any code, then fixes it with a regression test, or plans the fix when it is large or the user asked only for a plan.
+description: Use when something is broken and the user wants to know why or wants it fixed — a bug report, an error, a failing or flaky test, an incident, a slowdown, wrong data, "this is wrong" — or when a fix already tried didn't hold. Proves the root cause before changing code, then fixes it with a regression test, or plans the fix when it is large or only a plan was asked for.
 argument-hint: "[tracker key, link, or the symptom in your words]"
 ---
 
