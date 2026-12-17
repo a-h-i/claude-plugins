@@ -44,4 +44,6 @@ A constraint is not a solution: "a non-numeric id must not crash the request" be
 
 ## 3. Show it, then file it
 
-Show the exact title and body and say where it would go (tracker, project, labels). Write to the tracker only after the user says yes to that text, each time: a connector for the user's tracker, or `gh issue create --title … --body-file …` for GitHub. With no tracker available, return the text to paste. After filing, give the link, and add it wherever the work records its follow-ups (a planning folder's README, a review list row).
+It goes wherever the project already tracks work: what its `CLAUDE.md` or contributing guide says, else what it visibly uses (a tracker linked from commits and pull requests, GitHub issues, a backlog file). When nothing shows one, return the text and ask where follow-ups go; never start a list of your own, in `design/` or elsewhere.
+
+Show the exact title and body and say where it would go (project, labels). File it only after the user says yes to that text, each time: with a connector, `gh issue create --title … --body-file …`, or an edit to the backlog file. When you can't write there, return the text to paste. After filing, give the link, and add it wherever the work records its follow-ups (a planning folder's README, a review list row).

@@ -12,7 +12,7 @@ Load `flow:flow-conventions` for the plan folder and the review list. This sessi
 
 ## 1. Read before judging
 
-The plan's `outline.md`, `design.md`, `decisions.md` and the iteration's own plan, as they are on the pull request's branch, and the pages of `design/` it touches. A pull request with no plan folder may have a tracker item: read it if a connector can; its comments may hold the plan. A comment is judged against these as well as the code.
+The plan's `outline.md`, `design.md`, `decisions.md` and the iteration's own plan, as they are on the pull request's branch, and the `design/` and `docs/` pages of the parts it touches. A pull request with no plan folder may have a tracker item: read it if a connector can; its comments may hold the plan. A comment is judged against these as well as the code.
 
 ## 2. Collect and verify
 

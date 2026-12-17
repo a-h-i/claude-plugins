@@ -9,6 +9,8 @@ The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.m
 prompt, then this plugin. For splits, merges and abstractions, `groundwork:principles` holds the
 reasoning.
 
+- **Read what is written first.** Before changing a part, read the repository's design and docs pages
+  about it; a choice that looks odd may be deliberate. Going against a page is the user's decision.
 - **Complexity limits are guides.** Don't split code only to meet a number (CCN 10, a line
   count); split when the result reads better: a named concept, reuse, a testable unit.
 - **Not everything is shared.** Two or three callers doing a similar small read or trigger each

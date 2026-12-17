@@ -20,7 +20,7 @@ Most business-logic bugs are code that does exactly what it says, which is not w
 
 > **N. When `<trigger or condition>`, the system `<does what>`.** *Implemented by:* `a()`, `b()` · *Touches:* `<writes, state change, external call, or nothing>`
 
-**Find the intent of each behaviour,** in this order: the plan's `outline.md`, `design.md`, `decisions.md` and iteration plan (`design/plans/<name>/`, as on the pull request's branch), the pages of `design/` the change touches, the tracker item, the PR body. The last two are claims to check, not authorities. Say which sources couldn't be read.
+**Find the intent of each behaviour,** in this order: the plan's `outline.md`, `design.md`, `decisions.md` and iteration plan (`design/plans/<name>/`, as on the pull request's branch), the `design/` and `docs/` pages of the parts the change touches, the tracker item, the PR body. The last two are claims to check, not authorities. Say which sources couldn't be read.
 
 **Ask only about the gaps:** a behaviour whose intent no source records, or whose code contradicts its source. One at a time, each with your recommended answer and the suspicion behind it ("action 2 charges on day one — I'd expect a grace period; is no grace period intended?"); a "yes" accepts the recommendation. Show the map with the first question, so the user can correct a misread. With no gaps, ask nothing and say where the intent came from.
 

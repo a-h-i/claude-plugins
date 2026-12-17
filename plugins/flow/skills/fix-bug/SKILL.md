@@ -18,6 +18,8 @@ How far to go is what the user asked for: "why does this happen?" ends at the ca
 
 Read everything linked, and the whole error: message, stack trace, the log around it. Settle what was seen, what should have happened, since when and how often. When a source can't be read, say which and ask for it.
 
+Then read what the repository says about that part: its pages in `design/` and `docs/`, or wherever it keeps them. They say what should happen, and whether the behaviour is deliberate. If it is, it isn't a bug: tell the user which page says so and why, and let them decide before anything changes.
+
 ## 2. Reproduce
 
 Find the smallest thing that shows the same symptom, with the same error: a failing test, a request, a script against seed data. Keep the command and what it printed.
@@ -43,7 +45,7 @@ Then look around it:
 
 **Go ahead** when the user asked for a fix and it is small and only restores what the code was meant to do.
 
-**Ask first**, with the options, their cost and your recommendation, when it changes behaviour someone may rely on, repairs or migrates data, touches authorization or data crossing tenants, or has more than one sensible answer.
+**Ask first**, with the options, their cost and your recommendation, when it goes against a design or docs page, changes behaviour someone may rely on, repairs or migrates data, touches authorization or data crossing tenants, or has more than one sensible answer.
 
 **Plan it** when it is large, or the user asked for a plan: load `flow:flow-conventions` and write `iterations/1-<name>.md` in the work's plan folder for `flow:build-iteration`, with Outcome, Cause (`file:line`, and how it reaches the symptom), Change (where, and what it must make true), Regression tests, Data repair, Decisions, Watch and Out of scope. Anything else needs no plan folder: the commit message carries the cause.
 
@@ -57,4 +59,4 @@ Then look around it:
 
 ## 6. Report
 
-Wait for checks still running before you report; if one takes too long to wait for, the first line says the cause is likely, not found. Then, in one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. Something unrelated found on the way goes to the user, or `groundwork:follow-up-ticket`, not into the fix.
+Wait for checks still running before you report; if one takes too long to wait for, the first line says the cause is likely, not found. Then, in one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. A page the fix makes wrong is corrected with it. Something unrelated found on the way goes to the user, or `groundwork:follow-up-ticket`, not into the fix.

@@ -30,7 +30,7 @@ A question has to mature the idea, not collect a setting.
 
 Read every source linked in the request, and one hop further inside what you fetch. When a source can't be read, say which and ask for it to be pasted; never invent its content. When two sources want different things, name the gap.
 
-Take a quick look yourself at what exists: the code or setup the idea touches, its pages in `design/`, other plans, and `design/not-doing.md`: an idea turned down before comes back with what has changed since. Enough to have something to bring; the detailed recon belongs to planning.
+Take a quick look yourself at what exists: the code or setup the idea touches, its pages in `design/` and `docs/`, other plans, and `design/not-doing.md`: an idea turned down before comes back with what has changed since. Enough to have something to bring; the detailed recon belongs to planning.
 
 **A small, clear request** (one pull request can deliver and demo it) needs no shaping: say so and go to `flow:plan-iterations`.
 

@@ -24,7 +24,7 @@ Create it without asking, when the repository is the user's own; with other owne
 
 - `design/README.md`: a line on what the folder is for, how it differs from `docs/`, and the index, one line per page.
 - `design/**/work/` in `.gitignore`.
-- One line in the repository's `CLAUDE.md`, when it has one: design and plans live in `design/`.
+- One line in the repository's `CLAUDE.md`, when it has one: "`design/` says how each part works and why: read the pages for what you change, and in `docs/`, before changing it. Plans are in `design/plans/`."
 
 Nothing else: no empty folders and no placeholder pages. The rest appears with the first thing to put in it.
 
@@ -53,7 +53,7 @@ Nothing else: no empty folders and no placeholder pages. The rest appears with t
 
 1. Move whole files with `git mv` (copy the untracked ones), content unchanged, and commit.
 2. Then, in separate commits, merge, split or cut what the table says, and write `design/README.md`.
-3. Fix every link, script and instruction that names an old path; search for each one.
+3. Fix every link, script and instruction that names an old path; search for each one. Give `CLAUDE.md` the line from step 2.
 4. Show what was removed, and where what mattered in it went. Untracked originals stay until the user says to delete them.
 
 **On a no,** the repository keeps its layout and the flow skills write there. Offer to record that in one line of its `CLAUDE.md` (`CLAUDE.local.md` when it has other owners), so it isn't asked again.

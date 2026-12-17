@@ -31,9 +31,9 @@ Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the r
 
 Without Orca, "this session" replaces "one worker", and a large iteration's parts are built in order.
 
-## 2. Read the code
+## 2. Read the pages, then the code
 
-Read the interfaces the iteration touches yourself. Send a read-only subagent only where the reading is broad and you need just its conclusion, asked for exact names and `file:line`; its report goes to `work/reports/`.
+Read the `design/` and `docs/` pages of the parts the iteration touches, as `flow:flow-conventions` says under "Read what is written first"; the plan names the ones the builder needs. Then read the interfaces the iteration touches yourself. Send a read-only subagent only where the reading is broad and you need just its conclusion, asked for exact names and `file:line`; its report goes to `work/reports/`.
 
 ## 3. The plan
 
@@ -96,5 +96,5 @@ Bring the review list's decisions into `decisions.md`, each in the commit of its
 
 ## Briefs
 
-- **Worker:** its worktree, branch and tip; the plan to read first and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
-- **Reviewer:** the commit range; the plan, `design.md` and the repository's rules; the deviations from the plan, which it judges rather than trusts; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
+- **Worker:** its worktree, branch and tip; the plan to read first, the `design/` and `docs/` pages it names, and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
+- **Reviewer:** the commit range; the plan, `design.md`, the `design/` and `docs/` pages of the parts touched, and the repository's rules; the deviations from the plan, which it judges rather than trusts; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
