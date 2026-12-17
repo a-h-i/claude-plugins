@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: shape-idea-outcome-first
-context:
-  scaffold_script: ./setup.sh
