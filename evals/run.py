@@ -60,6 +60,15 @@ def ask(system: str, prompt: str, schema: dict) -> dict:
 
 # --- setting up a run
 
+def stub(plugin: Path, dest: Path) -> Path:
+    """An empty plugin with the same name, to satisfy a dependency without its skills or hooks."""
+    manifest = json.loads((plugin / ".claude-plugin/plugin.json").read_text())
+    copy = dest / manifest["name"]
+    (copy / ".claude-plugin").mkdir(parents=True)
+    (copy / ".claude-plugin/plugin.json").write_text(json.dumps({k: manifest[k] for k in ("name", "version", "description") if k in manifest}))
+    return copy
+
+
 def plugin_dirs(ref: str, dest: Path) -> list[Path]:
     """The plugins as they are at a git ref, without their evals, plus any plugin from elsewhere they depend on."""
     dest.mkdir(parents=True)
@@ -372,14 +381,14 @@ def compare(case: Path, one: Path, two: Path) -> list[dict]:
     return verdicts
 
 
-def run(case: Path, arm: str, ref: str | None, n: int, out_root: Path) -> dict:
+def run(case: Path, arm: str, ref: str | None, n: int, out_root: Path, stubs: list[str]) -> dict:
     out = out_root / f"{arm}-{n}"
     out.mkdir(parents=True)
     live = WORK / uuid.uuid4().hex[:12]
     live.mkdir(parents=True)
-    dirs = plugin_dirs(ref, live / "plugins") if ref else []
+    dirs = [stub(d, live / "stubs") if d.name in stubs or d.parent.name in stubs else d for d in plugin_dirs(ref, live / "plugins")] if ref else []
     design_layout = any("design/plans/" in f.read_text() for d in dirs if d.name == "flow" for f in d.glob("skills/flow-conventions/SKILL.md"))
-    (out / "run.json").write_text(json.dumps({"arm": arm, "ref": ref and sh("git", "rev-parse", ref, cwd=ROOT).strip(), "design_layout": design_layout,
+    (out / "run.json").write_text(json.dumps({"arm": arm, "ref": ref and sh("git", "rev-parse", ref, cwd=ROOT).strip(), "design_layout": design_layout, "stubs": stubs,
                                               "tested": TESTED, "judge": JUDGE, "claude": sh("claude", "--version").strip()}))
     tool_dir(case, live / "tools")
     workspace(case, live / "repo")
@@ -399,6 +408,7 @@ def main() -> int:
     parser.add_argument("case")
     parser.add_argument("--arm", action="append", default=[], help="none, a git ref, or <name>=<git ref>")
     parser.add_argument("--runs", type=int, default=1)
+    parser.add_argument("--stub", action="append", default=[], help="replace a plugin from elsewhere with an empty one of that name")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--score", type=Path)
     parser.add_argument("--compare", type=Path, nargs=2)
@@ -415,7 +425,7 @@ def main() -> int:
     arms = [(a, None) if a == "none" else tuple(a.split("=", 1)) if "=" in a else (a, a) for a in args.arm]
     jobs = [(name, ref, n) for name, ref in arms for n in range(1, args.runs + 1)]
     with ThreadPoolExecutor(max(1, len(jobs))) as pool:
-        futures = [pool.submit(run, case, name, ref, n, out) for name, ref, n in jobs]
+        futures = [pool.submit(run, case, name, ref, n, out, args.stub) for name, ref, n in jobs]
     results, failed = [], 0
     for (name, _, n), future in zip(jobs, futures):
         if future.exception():
