@@ -12,6 +12,8 @@ The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.m
 
 How far to go is what the user asked for: "why does this happen?" ends at the cause (step 3), "plan the fix" ends at a plan, "fix it" goes to the end.
 
+**In a lead session with Orca** (`ORCA_TERMINAL_HANDLE` set, and no Task and Dispatch ids in your prompt: those make you a worker, who does all of this itself), diagnose what is large or unclear here, with the user, and send the fix to a worker with the proven cause and the reproduction (`groundwork:orca-workers`, "Leading"). A small, clear report can go to a worker whole, with this skill named in its spec. A fix of a few lines you make yourself.
+
 ## 1. Read the report
 
 Read everything linked, and the whole error: message, stack trace, the log around it. Settle what was seen, what should have happened, since when and how often. When a source can't be read, say which and ask for it.

@@ -1,6 +1,6 @@
 ---
 name: subagent-team
-description: Use when spawning, briefing, naming or resuming subagents for a piece of work — parallel reviewers, recon agents, implementers — or when writing their spawn prompts, choosing their models, or asking for an independent or adversarial second opinion.
+description: Use when deciding whether work needs a subagent, an Orca worker or neither, and how many may run at once; when spawning, briefing, naming or resuming subagents — reviewers, recon agents — or writing their spawn prompts, choosing their models, or asking for an independent or adversarial second opinion.
 ---
 
 # Subagent team
@@ -18,18 +18,48 @@ format) is `groundwork:subagent-report`. Every brief names it; the groundwork ag
 A subagent sees only its brief, so for one that can't load a skill (a worker on another
 provider, a small model) paste that skill's rules into the brief.
 
+## Who does the work
+
+The session that talks to the user is for thinking: brainstorming, planning, diagnosing, reworking,
+deciding. Building goes to Orca workers when there are any. Every agent costs a fresh context, a
+brief and a report to check, so each needs a reason from this table.
+
+| Who | When |
+| :- | :- |
+| **You, the lead** | Everything decided with the user; reading the code that needs; a change of a few lines on a branch no worker owns |
+| **An Orca worker** (`groundwork:orca-workers`) | Work that changes code from something already agreed: an iteration with an approved plan, a fix whose cause is known, a small bug from report to fix. Also work the user wants to watch or talk to, and a read from another provider's model |
+| **A subagent** | You need an answer, not a change: an independent review, or reading so broad that only its conclusion belongs in your context |
+
+- **Without Orca** (`ORCA_TERMINAL_HANDLE` unset) you build too, one thing at a time, or the user
+  opens another session for it. Subagents don't build.
+- **Two workers at once need independent work:** no shared files, and no interface one of them is
+  still deciding. Otherwise the second waits.
+- **One writer per worktree,** whoever it is.
+
+## At most four at once
+
+No more than **four agents that report to you run at the same time, subagents and workers counted
+together**, so you can read each report, check it and decide before the next one lands, and still
+have attention for the user. A worker that has reported and sits idle doesn't count.
+
+- Four is a ceiling, not a target. Most work needs none or one.
+- More than four lanes: merge related ones into one brief, drop the weakest, or queue the rest.
+- A finished agent's report is read and acted on before its place is filled.
+- A subagent starts none of its own. A worker may run one read-only subagent at a time, such as the
+  reviewer of its diff; it reports to the worker, so it is not one of your four.
+
 ## Spawning and resuming
 
 - **Spawn only the lanes the work touches.** A lane is one concern (a reviewer lens, an area of
   code, a specialist the repo or an installed plugin provides). Before the first spawn, tell the
   user in one line which lanes, which model each gets, and why. A lane you skipped is spawned
   later, when a question first reaches it.
-- **Name every subagent** (`name:` in the Agent call) after its lane, or `<lane>-<task>` for an
-  implementer; one with no lane gets a short role name (`recon-<area>`, `verifier`). Within one
+- **Name every subagent** (`name:` in the Agent call) after its lane, or `<lane>-<task>` for a
+  worker; one with no lane gets a short role name (`recon-<area>`, `verifier`). Within one
   run, **resume** a subagent by name with SendMessage for its next turn (a new Agent call starts
   fresh); it keeps everything it read. Spawn a new one only when it failed or its context is
   spent.
-- **Several subagents in one turn go in one message**, so they run in parallel.
+- **Several subagents in one turn go in one message**, so they run in parallel, within the four.
 - **Reports go to files.** A subagent writes its report to a file the lead names and replies with
   the result lines plus the path. It cites `file:line`, never pasted code. The lead keeps the
   pointer, not the content.
@@ -75,8 +105,8 @@ Pass a model on every spawn. Defaults, when the user has set none:
 | Work | Model |
 | :- | :- |
 | Fetching a page, reading a thread, listing files, a grep sweep with a known target | `haiku` |
-| Recon (mapping code to `file:line`), searches, implementing a task from an approved plan | `sonnet` |
-| Implementing anything touching locks, transactions, authorization or data migrations | `opus` |
-| Plan review, design debate, auditors, the per-task reviewer, a whole-branch review, a bug one attempt failed to fix | `opus` |
+| Recon (mapping code to `file:line`), searches, a worker building from an approved plan | `sonnet` |
+| A worker building anything that touches locks, transactions, authorization or data migrations | `opus` |
+| Plan review, design debate, auditors, the review of a finished branch, a bug one attempt failed to fix | `opus` |
 
 When unsure, go one tier up for review work and one tier down for search work.

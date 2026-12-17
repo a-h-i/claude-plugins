@@ -9,16 +9,13 @@ rules, and to the repository's.
 ## Install
 
 ```
-/plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add a-h-i/claude-plugins
 /plugin install groundwork@ahi
 /plugin install ui@ahi
 /plugin install flow@ahi
 ```
 
-`flow` depends on `groundwork`, `ui` and `superpowers`. `groundwork` and `ui` install with it;
-`superpowers` installs with it only when the `claude-plugins-official` marketplace is added, and
-`flow` does not load without it.
+`flow` depends on `groundwork` and `ui`, which install with it.
 
 On recent Claude Code versions, one step also works:
 `/plugin install groundwork --marketplace a-h-i/claude-plugins`.
@@ -27,7 +24,7 @@ On recent Claude Code versions, one step also works:
 
 | Plugin | What it gives you |
 | :- | :- |
-| `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `subagent-report` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (nesting limits and cleanup for Orca workers), `code-conventions` (language-neutral code rules), `session-state` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `visualize`, `groundwork-router` |
+| `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `subagent-report` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (one lead session that plans with you while workers build: handing over, questions, limits, cleanup), `code-conventions` (language-neutral code rules), `session-state` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `visualize`, `groundwork-router` |
 | `ui` | `design-system` (a project's design system as a repo folder, or a small start with a brand kit for a new product), `mockups`, `implement-prototype` (code from a prototype on the product's theme), `demo-walk` |
 | `flow` | `flow-conventions`, `design-folder` (sets up `design/` in a new project, or moves existing design docs and plans into it), `shape-idea` (an idea to an agreed outline, or a no), `plan-iterations` (the outline to architecture and iterations), `fix-bug` (a bug from report to proven cause to fix, or to a plan when the fix is large), `build-iteration`, `review-pr`, `triage-review` and `reviewer-rules` (a reviewer's past comments as repository review rules) |
 

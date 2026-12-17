@@ -11,11 +11,11 @@ Design lives in the repository, tracked and visible. `design/` describes what is
 
 ## How the flow skills fit
 
-`flow:shape-idea` (outline, or a no) → `flow:plan-iterations` (high-level plan: goals, architecture, iterations) → `flow:build-iteration` per iteration (detailed plan, then the code) → `flow:review-pr` on the draft, in a separate session → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-iteration`. Both plans are reviewed, and approved by the user before the next step. The steps can run in one session when the work is small; each reads what it needs from the plan folder, so a fresh session can pick up at any of them. A small, clear request starts at `flow:plan-iterations` as one iteration; a bug starts at `flow:fix-bug`, which finds the cause and fixes it, and writes a plan of one iteration only when the fix is large. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
+`flow:shape-idea` (outline, or a no) → `flow:plan-iterations` (high-level plan: goals, architecture, iterations) → `flow:build-iteration` per iteration (detailed plan, the code, then one review by a fresh reader: `flow:review-pr` in a separate session when the work is risky or large) → the team's review triaged by `flow:triage-review` in another session → change requests back to `flow:build-iteration`. The user approves both plans before the next step. With Orca, the session that talks to the user does the shaping, planning and deciding, and workers build (`groundwork:orca-workers`). Without it, the steps can run in one session when the work is small; each reads what it needs from the plan folder, so a fresh session can pick up at any of them. A small, clear request starts at `flow:plan-iterations` as one iteration; a bug starts at `flow:fix-bug`, which finds the cause and fixes it, and writes a plan of one iteration only when the fix is large. `flow:review-pr` and `flow:triage-review` share one review list per pull request, and neither edits code.
 
 **An iteration** is a vertical slice with an outcome: it goes through every layer it needs, ends in something someone can use or see, and has a "Done when" that can be checked. By default it is one tracker item and one pull request.
 
-Review lanes are discovered per repository: always `groundwork:aposd-engineer` (and `groundwork:clean-code-engineer` where code is added or reshaped), then the repository's own agents in `.claude/agents/` that match the change, its `.claude/review/` rules (a reviewer's own, from `flow:reviewer-rules`), and the router of any installed plugin that covers the stack.
+Where a step calls for reviewers, their lanes are discovered per repository: `groundwork:aposd-engineer` first (and `groundwork:clean-code-engineer` where code is added or reshaped), then the repository's own agents in `.claude/agents/` that match the change, its `.claude/review/` rules (a reviewer's own, from `flow:reviewer-rules`), and the router of any installed plugin that covers the stack. At most four run at once (`groundwork:subagent-team`).
 
 ## The folders
 
@@ -52,7 +52,7 @@ docs/                  how to use what is built
 
 - **A plan has its own branch and pull request,** holding the outline and the design; that is where it is reviewed. It merges once the user approves it, before iteration 1.
 - **After that, a plan changes in the pull request of the iteration that changes it,** in the same commit as the code the change is about. A pull request of its own only for a change that no iteration carries.
-- **One author per branch.** Only the session building a pull request commits to it. A review or triage session records a decision in the review list, and the building session brings it into `decisions.md` with the change.
+- **One author per branch.** Only the session building a pull request commits to it: the lead until it hands the plan over, the worker from then on. A review or triage session records a decision in the review list, and the building session brings it into `decisions.md` with the change.
 - **Work of one iteration** has its plan on the iteration's own branch. Nothing of it reaches the default branch: the plan is removed before merging.
 
 ## Where each fact lives
