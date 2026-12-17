@@ -29,7 +29,7 @@ Work back from the symptom to the first place something goes wrong; that is ofte
 
 - **Narrow it down by looking.** With several parts involved, print what goes in and out of each, and find the first wrong value. When it used to work, look at what changed (`git log`, `git bisect`, dependencies, config). When something similar works, compare the two.
 - **One explanation at a time.** Say what you would see if it were true and what would rule it out, then check that. One that fails is dropped, not patched.
-- **Proven** means you can turn the symptom on and off by changing only the cause, and it explains everything in the report, "sometimes" and the numbers included. What doesn't fit is a lead, not noise. Short of that, call it likely and say what is missing.
+- **Proven** means you can turn the symptom on and off by changing only the cause, and it explains everything in the report, "sometimes" and the numbers included. What doesn't fit is a lead, not noise. A shortened timeout or a forced state shows that something can fail this way, not that it did here: check it once at the real settings. Short of all that, call it likely and say what is missing.
 
 Then look around it:
 
@@ -55,4 +55,4 @@ Then look around it:
 
 ## 6. Report
 
-In one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. Something unrelated found on the way goes to the user, or `groundwork:follow-up-ticket`, not into the fix.
+Wait for checks still running before you report; if one takes too long to wait for, the first line says the cause is likely, not found. Then, in one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. Something unrelated found on the way goes to the user, or `groundwork:follow-up-ticket`, not into the fix.
