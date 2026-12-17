@@ -26,7 +26,7 @@ On recent Claude Code versions, one step also works:
 | :- | :- |
 | `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `subagent-report` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (one lead session that plans with you while workers build: handing over, questions, limits, cleanup), `code-conventions` (language-neutral code rules), `session-state` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `stacked-prs` (splitting work into stacked pull requests by feature, and running them with `gh stack`), `visualize`, `groundwork-router` |
 | `ui` | `design-system` (a project's design system as a repo folder, or a small start with a brand kit for a new product), `mockups`, `implement-prototype` (code from a prototype on the product's theme), `demo-walk` |
-| `flow` | `flow-conventions`, `design-folder` (sets up `design/` in a new project, or moves existing design docs and plans into it), `shape-idea` (an idea to an agreed outline, or a no), `plan-iterations` (the outline to architecture and iterations), `fix-bug` (a bug from report to proven cause to fix, or to a plan when the fix is large), `build-iteration`, `review-pr`, `triage-review` and `reviewer-rules` (a reviewer's past comments as repository review rules) |
+| `flow` | `flow-conventions`, `design-folder` (sets up `design/` in a new project, or moves existing design docs and plans into it), `repo-docs` (where a documentation page goes, whether it should exist, and tidying a repository's docs), `shape-idea` (an idea to an agreed outline, or a no), `plan-iterations` (the outline to architecture and iterations), `fix-bug` (a bug from report to proven cause to fix, or to a plan when the fix is large), `build-iteration`, `review-pr`, `triage-review` and `reviewer-rules` (a reviewer's past comments as repository review rules) |
 
 ## Where plans and design live
 
@@ -39,7 +39,7 @@ design/
   not-doing.md           ideas decided against, and what would reopen them
   plans/<name>/          what is not built yet: outline, design, decisions, iteration plans
     work/                gitignored: ledgers, raw reports, mockups, demo scripts, review lists
-docs/                    how to use what is built
+docs/                    how to use, run and work on what is built
 ```
 
 Each iteration's pull request moves what it built from the plan into `design/` and `docs/`; the last

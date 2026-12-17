@@ -97,4 +97,4 @@ Bring the review list's decisions into `decisions.md`, each in the commit of its
 ## Briefs
 
 - **Worker:** its worktree, branch and tip; the plan to read first, the `design/` and `docs/` pages it names, and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
-- **Reviewer:** the commit range; the plan, `design.md`, the `design/` and `docs/` pages of the parts touched, and the repository's rules; the deviations from the plan, which it judges rather than trusts; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
+- **Reviewer:** the commit range; the plan, `design.md`, the `design/` and `docs/` pages of the parts touched, and the repository's rules; the deviations from the plan, which it judges rather than trusts; any page the change makes wrong; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
