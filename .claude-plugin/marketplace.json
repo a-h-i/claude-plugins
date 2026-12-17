@@ -20,7 +20,7 @@
     {
       "name": "flow",
       "source": "./plugins/flow",
-      "description": "flow-conventions, shape-idea, plan-iterations, shape-fix, build-iteration, review-pr, triage-review, reviewer-rules",
+      "description": "flow-conventions, shape-idea, plan-iterations, fix-bug, build-iteration, review-pr, triage-review, reviewer-rules",
       "category": "development"
     }
   ],

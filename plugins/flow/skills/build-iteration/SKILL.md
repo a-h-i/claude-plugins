@@ -22,7 +22,7 @@ Read-only agents for the interfaces the iteration touches, one per area: the rep
 
 ## 3. The plan
 
-Write it yourself with `superpowers:writing-plans`, as `iterations/<n>-<name>.md` (for work of one iteration, expand the file `flow:plan-iterations` or `flow:shape-fix` wrote, keeping its lines). Besides that skill's tasks:
+Write it yourself with `superpowers:writing-plans`, as `iterations/<n>-<name>.md` (for work of one iteration, expand the file `flow:plan-iterations` or `flow:fix-bug` wrote, keeping its lines). Besides that skill's tasks:
 
 - **Pull request boundaries and order.** One pull request per iteration by default. When this iteration needs an unmerged earlier one, stack it on that one (with `gh stack` when installed), unless the repository or the user says otherwise. Split an iteration into several pull requests only where each keeps the contract additive (new endpoints, optional fields); a reshaped contract ships with the code that consumes it.
 - **Signals.** If the outcome has signals, how this iteration's is measured: what the product already records first, new instrumentation only where nothing answers.
