@@ -18,6 +18,7 @@ work can need several rows.
 | start, nest or clean up Orca workers | `groundwork:orca-workers` | none |
 | write, plan or review a feature's code: complexity limits, shared helpers, validation, metric labels, log levels | `groundwork:code-conventions` | none |
 | a pull request description from commits or a PR | `groundwork:describe-pr` | none |
+| create, restack, merge or review stacked pull requests | `groundwork:stacked-prs` | none |
 | keep a long piece of work's decisions, questions, progress and findings in files; resume it | `groundwork:session-state` | none |
 | turn a problem found along the way into a follow-up ticket | `groundwork:follow-up-ticket` | none |
 | explain a flow, pipeline, layered architecture or interacting components as a picture | `groundwork:visualize` | none |
