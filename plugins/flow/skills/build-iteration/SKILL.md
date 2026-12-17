@@ -43,7 +43,7 @@ Write `iterations/<n>-<name>.md` (for work of one iteration, expand the file `fl
 - **Files:** which are added or changed, and what each is responsible for.
 - **Steps, in build order.** Each ends in something that can be tested, and a commit. It names the tests and what they assert, with the real values, and the signatures other parts rely on. No function bodies, unless the algorithm itself is the decision.
 - **What could bite:** the inputs and states nobody mentioned that a user will meet, each with its test.
-- **Pull request boundaries and order.** One pull request per iteration by default. When this iteration needs an unmerged earlier one, stack it on that one (with `gh stack` when installed), unless the repository or the user says otherwise. Split an iteration into several pull requests only where each keeps the contract additive (new endpoints, optional fields); a reshaped contract ships with the code that consumes it.
+- **Pull request boundaries and order.** One pull request per iteration by default. When this iteration needs an unmerged earlier one, stack it on that one (`groundwork:stacked-prs`: setting the base branch alone doesn't make a stack), unless the repository or the user says otherwise. Split an iteration only into smaller ones that each make sense and can be reviewed alone, never by layer (backend, then frontend); whatever only a later pull request uses goes in that one.
 - **Signals.** If the outcome has signals, how this iteration's is measured: what the product already records first, new instrumentation only where nothing answers.
 - **Trust boundaries.** If the iteration changes how data is identified or authorized, trace it end to end before deciding.
 - **Where it will be described:** the pages of `design/` and `docs/` this iteration adds or changes.
@@ -102,7 +102,7 @@ Bring the decisions the review list holds into `decisions.md`, in the commit of 
 | Mistake | Instead |
 |---|---|
 | Building the next iteration while the previous one is in review | Plan it; build once that review settles |
-| A reshaped contract split from its consumer | Keep them in one pull request |
+| A contract, column or helper in one pull request and the code that uses it in another | Keep them in one pull request |
 | Reviewers on an ordinary plan, or an agent per step | Check it yourself, one builder, one review at the end |
 | Keeping a step nobody asked for | Cut it in your own check, and say so |
 | Coding a large change request straight away | Write it up, get approval, then build it |

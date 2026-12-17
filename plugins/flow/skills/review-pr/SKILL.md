@@ -14,7 +14,7 @@ A reviewer reading a diff has the code but not the requirements; most business-l
 
 ## 1. Intent
 
-**Read the change.** A PR → `gh pr diff` and `gh pr view --json title,body,commits`; SHAs → `git show`; nothing → the current branch against its base (the branch below it in a stack). Read the full changed files and one hop of callees and callers, not the hunks alone. Where git or `gh` can't run, use what the user gave and say so.
+**Read the change.** A PR → `gh pr diff` and `gh pr view --json title,body,commits`; SHAs → `git show`; nothing → the current branch against its base (the branch below it in a stack; `groundwork:stacked-prs` says how a stack is reviewed). Read the full changed files and one hop of callees and callers, not the hunks alone. Where git or `gh` can't run, use what the user gave and say so.
 
 **Say what it does.** A plain-English paragraph (two to four sentences, no method names: what behaviour changed and, as the PR claims, why), then a numbered map of behaviours, grouping methods that implement one behaviour:
 
