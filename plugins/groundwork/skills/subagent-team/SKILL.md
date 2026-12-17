@@ -51,7 +51,7 @@ Every spawn prompt opens with:
 
 A reviewer briefed with the lead's conclusion tends to return it confirmed. For a second opinion (a plan or branch review, a design question, a bug one attempt failed to fix):
 
-- **Independent read:** give the material and the question, never your verdict, hypothesis or suspect file, nor the user's preference. Compare afterwards.
+- **Independent read:** give the material and the question, never your verdict or hypothesis, the user's preference, nor a suspect file or area singled out for attention, even as one candidate. Compare afterwards.
 - **Argue in turns** when a choice is contested: an ATTACKER makes the case, each point with the risk or cost it accepts; a DEFENDER, given that case, answers each with **keep** (the evidence: a decision, a design line, a `file:line`), **concede** or **shrink**, and raises no new points. Concessions become recommendations; what is still contested goes to the user with both arguments side by side.
 - **Outside the brief:** a finding beyond the brief goes to the user or a follow-up, never into the current change.
 - **Check before relaying:** a subagent's verdict is confirmed against the code before it reaches the user.
