@@ -20,30 +20,33 @@ provider, a small model) paste that skill's rules into the brief.
 
 ## Who does the work
 
-Start from doing it yourself. Every agent costs a fresh context, a brief and a report to check, and
-two agents on related work miss what each other found.
+The session that talks to the user is for thinking: brainstorming, planning, diagnosing, reworking,
+deciding. Building goes to Orca workers when there are any. Every agent costs a fresh context, a
+brief and a report to check, so each needs a reason from this table.
 
 | Who | When |
 | :- | :- |
-| **You** | The default: planning, building an iteration, fixing review findings, a lookup of a few calls, anything where each step depends on the last |
+| **You, the lead** | Everything decided with the user; reading the code that needs; a change of a few lines on a branch no worker owns |
+| **An Orca worker** (`groundwork:orca-workers`) | Work that changes code from something already agreed: an iteration with an approved plan, a fix whose cause is known, a small bug from report to fix. Also work the user wants to watch or talk to, and a read from another provider's model |
 | **A subagent** | You need an answer, not a change: an independent review, or reading so broad that only its conclusion belongs in your context |
-| **An Orca worker** (`groundwork:orca-workers`) | It changes code and runs tests in a worktree of its own, next to other work that doesn't depend on it; or it outlives this session; or the user wants to watch or talk to it; or the read should come from another provider's model |
 
-- **Splitting a build needs parts that are truly independent:** no shared files, and no interface
-  one part is still deciding. Otherwise build them in order yourself.
-- **Without Orca** (`ORCA_TERMINAL_HANDLE` unset) nothing builds in parallel: build in order, or
-  tell the user which part could be a session of its own.
+- **Without Orca** (`ORCA_TERMINAL_HANDLE` unset) you build too, one thing at a time, or the user
+  opens another session for it. Subagents don't build.
+- **Two workers at once need independent work:** no shared files, and no interface one of them is
+  still deciding. Otherwise the second waits.
 - **One writer per worktree,** whoever it is.
 
 ## At most four at once
 
-No more than **four agents run at the same time, subagents and workers counted together**, so the
-lead can read each report, check it and decide before the next one lands.
+No more than **four agents that report to you run at the same time, subagents and workers counted
+together**, so you can read each report, check it and decide before the next one lands, and still
+have attention for the user. A worker that has reported and sits idle doesn't count.
 
 - Four is a ceiling, not a target. Most work needs none or one.
 - More than four lanes: merge related ones into one brief, drop the weakest, or queue the rest.
 - A finished agent's report is read and acted on before its place is filled.
-- An agent starts none of its own, unless its brief gives it a share of the four.
+- A subagent starts none of its own. A worker may run one read-only subagent at a time, such as the
+  reviewer of its diff; it reports to the worker, so it is not one of your four.
 
 ## Spawning and resuming
 

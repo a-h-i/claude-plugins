@@ -58,4 +58,4 @@ Verify every BLOCKER yourself, answer what you can, and merge the rest into one 
 
 Commit the plan to its branch and open its pull request as a draft (`groundwork:describe-pr`), so the user can review it there or here. Show it in short: the architecture, the iterations, the review's open points with your recommendation, the calls you made, and the one to three parts most worth their own look. They decide; revise, and on a yes set `Status: approved <YYYY-MM-DD>` and mark the pull request ready. The user merges it.
 
-Then offer one tracker item per iteration that is designed, if there is a tracker, with the text shown first. The next step is `flow:build-iteration` for iteration 1: in this session when the work is small, otherwise in a fresh one.
+Then offer one tracker item per iteration that is designed, if there is a tracker, with the text shown first. The next step is `flow:build-iteration` for iteration 1: here, where a worker builds it, or without Orca in a fresh session unless the work is small.

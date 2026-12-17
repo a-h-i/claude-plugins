@@ -1,33 +1,71 @@
 ---
 name: orca-workers
-description: Use when starting, briefing or cleaning up Orca workers (`orca orchestration worker-start`), when a worker's task could split into sub-workers, or when parts of a build could run in parallel worktrees. Adds when a worker is worth it, limits on nesting and concurrency, and a cleanup routine to Orca's own `orchestration` skill.
+description: Use when a lead session sends work to Orca workers and manages them, when starting, briefing, answering or cleaning up workers (`orca orchestration worker-start`), when a worker's task could split into sub-workers, or when parts of a build could run in parallel worktrees. Adds how the lead hands over, answers and checks work while it keeps talking to the user, limits on nesting and concurrency, and a cleanup routine to Orca's own `orchestration` skill.
 ---
 
 # Orca workers
 
-Orca's `orchestration` skill (`orca skills get orchestration`) holds the commands; this adds the
-limits and the cleanup. The user's own rules win over both.
+Orca's `orchestration` skill (`orca skills get orchestration`) holds the commands; this adds how
+to lead workers, the limits and the cleanup. The user's own rules win over both.
 
 Whether a worker is the right choice, over doing it yourself or a subagent, is in
-`groundwork:subagent-team`, "Who does the work". A worker costs a full session: it earns that by
-changing code in parallel, outliving yours, or being someone the user can talk to.
+`groundwork:subagent-team`, "Who does the work".
+
+## Leading
+
+The lead stays with the user on plans, ideas and diagnosis; workers build. The lead doesn't edit
+code a worker owns, and the user never has to manage a worker.
+
+**Hand over something settled.** What is still open is settled with the user first; a worker isn't
+the place to find out what we want. The spec is self-contained and holds:
+
+- the outcome, and the plan or the proven cause to read first, as a path on the branch it starts from;
+- the skill to follow and where in it to start, when one covers the work;
+- what it may change, what it must leave alone, and which other workers are running next to it;
+- what it decides itself (anything inside the plan) and what it asks (anything that changes a
+  decision, the scope or a contract);
+- the evidence to report: commits, tests run and their result, deviations from the plan, what was not
+  tested. At most a page; details go to a file.
+
+Commit what it needs first, then start it in its own worktree from that branch: `--worktree new-child
+--base-branch <branch> --name <short-name>`, always with `--model`:
+the user's choice for that kind of work, else the one in `groundwork:subagent-team`'s table. From then on the
+worker's branch is the only one for that work: a decision that changes goes to the worker, which
+brings it into the plan with the code.
+
+**Keep a board** in the work's `ledger.md`, so it survives a compaction: one row per worker with its
+task, dispatch id, worktree, branch, state, and what it waits for. After starting workers, tell the
+user in one line what went out, and go on with the conversation. Never poll; Orca wakes you.
+
+**When a worker asks:** answer from the plan, the decisions and the code when they settle it, and say
+so in the board. Only a new decision goes to the user, with your recommendation. Hold it for a
+natural pause and bring waiting questions together; interrupt only when a worker is stuck on it or
+doing harm.
+
+**When the talk changes something a worker is building,** tell that worker at once
+(`orchestration send`, with `--interrupt` when it is building the wrong thing), before going on.
+
+**When a worker reports,** check it before passing it on: each "Done when" has evidence, the
+deviations are acceptable, and the changed files are the ones it was given. Read the diff where the
+risk is, not all of it again. Findings go back to the same worker. Then tell the user in a few lines:
+what is done, the pull request, the one to three parts worth their own look, what was not tested.
 
 ## Nesting
 
 A worker may start its own workers only when its spec says "may start up to N workers".
 
 - Two levels at most: a sub-worker's spec says it never starts workers.
-- At most four agents run at once across the whole tree, subagents included. The top coordinator
-  shares them out in its specs, and "up to N" comes out of its own four. Queue the rest.
-- A worker whose spec gives it no share starts no agents; one that needs a review before it reports
-  gets a share of one.
+- At most four agents report to one lead at a time, subagents included; queue the rest. A
+  sub-worker counts as one of the top lead's four, so "up to N" comes out of them.
+- Any worker may run one read-only subagent at a time, such as the reviewer of its diff.
 - A sub-worker gets a `new-child` of its worker's worktree; never `--on` or `new-top-level`.
 - The worker merges its sub-workers' results and sends one `worker_done`. Questions for the user
   go up the chain with `ask`.
 
 ## Cleanup
 
-Once a coordinator will send a worker no more follow-ups, it cleans up what it started, and a
+A worker stays until its pull request is merged or dropped, for the review's changes. Once a
+coordinator will send a worker no more follow-ups, it cleans up what it started, and a
 worker does so before its own `worker_done`:
 
 1. `orca orchestration worker-release --dispatch <id>`, then follow the receipt.

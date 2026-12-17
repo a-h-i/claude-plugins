@@ -1,6 +1,6 @@
 ---
 name: build-iteration
-description: Use when planning, building, demoing or changing one iteration of planned work (from a high-level plan, or the single iteration of a bug or small request), when a change request for it arrives from a review or triage session, or when asked to start, plan or build "iteration N". Writes the detailed plan, gets it approved, builds it in this session, has the result reviewed once by a fresh reader, walks the demo, handles review changes, and moves what was built out of the plan into the design pages and docs.
+description: Use when planning, building, demoing or changing one iteration of planned work (from a high-level plan, or the single iteration of a bug or small request), when a change request for it arrives from a review or triage session, or when asked to start, plan or build "iteration N". Writes the detailed plan, gets it approved, hands it to an Orca worker to build (or builds it here when there are none), has the result reviewed once by a fresh reader, walks the demo, handles review changes, and moves what was built out of the plan into the design pages and docs.
 argument-hint: "<plan name> <iteration number>"
 ---
 
@@ -8,7 +8,13 @@ argument-hint: "<plan name> <iteration number>"
 
 The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin. A repository rule about branches, pull requests or stacking wins over anything below.
 
-Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the reviewer too); `groundwork:subagent-team` before starting any agent. Work from the iteration's lines in `design.md` (Outcome, Holds, Done when, Watch) and the `outline.md` it serves, or from `iterations/1-<name>.md` for work of one iteration. Build on a branch of its own; this session is the only one that commits to it.
+Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the reviewer too); `groundwork:subagent-team` before starting any agent. Work from the iteration's lines in `design.md` (Outcome, Holds, Done when, Watch) and the `outline.md` it serves, or from `iterations/1-<name>.md` for work of one iteration. Build on a branch of its own, with one session committing to it at a time.
+
+**Which part is yours:**
+
+- **The lead session, with Orca** (`ORCA_TERMINAL_HANDLE` set): steps 1 to 4 with the user, then step 5 hands the approved plan to a worker.
+- **A worker** (Task and Dispatch ids in your prompt) **given an approved plan:** start at "Building it" in step 5. The lead speaks for the user; ask it what the plan doesn't settle.
+- **A session without Orca:** all of it.
 
 ## 1. Before building
 
@@ -20,9 +26,11 @@ Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the r
 
 | | Plan review | Who builds | Review of the result |
 |---|---|---|---|
-| **Ordinary** (the default) | your own check, then the user | this session | one fresh reviewer |
-| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | this session | `flow:review-pr` in a separate session |
-| **Large:** more than one session can build | as risky, or go back and split the iteration | this session, or workers for independent parts | as risky |
+| **Ordinary** (the default) | your own check, then the user | one worker | one fresh reviewer, started by the worker |
+| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | `flow:review-pr` in a separate session or worker |
+| **Large:** more than one session can build | as risky, or go back and split the iteration | a worker per independent part | as risky |
+
+Without Orca, read "this session" for "one worker", and build a large iteration's parts in order.
 
 ## 2. Read the code
 
@@ -63,11 +71,11 @@ Verify every BLOCKER yourself in the code, and merge both rounds into one list w
 
 Only from an approved plan; a finished review is not an approval.
 
-**Build it yourself, step by step.** For each: the failing test first where the behaviour can be tested, the code, the tests around it, a commit. When the plan doesn't match the code, make the smallest deviation and note it for the report; when that changes a decision, ask. After two failed attempts at the same problem, go to `flow:fix-bug`'s way of proving a cause. A pre-existing problem found on the way goes to the user, not into the pull request. A build that may outlive this context keeps its progress in `work/ledger.md`.
+**Handing it over,** as `groundwork:orca-workers` says under "Leading": the plan is committed on the iteration's branch, and the worker starts from that branch in a worktree of its own, with the brief below and this skill named in its spec, to start at "Building it". Then go on with the user; the next iteration can be planned meanwhile. A large iteration gets a worker per part only when the parts share no files and the plan already fixes the interfaces between them. One worker builds what the others depend on first, and merges their work.
 
-**Workers only for a large iteration** with parts that share no files and whose interfaces the plan already fixes, when Orca is there: one worker per part (`groundwork:orca-workers`), with the brief below. This session builds what they depend on first, and merges their work. Subagents don't build.
+**Building it, step by step.** For each step: the failing test first where the behaviour can be tested, the code, the tests around it, a commit. When the plan doesn't match the code, make the smallest deviation and note it for the report; when that changes a decision, ask. After two failed attempts at the same problem, go to `flow:fix-bug`'s way of proving a cause. A pre-existing problem found on the way goes to the user, not into the pull request. A build that may outlive this context keeps its progress in `work/ledger.md`.
 
-**Then one review of the whole diff,** by a reader that hasn't seen the work, as the table says. For ordinary work that is one subagent with the brief below. Check each finding in the code, fix what holds, and run the tests; don't send small fixes back for another round.
+**Then one review of the whole diff,** by a reader that hasn't seen the work, as the table says. For ordinary work that is one subagent with the brief below, started by whoever built it. Check each finding in the code, fix what holds, and run the tests; don't send small fixes back for another round.
 
 ## 6. Review cycle
 
@@ -75,7 +83,7 @@ Only from an approved plan; a finished review is not an approval.
 
 **The demo.** Walk `work/demo/<n>/demo.md` with `ui:demo-walk`. Repeat it, and the review in step 5, after any large change.
 
-**Team review.** A separate session triages it with `flow:triage-review` and sends change requests here as reviewer's findings. For each:
+**Team review.** A separate session triages it with `flow:triage-review` and sends change requests here as reviewer's findings; with a worker on the branch, they go to that worker. For each:
 
 - **Small** (a rename, inlining a helper, a constant): make it.
 - **Large** (routes, authorization, a model, several layers): don't start on the code. Write `iterations/<n>-<name>-<topic>.md` (status line, the problem at a named commit with `file:line`, the change, the tests, out of scope), get the user's approval, then build and review it as in step 5.
@@ -95,7 +103,7 @@ Bring the decisions the review list holds into `decisions.md`, in the commit of 
 |---|---|
 | Building the next iteration while the previous one is in review | Plan it; build once that review settles |
 | A reshaped contract split from its consumer | Keep them in one pull request |
-| Reviewers on an ordinary plan, or an agent per step | Check it yourself, build it yourself, one review at the end |
+| Reviewers on an ordinary plan, or an agent per step | Check it yourself, one builder, one review at the end |
 | Keeping a step nobody asked for | Cut it in your own check, and say so |
 | Coding a large change request straight away | Write it up, get approval, then build it |
 | Leaving the design pages for the end of the plan | Each iteration describes what it built, in its own pull request |
