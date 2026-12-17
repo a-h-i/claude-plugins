@@ -8,7 +8,7 @@ evals/run.py vendor-plans --compare <run dir> <run dir>
 evals/run.py vendor-plans --score <run dir>
 ```
 
-An arm is `none` (plain Claude) or the plugins at a git ref. Runs call the model on your account. Needs `bwrap`. Results go to `evals/results/`, which git ignores.
+An arm is `none` (plain Claude) or the plugins at a git ref. `--rule <arm>="…"` gives one arm a standing instruction, to see how much of a difference one sentence makes. Runs call the model on your account. Needs `bwrap`. Results go to `evals/results/`, which git ignores.
 
 Scores are never added up into one number:
 

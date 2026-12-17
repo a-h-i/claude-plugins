@@ -153,12 +153,14 @@ USER_SCHEMA = {"type": "object", "required": ["told", "message", "done"], "prope
     "message": {"type": "string"}, "done": {"type": "boolean"}}}
 
 
-def claude_turn(message: str, model: str, session: str, first: bool, dirs: list[Path], ws: Path, conf: Path, trace: Path) -> dict:
+def claude_turn(message: str, model: str, session: str, first: bool, dirs: list[Path], ws: Path, conf: Path, trace: Path, rule: str = "") -> dict:
     cmd = ["claude", "-p", "--model", model, "--setting-sources", "project", "--settings", str(conf), "--strict-mcp-config",
            "--permission-mode", "dontAsk", "--allowedTools", "Read", "Glob", "Grep", "Bash", "Skill", "Agent", "Edit(./**)", "Write(./**)",
            "--output-format", "stream-json", "--verbose", "--session-id" if first else "--resume", session]
     for d in dirs:
         cmd += ["--plugin-dir", str(d)]
+    if rule:
+        cmd += ["--append-system-prompt", rule]
     with open(trace, "w") as out, open(trace.with_suffix(".err"), "w") as err:
         subprocess.run(cmd, input=message, text=True, stdout=out, stderr=err, env=clean_env(ws.parent / "tools"), cwd=ws, timeout=TURN_SECONDS)
     events = [json.loads(line) for line in trace.read_text().splitlines() if line.startswith("{")]
@@ -189,7 +191,7 @@ def merge(ws: Path) -> None:
         sh("git", "merge", "-q", "--no-ff", "-m", f"Merge branch '{branch}'", branch, cwd=ws)
 
 
-def converse(case: Path, dirs: list[Path], ws: Path, conf: Path, out: Path) -> dict:
+def converse(case: Path, dirs: list[Path], ws: Path, conf: Path, out: Path, rule: str = "") -> dict:
     """Talks until the simulated user is done with every sitting; the transcript is saved after every turn."""
     log = {"turns": [], "finished": False, "main_untouched": True}
     plan = sittings(case)
@@ -200,7 +202,7 @@ def converse(case: Path, dirs: list[Path], ws: Path, conf: Path, out: Path) -> d
         mine = []
         while not done and len(mine) < MAX_TURNS:
             started, n = time.time(), len(log["turns"]) + 1
-            result = claude_turn(message, sitting["model"], session, not mine, dirs, ws, conf, out / f"trace-{n:02}.jsonl")
+            result = claude_turn(message, sitting["model"], session, not mine, dirs, ws, conf, out / f"trace-{n:02}.jsonl", rule)
             turn = {"sitting": sitting["name"], "user": message, "claude": result.get("result", ""), "seconds": round(time.time() - started),
                     "usage_so_far": result["modelUsage"], "cost_so_far": result["total_cost_usd"]}
             log["turns"].append(turn)
@@ -412,19 +414,19 @@ def compare(case: Path, one: Path, two: Path) -> list[dict]:
     return verdicts
 
 
-def run(case: Path, arm: str, ref: str | None, n: int, out_root: Path, stubs: list[str]) -> dict:
+def run(case: Path, arm: str, ref: str | None, n: int, out_root: Path, stubs: list[str], rule: str = "") -> dict:
     out = out_root / f"{arm}-{n}"
     out.mkdir(parents=True)
     live = WORK / uuid.uuid4().hex[:12]
     live.mkdir(parents=True)
     dirs = [stub(d, live / "stubs") if d.name in stubs or d.parent.name in stubs else d for d in plugin_dirs(ref, live / "plugins")] if ref else []
     design_layout = any("design/plans/" in f.read_text() for d in dirs if d.name == "flow" for f in d.glob("skills/flow-conventions/SKILL.md"))
-    (out / "run.json").write_text(json.dumps({"arm": arm, "ref": ref and sh("git", "rev-parse", ref, cwd=ROOT).strip(), "design_layout": design_layout, "stubs": stubs,
+    (out / "run.json").write_text(json.dumps({"arm": arm, "ref": ref and sh("git", "rev-parse", ref, cwd=ROOT).strip(), "design_layout": design_layout, "stubs": stubs, "rule": rule,
                                               "tested": TESTED, "judge": JUDGE, "claude": sh("claude", "--version").strip()}))
     tool_dir(case, live / "tools")
     workspace(case, live / "repo")
     try:
-        log = converse(case, dirs, live / "repo", settings(live / "settings.json"), out)
+        log = converse(case, dirs, live / "repo", settings(live / "settings.json"), out, rule)
     finally:
         shutil.copytree(live / "repo", out / "workspace", symlinks=True, ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
         shutil.rmtree(live)
@@ -437,7 +439,8 @@ def run(case: Path, arm: str, ref: str | None, n: int, out_root: Path, stubs: li
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("case")
-    parser.add_argument("--arm", action="append", default=[], help="none, a git ref, or <name>=<git ref>")
+    parser.add_argument("--arm", action="append", default=[], help="none, a git ref, <name>=none or <name>=<git ref>")
+    parser.add_argument("--rule", action="append", default=[], metavar="NAME=TEXT", help="a standing instruction for one arm, as if it were in the user's own CLAUDE.md")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--stub", action="append", default=[], help="replace a plugin from elsewhere with an empty one of that name")
     parser.add_argument("--out", type=Path)
@@ -454,9 +457,12 @@ def main() -> int:
         return 0
     out = args.out or HERE / "results" / f"{args.case}-{time.strftime('%Y%m%dT%H%M%S')}"
     arms = [(a, None) if a == "none" else tuple(a.split("=", 1)) if "=" in a else (a, a) for a in args.arm]
+    arms = [(name, None if ref == "none" else ref) for name, ref in arms]
+    rules = dict(r.split("=", 1) for r in args.rule)
+    assert rules.keys() <= {name for name, _ in arms}, "a rule names an arm that is not run"
     jobs = [(name, ref, n) for name, ref in arms for n in range(1, args.runs + 1)]
     with ThreadPoolExecutor(max(1, len(jobs))) as pool:
-        futures = [pool.submit(run, case, name, ref, n, out, args.stub) for name, ref, n in jobs]
+        futures = [pool.submit(run, case, name, ref, n, out, args.stub, rules.get(name, "")) for name, ref, n in jobs]
     results, failed = [], 0
     for (name, _, n), future in zip(jobs, futures):
         if future.exception():
