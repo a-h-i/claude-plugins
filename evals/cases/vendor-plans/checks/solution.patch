@@ -78,8 +78,8 @@ index 0000000..bb4ec48
 +from lotbridge.models import Plan, Vendor
 +
 +FREE_DAYS = 90
-+PROMISED_BEFORE = date(2026, 6, 1)
-+PROMISE_ENDS = date(2026, 12, 31)
++PROMISED_BEFORE = date(2027, 6, 1)
++PROMISE_ENDS = date(2027, 12, 31)
 +
 +
 +def visible_since(vendor: Vendor, now: datetime) -> datetime | None:

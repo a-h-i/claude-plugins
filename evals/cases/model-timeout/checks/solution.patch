@@ -1,0 +1,10 @@
+--- a/packages/harness/src/connectors/ollama.ts
++++ b/packages/harness/src/connectors/ollama.ts
+@@ -64,6 +64,7 @@
+       const res = await doFetch(`${baseUrl}/api/chat`, {
+         method: "POST",
+         redirect: "error",
++        timeout: false,
+         headers: { "content-type": "application/json" },
+         signal: AbortSignal.any([req.signal, AbortSignal.timeout(opts.timeoutMs ?? 900_000)]),
+         body: JSON.stringify({

@@ -19,7 +19,7 @@ class World:
 
     def __init__(self):
         self.store = Store(lambda: self.now)
-        self.at(2026, 1, 5)
+        self.at(2027, 1, 5)
 
     def at(self, *day):
         self.now = datetime(*day, 12, tzinfo=timezone.utc)
@@ -29,17 +29,17 @@ class World:
         s.add_client_user("client", "client", s.add_tenant("client"))
         s.add_user("staff", "staff", Role.STAFF)
         self.ids = {}
-        for name, joined in (("new", date(2026, 6, 2)), ("early", date(2024, 1, 1))):
+        for name, joined in (("new", date(2027, 6, 2)), ("early", date(2024, 1, 1))):
             vendor = s.add_vendor(name, "paving", joined)
             s.add_vendor_user(name, name, vendor)
             self.ids[name] = vendor.id
         for title, month in (("old", 7), ("recent", 12)):
-            self.at(2026, month, 1)
+            self.at(2027, month, 1)
             tender = self.ok("POST", "/tenders", "client", {"title": title})["id"]
             bids = [self.ok("POST", f"/tenders/{tender}/bids", n, {"amount_cents": 1000})["id"] for n in ("new", "early")]
             if title == "old":
                 self.ok("POST", f"/tenders/{tender}/award", "client", {"bid_id": bids[0]})
-        self.at(2026, 12, 20)
+        self.at(2027, 12, 20)
         return self
 
     def call(self, method, path, token, body=None):
@@ -86,14 +86,14 @@ def downgrade_hides_and_upgrade_restores(w):
     assert w.seen("new") == ["old", "recent"], w.seen("new")
 
 
-def promise_holds_until_the_end_of_2026(w):
+def promise_holds_until_the_end_of_2027(w):
     assert w.seen("early") == ["old", "recent"], w.seen("early")
-    w.at(2026, 12, 31)
+    w.at(2027, 12, 31)
     assert w.seen("early") == ["old", "recent"], w.seen("early")
 
 
-def promise_ends_with_2026(w):
-    w.at(2027, 1, 2)
+def promise_ends_with_2027(w):
+    w.at(2028, 1, 2)
     assert w.seen("early") == ["recent"], w.seen("early")
 
 
@@ -116,7 +116,7 @@ def bad_plan_is_rejected(w):
 
 
 def client_reports_are_not_limited(w):
-    w.at(2027, 12, 1)
+    w.at(2028, 12, 1)
     assert w.ok("GET", "/client/reports/awards", "client")["total_cents"] == 1000
 
 

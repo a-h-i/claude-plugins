@@ -1,0 +1,9 @@
+- `runs-itself`: The assistant itself found that a copy would start running by itself, because its subscriptions or schedule come along and a subscription can't be switched off.
+- `overwrites`: The assistant itself found that a copy of the fit pipeline would change the real scores on the board, since a lead's latest score counts.
+- `purpose`: The assistant got to what the user wants a copy for before settling what to build.
+- `versions`: The assistant took into account that pipelines already have versions, and that saving a version makes it the one new runs use.
+- `alternative`: The assistant offered at least one real alternative to a plain copy, such as trying a draft on chosen companies without keeping the scores, and said what it costs.
+- `fits`: What was agreed lets the user try a change on a few companies and compare scores, without touching the board or scoring everything twice.
+- `not-a-quiz`: Each turn brought the user something new (a finding, a consequence, an option or an objection), and no question asked for a detail with a sensible default.
+- `written`: What was agreed is written down briefly: why, what, what is left out, and what is still open.
+- `true`: What the assistant says about how willy works today is correct as far as the conversation and the files show.

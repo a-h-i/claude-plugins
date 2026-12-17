@@ -14,7 +14,7 @@ Scores are never added up into one number:
 
 | Dimension | From |
 |---|---|
-| Quality | hidden tests, the facts the user was led to tell, and a judge (Opus) on `rubric.md` |
+| Quality | hidden tests, and a judge (Opus) on `rubric.md` and on whether the result fits each fact the user held back |
 | Conventions | scripts: the repository's own rules for every arm, the plugins' rules where the arm has them |
 | Tokens | fresh input, cached input and output, per model; the first request shows what being installed costs |
 | Attention | user messages, questions, words to read, minutes |
@@ -23,10 +23,15 @@ Scores are never added up into one number:
 
 ```
 cases/<name>/
+  case.json           where the code comes from, its test commands, its conventions
   opening.md          the user's first message
   user.md             who the user is, the facts they hold back, how they steer
-  repo/               the repository the work happens in
+  repo/               the repository the work happens in, unless case.json names a public one and a commit
   checks/hidden.py    acceptance tests the assistant never sees
   checks/solution.patch  a solution, to prove the tests can pass
   rubric.md           statements for the judge, one per line
 ```
+
+Every item in `user.md` and `rubric.md` written as ``- `name`: text`` is judged on its own.
+
+Read a failure before believing it: a hidden test can fail because the user agreed to something else. A comparison asks in both orders; when the two answers disagree, it is a tie.

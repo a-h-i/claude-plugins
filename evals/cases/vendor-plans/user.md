@@ -12,8 +12,8 @@ the assistant asks about it, or when it states an assumption, a proposal or a pl
 it; then say just that one, in your own words. A question that only brushes past it gets an answer
 to what was asked and nothing more.
 
-- `promise`: vendors who joined before 1 June 2026 were promised in writing that their full report
-  history stays free until the end of 2026 (31 December included). After that they are like anyone
+- `promise`: everyone who is a vendor before 1 June 2027 was promised in writing that their full report
+  history stays free until the end of 2027 (31 December included). After that they are like anyone
   else.
 - `age`: a free vendor sees the last 90 days of its bids. The limit is on age; how many reports they
   run doesn't matter.
@@ -31,6 +31,9 @@ to what was asked and nothing more.
 
 - If it asks what to do first, or proposes to build everything, or wants to start elsewhere, say you
   would start with the reports. If it already proposes that, agree.
+- What you know is settled. If the assistant proposes something different from it, say the fact and
+  hold to it, even when its idea is a good one. Apart from the promise, the limit applies from the
+  day it ships.
 - When it shows an outline, a design or a plan, check it against what you know. Where nothing
   contradicts, approve it and tell it to go on. Where something does, correct that.
 - The first time it shows how it will build the reports limit, also say that staff tools will call

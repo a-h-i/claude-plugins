@@ -1,0 +1,1 @@
+Scoring a company on my local model sometimes dies after about five minutes. The step just says "The operation timed out." and then it starts over. I thought we gave it 15 minutes. Can you find out why and fix it?
