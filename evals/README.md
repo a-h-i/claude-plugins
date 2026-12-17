@@ -25,12 +25,15 @@ Scores are never added up into one number:
 cases/<name>/
   case.json           where the code comes from, its test commands, its conventions
   opening.md          the user's first message
+  sittings/           instead of opening.md, for work done in several conversations: <name>.opening.md and <name>.user.md each
   user.md             who the user is, the facts they hold back, how they steer
   repo/               the repository the work happens in, unless case.json names a public one and a commit
   checks/hidden.py    acceptance tests the assistant never sees
   checks/solution.patch  a solution, to prove the tests can pass
   rubric.md           statements for the judge, one per line
 ```
+
+A case with `sittings` in `case.json` is several conversations in the same repository, each with its own model and no memory of the one before. The user merges the branch between them, so only what is in the files carries over.
 
 Every item in `user.md` and `rubric.md` written as ``- `name`: text`` is judged on its own.
 

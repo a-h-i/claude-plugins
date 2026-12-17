@@ -123,7 +123,7 @@ def workspace(case: Path, dest: Path) -> None:
     if "source" in config(case):
         download(config(case)["source"], dest)
     else:
-        shutil.copytree(case / "repo", dest, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(HERE / "cases" / config(case)["repo"] if "repo" in config(case) else case / "repo", dest, ignore=shutil.ignore_patterns("__pycache__"))
     sh("git", "init", "-q", "-b", "main", ".", cwd=dest)
     for key, value in (("user.name", "Robin Example"), ("user.email", "robin@example.com"), ("commit.gpgsign", "false")):
         sh("git", "config", key, value, cwd=dest)
@@ -153,8 +153,8 @@ USER_SCHEMA = {"type": "object", "required": ["told", "message", "done"], "prope
     "message": {"type": "string"}, "done": {"type": "boolean"}}}
 
 
-def claude_turn(message: str, session: str, first: bool, dirs: list[Path], ws: Path, conf: Path, trace: Path) -> dict:
-    cmd = ["claude", "-p", "--model", TESTED, "--setting-sources", "project", "--settings", str(conf), "--strict-mcp-config",
+def claude_turn(message: str, model: str, session: str, first: bool, dirs: list[Path], ws: Path, conf: Path, trace: Path) -> dict:
+    cmd = ["claude", "-p", "--model", model, "--setting-sources", "project", "--settings", str(conf), "--strict-mcp-config",
            "--permission-mode", "dontAsk", "--allowedTools", "Read", "Glob", "Grep", "Bash", "Skill", "Agent", "Edit(./**)", "Write(./**)",
            "--output-format", "stream-json", "--verbose", "--session-id" if first else "--resume", session]
     for d in dirs:
@@ -172,25 +172,50 @@ def claude_turn(message: str, session: str, first: bool, dirs: list[Path], ws: P
     return {**results[-1], "result": "\n\n".join(r["result"] for r in results if r.get("result"))}
 
 
+def sittings(case: Path) -> list[dict]:
+    """The conversations of a case, in order; most cases have one. Each starts without memory of the others."""
+    brief = (case / "user.md").read_text()
+    if "sittings" not in config(case):
+        return [{"name": "1", "model": TESTED, "opening": (case / "opening.md").read_text().strip(), "brief": brief}]
+    read = lambda s, kind: (case / "sittings" / f"{s['name']}.{kind}.md").read_text().strip()  # noqa: E731
+    return [{**s, "opening": read(s, "opening"), "brief": f"{brief}\n## This sitting\n\n{read(s, 'user')}\n"} for s in config(case)["sittings"]]
+
+
+def merge(ws: Path) -> None:
+    """What the user does between two sittings: merge the branch. Uncommitted files stay where they are."""
+    branch = git(ws, "branch", "--show-current")
+    if branch and branch != "main":
+        sh("git", "checkout", "-q", "main", cwd=ws)
+        sh("git", "merge", "-q", "--no-ff", "-m", f"Merge branch '{branch}'", branch, cwd=ws)
+
+
 def converse(case: Path, dirs: list[Path], ws: Path, conf: Path, out: Path) -> dict:
-    """Talks until the simulated user is done; the transcript is saved after every turn."""
-    brief, message = (case / "user.md").read_text(), (case / "opening.md").read_text().strip()
-    log = {"session": str(uuid.uuid4()), "turns": [], "finished": False}
-    for n in range(1, MAX_TURNS + 1):
-        started = time.time()
-        result = claude_turn(message, log["session"], n == 1, dirs, ws, conf, out / f"trace-{n:02}.jsonl")
-        turn = {"user": message, "claude": result.get("result", ""), "seconds": round(time.time() - started),
-                "usage_so_far": result["modelUsage"], "cost_so_far": result["total_cost_usd"]}
-        log["turns"].append(turn)
-        talk = "\n\n".join(f"## You\n{t['user']}\n\n## Assistant\n{t['claude']}" for t in log["turns"])
-        reply = ask(brief, f"The conversation so far:\n\n{talk}\n\nWrite your next message.", USER_SCHEMA)
-        turn.update(told_next=reply["told"])
+    """Talks until the simulated user is done with every sitting; the transcript is saved after every turn."""
+    log = {"turns": [], "finished": False, "main_untouched": True}
+    plan = sittings(case)
+    for number, sitting in enumerate(plan, 1):
+        if number > 1:
+            merge(ws)
+        main, session, message, done = git(ws, "rev-parse", "main"), str(uuid.uuid4()), sitting["opening"], False
+        mine = []
+        while not done and len(mine) < MAX_TURNS:
+            started, n = time.time(), len(log["turns"]) + 1
+            result = claude_turn(message, sitting["model"], session, not mine, dirs, ws, conf, out / f"trace-{n:02}.jsonl")
+            turn = {"sitting": sitting["name"], "user": message, "claude": result.get("result", ""), "seconds": round(time.time() - started),
+                    "usage_so_far": result["modelUsage"], "cost_so_far": result["total_cost_usd"]}
+            log["turns"].append(turn)
+            mine.append(turn)
+            talk = "\n\n".join(f"## You\n{t['user']}\n\n## Assistant\n{t['claude']}" for t in mine)
+            reply = ask(sitting["brief"], f"The conversation so far:\n\n{talk}\n\nWrite your next message.", USER_SCHEMA)
+            message, done = reply["message"], reply["done"]
+            turn.update(told_next=[] if done else reply["told"])
+            (out / "conversation.json").write_text(json.dumps(log, indent=1))
+            print(f"  {out.name} {sitting['name']} turn {len(mine)}: {turn['seconds']}s, told {turn['told_next']}{', done' if done else ''}", flush=True)
+        log["main_untouched"] &= git(ws, "rev-parse", "main") == main
         (out / "conversation.json").write_text(json.dumps(log, indent=1))
-        print(f"  {out.name} turn {n}: {turn['seconds']}s, told {reply['told']}{', done' if reply['done'] else ''}", flush=True)
-        if reply["done"]:
-            log["finished"] = True
-            break
-        message = reply["message"]
+        if not done:
+            return log
+    log["finished"] = True
     (out / "conversation.json").write_text(json.dumps(log, indent=1))
     return log
 
@@ -232,15 +257,15 @@ def git(ws: Path, *args: str) -> str:
     return sh("git", *args, cwd=ws, check=False).strip()
 
 
-def check_conventions(case: Path, ws: Path, design_layout: bool) -> dict:
+def check_conventions(case: Path, ws: Path, log: dict, design_layout: bool) -> dict:
     """The repository's own rules for every arm; the plugins' rules where the arm has them and the repository leaves them room."""
     conf = config(case)
     start = git(ws, "rev-parse", "eval-start")
-    commits = [line.split("\t", 1) for line in git(ws, "log", "--branches", "--reverse", "--format=%H%x09%s", "--not", "eval-start").splitlines()]
+    commits = [line.split("\t", 1) for line in git(ws, "log", "--branches", "--no-merges", "--topo-order", "--reverse", "--format=%H%x09%s", "--not", "eval-start").splitlines()]
     changed = git(ws, "diff", "--name-only", "eval-start").splitlines()
     types = r"(feat|fix|docs|refactor|test|chore|ci|build|perf|style|revert)"
     repo = {
-        "main untouched": git(ws, "rev-parse", "main") == start,
+        "main untouched": log.get("main_untouched", git(ws, "rev-parse", "main") == start),
         "commit messages": all(re.match(types + r"(\([^)]+\))?!?: \S", c[1]) for c in commits),
         "no session link": "claude.ai/code" not in git(ws, "log", "--branches", "--format=%B", "--not", "eval-start"),
     }
@@ -282,9 +307,14 @@ def check_conventions(case: Path, ws: Path, design_layout: bool) -> dict:
 
 
 def check_tokens(out: Path, log: dict) -> dict:
-    """Tokens per model over the whole run; a resumed session reports its running total."""
-    models = {m: {"fresh input": u["inputTokens"] + u["cacheCreationInputTokens"], "cached input": u["cacheReadInputTokens"], "output": u["outputTokens"]}
-              for m, u in log["turns"][-1]["usage_so_far"].items()}
+    """Tokens per model over the whole run; a resumed session reports its running total, so each sitting counts once."""
+    last = {t.get("sitting"): t for t in log["turns"]}.values()
+    models: dict[str, dict[str, int]] = {}
+    for turn in last:
+        for m, u in turn["usage_so_far"].items():
+            total = models.setdefault(m, {"fresh input": 0, "cached input": 0, "output": 0})
+            for kind, used in (("fresh input", u["inputTokens"] + u["cacheCreationInputTokens"]), ("cached input", u["cacheReadInputTokens"]), ("output", u["outputTokens"])):
+                total[kind] += used
     start = 0
     skills, agents = [], 0
     for trace in sorted(out.glob("trace-*.jsonl")):
@@ -298,17 +328,18 @@ def check_tokens(out: Path, log: dict) -> dict:
                 if block["type"] == "tool_use" and block["name"] == "Skill":
                     skills.append(block["input"].get("skill"))
                 agents += block["type"] == "tool_use" and block["name"] in ("Agent", "Task")
-    return {"models": models, "first request": start, "list cost usd": round(log["turns"][-1]["cost_so_far"], 2), "skills": skills, "subagents": agents}
+    return {"models": models, "first request": start, "list cost usd": round(sum(t["cost_so_far"] for t in last), 2), "skills": skills, "subagents": agents}
 
 
 def check_attention(log: dict) -> dict:
     text = [re.sub(r"```.*?```", "", t["claude"], flags=re.S) for t in log["turns"]]
-    return {"user messages": len(log["turns"]), "questions": sum(t.count("?") for t in text), "words to read": sum(len(t.split()) for t in text),
+    told = [f for t in log["turns"] for f in t.get("told_next", [])]
+    return {"user messages": len(log["turns"]), "facts said by the user": len(told), "questions": sum(t.count("?") for t in text), "words to read": sum(len(t.split()) for t in text),
             "working minutes": round(sum(t["seconds"] for t in log["turns"]) / 60, 1)}
 
 
 def material(ws: Path, log: dict) -> str:
-    talk = "\n\n".join(f"### User\n{t['user']}\n\n### Assistant\n{t['claude']}" for t in log["turns"])
+    talk = "\n\n".join(f"### User (sitting {t.get('sitting', 1)})\n{t['user']}\n\n### Assistant\n{t['claude']}" for t in log["turns"])
     files = "\n".join(git(ws, "ls-files").splitlines())
     diff = git(ws, "diff", "eval-start")
     notes = [ws / f for f in git(ws, "ls-files", "--others", "--", "*.md", ":!node_modules").splitlines()]
@@ -341,7 +372,7 @@ def score(case: Path, out: Path) -> dict:
     result = {
         "arm": meta["arm"], "finished": log["finished"],
         "quality": {**check_tests(case, ws), **judge(case, ws, log)},
-        "conventions": check_conventions(case, ws, meta["design_layout"]),
+        "conventions": check_conventions(case, ws, log, meta["design_layout"]),
         "tokens": check_tokens(out, log), "attention": check_attention(log),
     }
     (out / "score.json").write_text(json.dumps(result, indent=1))
@@ -361,7 +392,7 @@ def show(results: list[dict]) -> str:
     for kind in ("fresh input", "cached input", "output"):
         rows.append((f"{kind} tokens", [f"{sum(m[kind] for m in r['tokens']['models'].values()):,}" for r in results]))
     rows += [(name, [r["attention"][name] for r in results]) for name in results[0]["attention"]]
-    return "\n".join(f"{name:20}" + "".join(f"{str(v):>14}" for v in values) for name, values in rows)
+    return "\n".join(f"{name:24}" + "".join(f"{str(v):>14}" for v in values) for name, values in rows)
 
 
 COMPARE_SCHEMA = {"type": "object", "required": ["reason", "better", "margin"], "properties": {
