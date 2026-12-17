@@ -1,6 +1,6 @@
 ---
 name: plan-iterations
-description: Use when an agreed outline (from flow:shape-idea), or a small request that is already clear, needs its high-level plan — goals, architecture or system design, and the iterations to build it in — or when asked to design the system, break work into iterations, or change such a plan. Reads the code, writes the plan, has it reviewed and gets it approved. The detailed plan of one iteration belongs to flow:build-iteration; an idea whose why or outcome is still open goes to flow:shape-idea; a bug goes to flow:fix-bug.
+description: Use when an agreed outline, or a small request that is already clear, needs its high-level plan (goals, architecture, iterations), or when asked to design the system, break work into iterations, or change such a plan. One iteration's detailed plan is flow:build-iteration; an idea whose why or outcome is still open is flow:shape-idea; a bug is flow:fix-bug.
 argument-hint: "<plan name, or the request in your words>"
 ---
 

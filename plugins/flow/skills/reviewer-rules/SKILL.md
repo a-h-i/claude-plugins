@@ -1,6 +1,6 @@
 ---
 name: reviewer-rules
-description: Use when asked to learn how a particular reviewer reviews, to write or update review rules from a reviewer's past pull-request comments, or to "review like <person>". Exports that reviewer's comments, finds the concerns they raise again and again, and writes them as rules to `.claude/review/<login>-review-rules.md`, which flow:review-pr applies. Never posts anything.
+description: Use when asked to learn how a particular reviewer reviews, to write or update review rules from their past pull-request comments, or to "review like <person>". Writes the concerns they raise again and again to `.claude/review/<login>-review-rules.md`, which flow:review-pr applies. Never posts anything.
 argument-hint: "<reviewer login> [owner/repo] [--since YYYY-MM-DD] [or a path to an export]"
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/fetch_comments.py *)
 ---

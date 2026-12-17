@@ -1,6 +1,6 @@
 ---
 name: describe-pr
-description: Write a concise pull request description with a visual change outline (tables, contracts, pseudocode, file and call trees). Use when about to open a PR and you need its description from a set of commits, or when asked to describe an existing PR. Takes commit SHAs or a PR number/URL and returns the description; it never creates, edits or comments on a PR.
+description: Use when about to open a pull request and it needs a description, or when asked to describe an existing one. Takes commits or a PR number/URL and returns a concise description with a visual change outline; never creates, edits or comments on a PR.
 ---
 
 # Describe a pull request

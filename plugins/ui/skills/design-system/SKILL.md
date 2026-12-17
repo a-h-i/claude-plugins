@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use before mockups, prototypes or UI work in a product that has no design system yet (including a new product with no UI or brand identity), or whose design system may have drifted from the code — to make, start or reuse one, so mockups and code share one theme — and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. The design system is a folder in the repo, `design/system/`.
+description: Use before mockups, prototypes or UI work in a product with no design system yet (including a new product with no UI or brand), or whose design system may have drifted from the code, and when asked to create, refresh, audit or document a design system, theme, tokens or component rules. Keeps it in `design/system/`, so mockups and code share one theme.
 ---
 
 # Design system

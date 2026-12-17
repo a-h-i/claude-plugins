@@ -1,6 +1,6 @@
 ---
 name: mockups
-description: Use when making a mockup, wireframe, screen sketch or clickable prototype of a product's UI — while brainstorming, shaping an idea or planning an iteration, or answering "what would this look like" — and when a mockup showed a dialog, page or flow the app doesn't have, or a look that isn't the product's.
+description: Use when making a mockup, wireframe, screen sketch or clickable prototype of a product's UI, or answering "what would this look like", also while shaping an idea or planning an iteration, and when a mockup showed a dialog, page or flow the app doesn't have, or a look that isn't the product's.
 ---
 
 # Mockups

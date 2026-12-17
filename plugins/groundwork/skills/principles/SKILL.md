@@ -1,6 +1,6 @@
 ---
 name: principles
-description: Use when judging or shaping a design, a refactor, a split or merge of code, a new abstraction, layer or extension point, an abstraction that has grown flags or no longer fits, whether to extract duplicated code or build options "we will need", or a review for complexity — including when someone proposes splitting code "to keep it simple" or adding a seam "for later". Not for routine edits such as renames or formatting.
+description: Use when judging or shaping a design, a refactor, a split or merge of code, a new abstraction, layer or extension point, an abstraction that has grown flags, whether to extract duplicated code or build options "we will need", or a review for complexity — including when someone proposes splitting code "to keep it simple" or adding a seam "for later". Not for routine edits such as renames or formatting.
 ---
 
 # Principles

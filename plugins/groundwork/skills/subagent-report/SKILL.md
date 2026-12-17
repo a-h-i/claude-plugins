@@ -1,6 +1,6 @@
 ---
 name: subagent-report
-description: Use when you are a subagent or worker whose brief names this skill, or when writing, grading or reading review findings in the BLOCKER / SHOULD-FIX / NOTE format. Holds how a subagent argues, what it may change, what it raises outside its brief, and the shape of its report.
+description: Use when you are a subagent or worker whose brief names this skill, or when writing, grading or reading review findings in the BLOCKER / SHOULD-FIX / NOTE format. Holds how a subagent argues, what it may change and the shape of its report.
 ---
 
 # Subagent report

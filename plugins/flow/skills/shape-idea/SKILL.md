@@ -1,6 +1,6 @@
 ---
 name: shape-idea
-description: Use when the user brings an idea, a feature, a story or a problem to think through before anyone builds it — a product feature, infrastructure or tooling, from a ticket, a thread or a loose thought — or asks to shape or scope one, or carries on shaping something already started (its outcome, demo moment, screens or outline). Talks the idea through until it is mature, then writes a short outline of what is wanted and why, or records why not. Architecture and iterations come after, in flow:plan-iterations. Not for a passing "let's brainstorm" about one detail of work under way. A bug report goes to flow:fix-bug.
+description: Use when the user brings an idea, a feature, a story or a problem to think through before anyone builds it (product, infrastructure or tooling; from a ticket, a thread or a loose thought), asks to shape or scope one, or carries on shaping one. Ends in a short outline of what is wanted and why, or a recorded no. Not for a passing "let's brainstorm" about one detail of work under way; architecture and iterations are flow:plan-iterations; a bug is flow:fix-bug.
 argument-hint: "[the idea in your words, a tracker key, or a link]"
 ---
 

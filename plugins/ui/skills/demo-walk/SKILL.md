@@ -1,6 +1,6 @@
 ---
 name: demo-walk
-description: Use when an iteration, feature or fix with a user-facing part is built and needs to be shown working — to prepare a demo script, set up its starting data, walk it in the running app (Chrome or Playwright, or a terminal for CLI and TUI apps) and record what was seen — or when asked to demo, walk through, smoke-test by hand or record a walk of a change.
+description: Use when something user-facing is built and needs to be shown working, or when asked to demo, walk through, smoke-test by hand or record a walk of a change. Prepares the demo script and starting data, walks it in the running app (Chrome, Playwright or a terminal) and records what was seen.
 ---
 
 # Demo walk

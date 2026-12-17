@@ -1,6 +1,6 @@
 ---
 name: code-conventions
-description: Use when writing, planning or reviewing a feature's code in any language — before implementing a task, when a complexity check fails, when deciding whether to extract a shared helper, when adding validation or a form, a metric or a log line.
+description: Use when writing, planning or reviewing a feature's code in any language — before implementing a task, when a complexity check fails, when deciding whether to extract a shared helper, when adding validation, a form, a metric or a log line.
 ---
 
 # Code conventions

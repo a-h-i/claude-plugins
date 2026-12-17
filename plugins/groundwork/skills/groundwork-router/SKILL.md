@@ -1,6 +1,6 @@
 ---
 name: groundwork-router
-description: Use when deciding which groundwork skill or agent covers a kind of design, review, subagent or pull request work, whether to apply the A Philosophy of Software Design or the Clean Code lens, whether the two reviewers agree on a topic (function length, names, comments), or which agent preloads which skill.
+description: Use when deciding which groundwork skill or agent covers a kind of design, review, subagent or pull request work, or whether to apply the A Philosophy of Software Design or the Clean Code lens and where the two disagree (function length, names, comments).
 ---
 
 # Groundwork router
