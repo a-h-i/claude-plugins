@@ -42,7 +42,7 @@ Nothing else: no empty folders and no placeholder pages. The rest appears with t
 | An idea turned down | an entry in `design/not-doing.md` |
 | A design system | `design/system/`, with `ui:design-system` |
 | Ledgers, raw reports, mockups, review lists | the plan's `work/` |
-| How to use, run or deploy what is built | stays in `docs/` |
+| How to use, run or deploy what is built | stays in `docs/`; offer `flow:repo-docs` to tidy it, as a separate change |
 
 - **Check "finished" in the code,** not in the plan's own status. Where you can't tell, say so and ask.
 - **Read an untracked file before proposing to track it.** Secrets, customer data, private names and raw logs stay out; say whether the repository is public.

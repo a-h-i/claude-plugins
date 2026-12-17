@@ -49,7 +49,7 @@ design/
       <n>-<name>.md            the detailed plan of one iteration
       <n>-<name>-<topic>.md    a large change to it after the plan was approved
     work/              gitignored: ledger.md, reports/<area>.md, mockups/, demo/<n>/, review/pr-<number>.md
-docs/                  how to use what is built
+docs/                  how to use, run and work on what is built: flow:repo-docs
 ```
 
 `<name>` is a short kebab-case name for the goal. Create only the files the work needs: one iteration may have nothing but its plan.
@@ -96,7 +96,7 @@ A decision:
 Each iteration's pull request does this for what it built, so a plan never describes the present:
 
 1. How the part works, with the reasons and rejected alternatives a reader may ask about, goes into its area page in `design/`. A new page gets its line in `design/README.md`.
-2. What changes for users goes into `docs/`, or wherever the repository keeps that.
+2. What changes for users or operators goes into `docs/`, or wherever the repository keeps that, as `flow:repo-docs` says: load it before writing a page, in `design/` too.
 3. Facts that outlast the plan go to `design/research/`.
 4. Cut all of that from `design.md`, `decisions.md` and `findings.md`, and mark the iteration built in the README.
 5. Last, before merging: remove the iteration's plan. Its review needs it until then.
