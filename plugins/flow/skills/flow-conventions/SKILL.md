@@ -22,6 +22,13 @@ The user's own rules come first, then the repository's, then the prompt, then th
 
 **Reviewers,** where a step calls for them: `groundwork:aposd-engineer` first, `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's matching agents in `.claude/agents/`, its `.claude/review/` rules, and the router of any installed plugin for its stack. At most four at once (`groundwork:subagent-team`).
 
+## Read what is written first
+
+Before planning, changing or judging a part of the code, read its pages: find them through `design/README.md`, and in `docs/` (or wherever the repository keeps its documentation). Only the pages for the parts you touch.
+
+- **They say why it is built this way.** A choice that looks odd in the code may be deliberate. Going against a page is the user's decision: name the page and what it says, before writing the code.
+- **When a page and the code disagree,** say so and find out which is stale; don't quietly follow either. A stale page is corrected in the change that touches that part.
+
 ## The folders
 
 ```
@@ -99,7 +106,7 @@ Each iteration's pull request does this for what it built, so a plan never descr
 With the last iteration's pull request, or when the rest is dropped:
 
 1. Every remaining line of `decisions.md` and `findings.md` is moved as above, or dropped on purpose.
-2. Every open question or unbuilt part becomes a tracker item (`groundwork:follow-up-ticket`, filed only after a yes), or is dropped with the user's agreement. A part decided against goes to `design/not-doing.md`: `- **<Idea>** (<YYYY-MM-DD>): <why not>. Reopen when <what would change it>.`
+2. Every open question or unbuilt part becomes an item wherever the project tracks its work (`groundwork:follow-up-ticket`, filed only after a yes), never a list in `design/`, or is dropped with the user's agreement. A part decided against goes to `design/not-doing.md`: `- **<Idea>** (<YYYY-MM-DD>): <why not>. Reopen when <what would change it>.`
 3. Nothing outside the folder links into it (`grep -rn 'plans/<name>'`).
 4. Remove the folder; the pull request says where each part went and what was dropped. Once merged, delete its `work/` after telling the user what is in it.
 

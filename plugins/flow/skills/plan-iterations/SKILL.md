@@ -14,11 +14,11 @@ Load `flow:flow-conventions` for the plan folder and `groundwork:subagent-team` 
 
 ## 1. Start from the outline
 
-Read `outline.md` and `decisions.md`, and the `design/` pages of the parts it touches. The outline and its decisions are agreed: build on them and don't ask again. This works in a fresh session or straight after shaping; what the outline leaves unclear in a fresh session is a gap in the outline, so ask, and fix it there.
+Read `outline.md` and `decisions.md`, and the `design/` and `docs/` pages of the parts it touches. The outline and its decisions are agreed: build on them and don't ask again. This works in a fresh session or straight after shaping; what the outline leaves unclear in a fresh session is a gap in the outline, so ask, and fix it there.
 
 No outline:
 
-- **A small, clear request** (one pull request can deliver and demo it): state the outcome in one line as your reading, read the code it touches, and write `iterations/1-<name>.md` with the outcome, the change, the decisions and the Watch lines. No `design.md` and no review here: `flow:build-iteration` expands that file, on its own branch, and checks it. Say you are taking this path, and switch if the work grows.
+- **A small, clear request** (one pull request can deliver and demo it): state the outcome in one line as your reading, read the pages and the code it touches, and write `iterations/1-<name>.md` with the outcome, the change, the decisions and the Watch lines. No `design.md` and no review here: `flow:build-iteration` expands that file, on its own branch, and checks it. Say you are taking this path, and switch if the work grows.
 - **Why or the outcome is still open:** say what is missing and go to `flow:shape-idea`.
 
 ## 2. Recon
