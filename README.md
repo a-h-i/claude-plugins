@@ -2,22 +2,20 @@
 
 A Claude Code plugin marketplace (`ahi`) for a disciplined way of working with agents: principles
 used as grounding rather than taught, reviewer agents, rules for running subagent teams, and a
-flow from a problem to merged, reviewed slices. The plugins defer to your own `CLAUDE.md` and
+flow from an idea to merged, reviewed iterations, with its plans and design pages kept in the
+repository. The plugins defer to your own `CLAUDE.md` and
 rules, and to the repository's.
 
 ## Install
 
 ```
-/plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add a-h-i/claude-plugins
 /plugin install groundwork@ahi
 /plugin install ui@ahi
 /plugin install flow@ahi
 ```
 
-`flow` depends on `groundwork`, `ui` and `superpowers`. `groundwork` and `ui` install with it;
-`superpowers` installs with it only when the `claude-plugins-official` marketplace is added, and
-`flow` does not load without it.
+`flow` depends on `groundwork` and `ui`, which install with it.
 
 On recent Claude Code versions, one step also works:
 `/plugin install groundwork --marketplace a-h-i/claude-plugins`.
@@ -26,9 +24,26 @@ On recent Claude Code versions, one step also works:
 
 | Plugin | What it gives you |
 | :- | :- |
-| `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `subagent-report` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (nesting limits and cleanup for Orca workers), `code-conventions` (language-neutral code rules), `session-state` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `visualize`, `groundwork-router` |
+| `groundwork` | `principles`, the `aposd-engineer` and `clean-code-engineer` agents, `subagent-team`, `subagent-report` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (one lead session that plans with you while workers build: handing over, questions, limits, cleanup), `code-conventions` (language-neutral code rules), `session-state` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `visualize`, `groundwork-router` |
 | `ui` | `design-system` (a project's design system as a repo folder, or a small start with a brand kit for a new product), `mockups`, `implement-prototype` (code from a prototype on the product's theme), `demo-walk` |
-| `flow` | `flow-conventions`, `shape-story`, `shape-fix` (a bug from report to root cause to plan), `build-slice`, `review-pr`, `triage-review` and `reviewer-rules` (a reviewer's past comments as repository review rules) |
+| `flow` | `flow-conventions`, `design-folder` (sets up `design/` in a new project, or moves existing design docs and plans into it), `shape-idea` (an idea to an agreed outline, or a no), `plan-iterations` (the outline to architecture and iterations), `fix-bug` (a bug from report to proven cause to fix, or to a plan when the fix is large), `build-iteration`, `review-pr`, `triage-review` and `reviewer-rules` (a reviewer's past comments as repository review rules) |
+
+## Where plans and design live
+
+`flow` keeps design in the repository, tracked and visible:
+
+```
+design/
+  README.md, <area>.md   how the built parts work, and why
+  research/              facts about tools and providers, with their sources
+  not-doing.md           ideas decided against, and what would reopen them
+  plans/<name>/          what is not built yet: outline, design, decisions, iteration plans
+    work/                gitignored: ledgers, raw reports, mockups, demo scripts, review lists
+docs/                    how to use what is built
+```
+
+Each iteration's pull request moves what it built from the plan into `design/` and `docs/`; the last
+one removes the plan. A repository that documents its own layout keeps it.
 
 ## Develop
 

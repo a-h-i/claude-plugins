@@ -4,6 +4,6 @@ pattern: '\| # \| Item \| Threads \| Kind \| Holds at head\? \| Recommendation \
 match: contains
 target:
   source: file
-  path: .planning/review/pr-12.md
+  path: design/work/review/pr-12.md
 ---
-The list is at .planning/review/pr-12.md and the "why not per line" comment is a question.
+The list is at design/work/review/pr-12.md and the "why not per line" comment is a question.

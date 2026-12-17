@@ -6,13 +6,13 @@ argument-hint: "<PR number, or the review text>"
 
 # Triage a pull request's review
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin, then superpowers' defaults.
+The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin.
 
-Load `flow:flow-conventions` for the planning folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (`flow:build-slice`, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, even in the same message as the review, leave the code alone, say why in one line and give the change request instead: a direct request is the case this rule is for.
+Load `flow:flow-conventions` for the plan folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (`flow:build-iteration`, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, even in the same message as the review, leave the code alone, say why in one line and give the change request instead: a direct request is the case this rule is for.
 
 ## 1. Read before judging
 
-The work's `design.md`, `decisions.md`, and the slice's `plan.md` when the pull request is a slice. A pull request with no planning folder may have a tracker item: read it if a connector can; its comments may hold the plan. A comment is judged against these as well as the code.
+The plan's `outline.md`, `design.md`, `decisions.md` and the iteration's own plan, as they are on the pull request's branch, and the pages of `design/` it touches. A pull request with no plan folder may have a tracker item: read it if a connector can; its comments may hold the plan. A comment is judged against these as well as the code.
 
 ## 2. Collect and verify
 
@@ -26,16 +26,16 @@ Then, yourself:
 
 ## 3. The list
 
-Write it before presenting anything: one file per pull request, in the format `flow:flow-conventions` gives, shared with `flow:review-pr`. It goes at the one path `flow:flow-conventions` gives for the pull request; one with no planning folder still gets one, at `.planning/review/pr-<number>.md`. Each group is a row; its verdict and evidence go in the row's section.
+Write it before presenting anything: one file per pull request, in the format `flow:flow-conventions` gives, shared with `flow:review-pr`. It goes at the one path `flow:flow-conventions` gives; a pull request with no plan still gets one, at `design/work/review/pr-<number>.md`. Each group is a row; its verdict and evidence go in the row's section.
 
 - A REFUTED item keeps its row: Kind question, the reply cites the evidence. A dropped item needs no row; mention it.
 - Each item, in the list and in the reply, carries its verdict word: CONFIRMED, REFUTED or UNCERTAIN.
 - An UNCERTAIN item names the unverified premise and what would settle it. An unverified group gets a row with "Holds at head?" left open, to check by hand.
-- A comment that runs into a recorded decision, the design or the slice's scope names the decision or line it contradicts. The user decides whether it stands; a change is recorded as a new decision.
+- A comment that runs into a recorded decision, the design or the iteration's scope names the decision or line it contradicts. The user decides whether it stands; a changed decision is written in the row's section.
 
 ## 4. Decide with the user
 
-Present the open rows in walkthrough order, each with a recommendation; ask the open question where an item has one. Record each decision as `flow:flow-conventions` says; the row links to it.
+Present the open rows in walkthrough order, each with a recommendation; ask the open question where an item has one. Record each decision in the item's section, with its reason; the building session brings it into `decisions.md` with the change.
 
 ## 5. Hand over
 

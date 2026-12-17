@@ -20,8 +20,8 @@ cat > src/settings.html <<"HTML"
   </dialog>
 </main>
 HTML
-mkdir -p design-system/components
-cat > design-system/design-system.json <<"FX"
+mkdir -p design/system/components
+cat > design/system/design-system.json <<"FX"
 {
   "name": "Example",
   "prefix": "ds",
@@ -29,7 +29,7 @@ cat > design-system/design-system.json <<"FX"
   "lastChange": {"by": "example", "at": "2026-01-01T00:00:00Z", "via": "Claude Code", "note": "fixture"}
 }
 FX
-cat > design-system/tokens.json <<"FX"
+cat > design/system/tokens.json <<"FX"
 {
   "color": {"tokens": [{"name": "brand", "value": "#2f6fed", "usage": "Primary actions."},
                        {"name": "surface", "value": "#ffffff", "usage": "Page background."},
@@ -42,7 +42,7 @@ cat > design-system/tokens.json <<"FX"
            "groups": [{"name": "body", "styles": [{"name": "body", "size": "14px", "weight": 400, "lineHeight": "20px", "usage": "Default text."}]}]}
 }
 FX
-cat > design-system/README.md <<"FX"
+cat > design/system/README.md <<"FX"
 # Example design system
 
 ## Screens
@@ -53,7 +53,7 @@ See `screens.md`.
 
 - None.
 FX
-cat > design-system/components/bundle.css <<"FX"
+cat > design/system/components/bundle.css <<"FX"
 .ds-button { background: var(--brand); color: var(--surface); border-radius: var(--radius-md); padding: var(--space-2); }
 .ds-card { background: var(--surface); border-radius: var(--radius-md); }
 FX

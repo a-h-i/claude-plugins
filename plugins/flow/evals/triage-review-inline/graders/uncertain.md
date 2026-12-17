@@ -4,6 +4,6 @@ pattern: '\|[^\n]*(orders|payment|ana|twice|double)[^\n]*UNCERTAIN|\|[^\n]*UNCER
 match: contains
 target:
   source: file
-  path: .planning/review/pr-12.md
+  path: design/work/review/pr-12.md
 ---
 The double-discount claim, which rests on production behaviour the repository can't show, is UNCERTAIN.

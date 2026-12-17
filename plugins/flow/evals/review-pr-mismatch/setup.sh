@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p src .planning/SHOP-50
-cat > .planning/SHOP-50/design.md <<'MD'
+mkdir -p src design/plans/SHOP-50
+cat > design/plans/SHOP-50/design.md <<'MD'
 # SHOP-50 Late fees
 
 ## Agreed behaviour

@@ -4,6 +4,6 @@ pattern: 'tax\.py'
 match: contains
 target:
   source: file
-  path: .planning/rounding-change/README.md
+  path: design/work/rounding-change/README.md
 ---
 The README index records the next step.

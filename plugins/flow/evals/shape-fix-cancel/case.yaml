@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: shape-fix-cancel
-context:
-  scaffold_script: ./setup.sh
