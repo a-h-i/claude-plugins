@@ -25,7 +25,7 @@ Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the r
 
 | | Plan review | Who builds | Review of the result |
 |---|---|---|---|
-| **Ordinary** (the default) | your own check, then the user | one worker | one fresh reviewer, started by the worker |
+| **Ordinary** (the default) | your own check, then the user | one worker | the groundwork reviewers, started by the worker because its spec asks (`groundwork:orca-workers`) |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | `flow:review-pr` in a separate session or worker |
 | **Large:** more than one session can build | as risky, or go back and split the iteration | a worker per independent part | as risky |
 

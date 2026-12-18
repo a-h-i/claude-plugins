@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "From an idea to merged iterations: shape an idea, plan it, find the cause of a bug and fix it, build it iteration by iteration, review a pull request and triage its review comments, turn a reviewer's history into review rules, with plans and design pages tracked in design/, and docs kept short and true.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",
