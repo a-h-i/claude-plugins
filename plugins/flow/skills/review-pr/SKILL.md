@@ -34,7 +34,7 @@ Review it yourself against the intent: correctness, security, edge cases, missin
 
 ## As a reviewer worker
 
-When an Orca spec makes this session the reviewer of a pull request (`groundwork:orca-workers`, "The
+When an Orca spec makes this session the reviewer of a pull request (`flow:build-iteration`, "The
 review loop"), the spec is the user's ask, and there is no user to talk to:
 
 - **Start the review agents the spec names,** one at a time, each given the change and its intent; check every finding in the code before keeping it.

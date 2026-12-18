@@ -47,7 +47,7 @@ Post the reply on each thread once its commit has landed, citing the commit; a q
 
 ## On your own pull request
 
-When you are the worker that built the pull request (`groundwork:orca-workers`, "The review loop"),
+When you are the worker that built the pull request (`flow:build-iteration`, "The review loop"),
 you are its only author, so you triage and fix in this session; there is no user to decide with:
 
 - **Decide alone** on a finding the approved plan covers: fix it, as `flow:build-iteration` says for a small or large change, or answer why not.

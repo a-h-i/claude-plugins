@@ -25,14 +25,15 @@ the place to find out what we want. The spec is self-contained and holds:
 - what it may change, what it must leave alone, and which other workers are running next to it;
 - what it decides itself (anything inside the plan) and what it asks (anything that changes a
   decision, the scope or a contract);
-- how its diff is reviewed. Most work goes through the review loop below: the spec names the
-  repository's hold label to open the pull request with, and says the review comes as comments it
-  triages with a triage skill, such as flow's `triage-review`. Tiny work (one file, no design
-  change) reviews itself, asked for in so many words, as Orca's preamble forbids subagents the task doesn't ask for: "Before
+- how its work is reviewed: the review the skill it follows calls for, else review subagents on its
+  own diff. Any subagent it must start is asked for in so many words, as Orca's preamble forbids
+  subagents the task doesn't ask for: "Before
   `worker_done`, this task asks you to start read-only review subagents on your diff, one after the
   other: `groundwork:aposd-engineer`, then `groundwork:clean-code-engineer` where code is added or
   reshaped. Check each finding in the code, fix what holds, and run the tests." Add the model
   from `groundwork:subagent-team`'s table;
+- for a worker that only reads, such as a reviewer: that it never edits code, pushes or changes
+  labels;
 - the evidence to report: commits, tests run and their result, deviations from the plan, what was not
   tested. At most a page; details go to a file.
 
@@ -54,37 +55,13 @@ doing harm.
 **When the talk changes something a worker is building,** tell that worker at once
 (`orchestration send`, with `--interrupt` when it is building the wrong thing), before going on.
 
+**When one worker's work waits on another's,** relay between them a line each way, and keep both
+on the board.
+
 **When a worker reports,** check it before passing it on: each "Done when" has evidence, the
 deviations are acceptable, and the changed files are the ones it was given. Read the diff where the
 risk is, not all of it again. Findings go back to the same worker. Then tell the user in a few lines:
 what is done, the pull request, the one to three parts worth their own look, what was not tested.
-
-## The review loop
-
-Two workers per pull request: the implementer, which builds and fixes, and a reviewer, which never
-edits. The lead relays between them, a line each way, and keeps both on the board.
-
-1. The implementer opens the pull request with the hold label and reports.
-2. The lead starts the reviewer, read-only, in its own worktree on the pull request's branch, with
-   a review skill, such as flow's `review-pr` ("As a reviewer worker") named in its spec, and this in so many words: "This
-   task asks you to start read-only review subagents: `groundwork:aposd-engineer`, then
-   `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's own
-   reviewers whose paths the change touches." Name those: its `.claude/agents/`, or a review panel
-   it keeps, such as a roster of experts by path. Give each `--model` from `groundwork:subagent-team`.
-   The spec also says which round this is, of at most two, and that round 2 checks only the fixes
-   and the code they touched; to post the round as one review on the pull request, a comment per
-   finding at its `file:line` naming its grade and source; to report the verdict and a count by
-   grade; and never to edit code, push or change labels.
-3. The reviewer posts its round on the pull request and reports the verdict and a count by grade.
-4. The lead tells the implementer the round is posted. The implementer triages it with
-   a triage skill, such as flow's `triage-review` ("On your own pull request"), fixes, replies on each thread with the
-   commit, and reports. A finding that changes a decision, the scope or a contract comes to the lead
-   with `ask`, and the lead brings it to the user.
-5. Round 2: the lead sends the reviewer back, to check only the fixes and the code they touched.
-
-The loop ends when a round leaves only NOTEs, or after round 2: the implementer removes the hold
-label and reports what is still open. No third round; what is left after two needs the user. The
-reviewer is released when the loop ends; the implementer stays until the pull request is merged.
 
 ## Nesting
 

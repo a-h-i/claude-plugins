@@ -25,7 +25,7 @@ Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the r
 
 | | Plan review | Who builds | Review of the result |
 |---|---|---|---|
-| **Ordinary** (the default) | your own check, then the user | one worker | a reviewer worker on the pull request, in at most two rounds (`groundwork:orca-workers`, "The review loop") |
+| **Ordinary** (the default) | your own check, then the user | one worker | a reviewer worker on the pull request, in at most two rounds ("The review loop" below) |
 | **Tiny:** one file, no design change | your own check, then the user | one worker | the groundwork reviewers as subagents, started by the worker because its spec asks |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | the review loop, then the user's own read of the risky parts |
 | **Large:** more than one session can build | as risky, or go back and split the iteration | a worker per independent part | as risky |
@@ -94,6 +94,32 @@ Only from an approved plan; a finished review is not an approval.
 Bring the review list's decisions into `decisions.md`, each in the commit of its change. Once a round leaves only NOTEs, or after the second round, remove the hold label and report to the lead what is still open.
 
 **Ready to merge.** Hand over with the evidence (tests, CI, the demo walk, how to roll it back) and the one to three parts most worth the user's own review. If the outcome names a time to check its signal, offer a tracker item for it. Once the user is ready to merge, remove the iteration's plan in a last commit, and after the last iteration the whole folder, closing it as `flow:flow-conventions` says.
+
+## The review loop
+
+Two workers per pull request: the one that built it, and a reviewer that never edits. You relay
+between them, a line each way.
+
+1. The builder opens the pull request with the hold label and reports.
+2. Start the reviewer, read-only, in its own worktree on the pull request's branch, with
+   `flow:review-pr` ("As a reviewer worker") named in its spec, and this in so many words: "This
+   task asks you to start read-only review subagents: `groundwork:aposd-engineer`, then
+   `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's own
+   reviewers whose paths the change touches." Name those: its `.claude/agents/`, or a review panel
+   it keeps, such as a roster of experts by path. Give each a model from `groundwork:subagent-team`.
+   The spec also carries, word for word: "This is round <n> of at most two; round 2 checks only
+   the fixes and the code they touched. Post the round as one review on the pull request, a comment
+   per finding at its `file:line` naming its grade and source; report the verdict and a count by
+   grade. Never edit code, push or change labels."
+3. When the reviewer reports, tell the builder the round is posted. It triages with
+   `flow:triage-review` ("On your own pull request"), fixes, replies on each thread with the
+   commit, and reports. A finding that changes a decision, the scope or a contract comes to you
+   with `ask`; bring it to the user.
+4. Round 2: send the reviewer back, to check only the fixes and the code they touched.
+
+The loop ends when a round leaves only NOTEs, or after round 2: the builder removes the hold label
+and reports what is still open. No third round; what is left after two needs the user. Release the
+reviewer when the loop ends; the builder stays until the pull request is merged.
 
 ## Briefs
 
