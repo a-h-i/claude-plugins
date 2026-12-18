@@ -1,6 +1,6 @@
 {
   "name": "groundwork",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "Engineering principles as grounding, language-neutral code conventions, two reviewer agents (A Philosophy of Software Design and Clean Code), rules for briefing and running subagent teams and Orca workers, session state kept in files, problem-only follow-up tickets, visual explanations of flows and architectures, visual pull request descriptions, stacked pull requests, and a router between them.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",

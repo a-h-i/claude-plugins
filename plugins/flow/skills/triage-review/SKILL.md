@@ -45,6 +45,16 @@ For each decided change, give the session building the pull request a change req
 
 Post the reply on each thread once its commit has landed, citing the commit; a question gets its answer, an out-of-scope item where it is handled. Show the user every reply's text first and post only after a yes. Mark the row.
 
+## On your own pull request
+
+When you are the worker that built the pull request (`groundwork:orca-workers`, "The review loop"),
+you are its only author, so you triage and fix in this session; there is no user to decide with:
+
+- **Decide alone** on a finding the approved plan covers: fix it, as `flow:build-iteration` says for a small or large change, or answer why not.
+- **Send a finding to the lead with `ask`** when it changes a decision, the scope or a contract, or the plan doesn't settle it; leave its thread open until the answer.
+- **Reply on each thread** once its commit is pushed, citing the commit; no reply waits for a yes.
+- Keep the review list as everywhere else, and report the round's commits to the lead.
+
 ## Common mistakes
 
 | Mistake | Instead |

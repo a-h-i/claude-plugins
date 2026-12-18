@@ -32,6 +32,17 @@ Classify the blast radius first: a destructive or irreversible migration, async 
 
 Review it yourself against the intent: correctness, security, edge cases, missing tests, the design of the change, and the repository's `.claude/review/` rules. For an iteration, check that what it built is described in `design/` as built, and cut from the plan. A design finding is SHOULD-FIX or NOTE, never BLOCKER, unless the only fix would hide an error a caller needs. Spawn reviewer agents only when the user asks for them.
 
+## As a reviewer worker
+
+When an Orca spec makes this session the reviewer of a pull request (`groundwork:orca-workers`, "The
+review loop"), the spec is the user's ask, and there is no user to talk to:
+
+- **Start the review agents the spec names,** one at a time, each given the change and its intent; check every finding in the code before keeping it.
+- **A gap in the intent** is a finding (SHOULD-FIX, "intent not recorded"), not a question.
+- **Post the round as one GitHub review** on the pull request: a comment per finding at its `file:line`, opening with its grade and source (`BLOCKER · review-pr (groundwork:aposd-engineer):`), then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict and the count by grade. On the user's own pull request GitHub allows only comments, so post it as a comment review.
+- **Round 2** reads only the fixes and the code they touched, and resolves or answers the earlier threads.
+- **Report** the verdict and the counts to the lead. Never edit code, push, or change labels.
+
 ## 3. The list
 
 Write it before presenting, at the path and in the format `flow:flow-conventions` gives, also for a pull request with no plan (`design/work/review/pr-<number>.md`). Its table header is exactly `| # | Item | Threads | Kind | Holds at head? | Recommendation | My reply | Status | Link |`.
