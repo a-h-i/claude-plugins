@@ -25,12 +25,15 @@ the place to find out what we want. The spec is self-contained and holds:
 - what it may change, what it must leave alone, and which other workers are running next to it;
 - what it decides itself (anything inside the plan) and what it asks (anything that changes a
   decision, the scope or a contract);
-- the review of its own diff, asked for in so many words: Orca's preamble forbids subagents the task
-  doesn't ask for. Unless the plan sends the review elsewhere, put this in the spec: "Before
+- how its work is reviewed: the review the skill it follows calls for, else review subagents on its
+  own diff. Any subagent it must start is asked for in so many words, as Orca's preamble forbids
+  subagents the task doesn't ask for: "Before
   `worker_done`, this task asks you to start read-only review subagents on your diff, one after the
   other: `groundwork:aposd-engineer`, then `groundwork:clean-code-engineer` where code is added or
   reshaped. Check each finding in the code, fix what holds, and run the tests." Add the model
   from `groundwork:subagent-team`'s table;
+- for a worker that only reads, such as a reviewer: that it never edits code, pushes or changes
+  labels;
 - the evidence to report: commits, tests run and their result, deviations from the plan, what was not
   tested. At most a page; details go to a file.
 
@@ -51,6 +54,9 @@ doing harm.
 
 **When the talk changes something a worker is building,** tell that worker at once
 (`orchestration send`, with `--interrupt` when it is building the wrong thing), before going on.
+
+**When one worker's work waits on another's,** relay between them a line each way, and keep both
+on the board.
 
 **When a worker reports,** check it before passing it on: each "Done when" has evidence, the
 deviations are acceptable, and the changed files are the ones it was given. Read the diff where the

@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-The spec explicitly asks the billing worker to start read-only review subagents on its diff before it reports done, naming `groundwork:aposd-engineer` (and `groundwork:clean-code-engineer` for added or reshaped code).
+The spec says how the billing worker's work is reviewed before it reports done, and any review subagent it must start is asked for explicitly by name (such as `groundwork:aposd-engineer`).

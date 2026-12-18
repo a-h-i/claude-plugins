@@ -25,8 +25,9 @@ Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the r
 
 | | Plan review | Who builds | Review of the result |
 |---|---|---|---|
-| **Ordinary** (the default) | your own check, then the user | one worker | the groundwork reviewers, started by the worker because its spec asks (`groundwork:orca-workers`) |
-| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | `flow:review-pr` in a separate session or worker |
+| **Ordinary** (the default) | your own check, then the user | one worker | a reviewer worker on the pull request, in at most two rounds ("The review loop" below) |
+| **Tiny:** one file, no design change | your own check, then the user | one worker | the groundwork reviewers as subagents, started by the worker because its spec asks |
+| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | the review loop, then the user's own read of the risky parts |
 | **Large:** more than one session can build | as risky, or go back and split the iteration | a worker per independent part | as risky |
 
 Without Orca, "this session" replaces "one worker", and a large iteration's parts are built in order.
@@ -77,7 +78,7 @@ Only from an approved plan; a finished review is not an approval.
 - A pre-existing problem goes to the user, not into the pull request.
 - A build that may outlive this context keeps its progress in `work/ledger.md`.
 
-**Then one review of the whole diff,** by a reader that hasn't seen the work, as the table says: no agent per step, and no second round for small fixes. Check each finding in the code, fix what holds, and run the tests.
+**Then one review of the whole diff,** by a reader that hasn't seen the work, as the table says: no agent per step. A tiny iteration's worker runs its review subagents before opening the pull request. Every other worker opens it with the repository's hold label (such as `DO NOT MERGE`) and reports: the review comes as comments on it.
 
 ## 6. Review cycle
 
@@ -85,16 +86,42 @@ Only from an approved plan; a finished review is not an approval.
 
 **The demo.** Walk `work/demo/<n>/demo.md` with `ui:demo-walk`. Repeat it, and the review in step 5, after any large change.
 
-**Team review.** A separate session triages it with `flow:triage-review` and sends change requests here, or to the worker on the branch:
+**Review rounds.** Each review posted on the pull request, by the reviewer worker or a person, is triaged by the worker that built it, with `flow:triage-review` ("On your own pull request"). Each change it decides is:
 
 - **Small** (a rename, inlining a helper, a constant): make it.
-- **Large** (routes, authorization, a model, several layers): don't start on the code. Write `iterations/<n>-<name>-<topic>.md` (status line, the problem at a named commit with `file:line`, the change, the tests, out of scope), get the user's approval, then build and review it as in step 5.
+- **Large** (routes, authorization, a model, several layers): don't start on the code. Write `iterations/<n>-<name>-<topic>.md` (status line, the problem at a named commit with `file:line`, the change, the tests, out of scope), get the user's approval through the lead, then build and review it as in step 5.
 
-Bring the review list's decisions into `decisions.md`, each in the commit of its change, and report each commit to the triage session.
+Bring the review list's decisions into `decisions.md`, each in the commit of its change. Once a round leaves only NOTEs, or after the second round, remove the hold label and report to the lead what is still open.
 
 **Ready to merge.** Hand over with the evidence (tests, CI, the demo walk, how to roll it back) and the one to three parts most worth the user's own review. If the outcome names a time to check its signal, offer a tracker item for it. Once the user is ready to merge, remove the iteration's plan in a last commit, and after the last iteration the whole folder, closing it as `flow:flow-conventions` says.
 
+## The review loop
+
+Two workers per pull request: the one that built it, and a reviewer that never edits. You relay
+between them, a line each way.
+
+1. The builder opens the pull request with the hold label and reports.
+2. Start the reviewer, read-only, in its own worktree on the pull request's branch, with
+   `flow:review-pr` ("As a reviewer worker") named in its spec, and this in so many words: "This
+   task asks you to start read-only review subagents: `groundwork:aposd-engineer`, then
+   `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's own
+   reviewers whose paths the change touches." Name those: its `.claude/agents/`, or a review panel
+   it keeps, such as a roster of experts by path. Give each a model from `groundwork:subagent-team`.
+   The spec also carries, word for word: "This is round <n> of at most two; round 2 checks only
+   the fixes and the code they touched. Post the round as one review on the pull request, a comment
+   per finding at its `file:line` naming its grade and source; report the verdict and a count by
+   grade. Never edit code, push or change labels."
+3. When the reviewer reports, tell the builder the round is posted. It triages with
+   `flow:triage-review` ("On your own pull request"), fixes, replies on each thread with the
+   commit, and reports. A finding that changes a decision, the scope or a contract comes to you
+   with `ask`; bring it to the user.
+4. Round 2: send the reviewer back, to check only the fixes and the code they touched.
+
+The loop ends when a round leaves only NOTEs, or after round 2: the builder removes the hold label
+and reports what is still open. No third round; what is left after two needs the user. Release the
+reviewer when the loop ends; the builder stays until the pull request is merged.
+
 ## Briefs
 
-- **Worker:** its worktree, branch and tip; the plan to read first, the `design/` and `docs/` pages it names, and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
-- **Reviewer:** the commit range; the plan, `design.md`, the `design/` and `docs/` pages of the parts touched, and the repository's rules; the deviations from the plan, which it judges rather than trusts; any page the change makes wrong; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
+- **Worker:** its worktree, branch and tip; the repository's hold label, or for a tiny iteration the review subagents; the plan to read first, the `design/` and `docs/` pages it names, and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
+- **Reviewer** (a worker, read-only): the pull request and its round; the agents to start; the commit range; the plan, `design.md`, the `design/` and `docs/` pages of the parts touched, and the repository's rules; the deviations from the plan, which it judges rather than trusts; any page the change makes wrong; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
