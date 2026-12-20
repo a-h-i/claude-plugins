@@ -1,0 +1,23 @@
+# Decisions
+
+## Evidence
+
+### The method is not proved by small A/B evals
+
+- **Decided (Ahmed, 2026-12-20):** the evals are parked. They stay as guards for specific behaviours, not as the test of the thesis.
+- **Why:** the cases are one small task with a fixed requirement and nothing going wrong, where a method's cost shows and its value can't. Measured this way in 2001, waterfall would have looked fine against the agile manifesto.
+- **Rejected:** building the other nine cases of the same shape. Dismissing the result: the doubled attention on small work is real and goes into iteration 2.
+
+### Ship, then learn from use
+
+- **Decided (Ahmed, 2026-12-20):** the rebuilt plugins ship now, before any further evaluation, and Ahmed uses them.
+- **Why:** real work is the evidence this method can get; a new session is the only thing a merge affects.
+- **Rejected:** shipping only after the short path and the thinning. Claude's objection, recorded: the retired skill names in Ahmed's own rules have to be corrected in the same step, or every new session is pointed at skills that no longer exist.
+
+## Where the method lives
+
+### Skills stay thin
+
+- **Decided (Ahmed, 2026-12-20):** a skill carries the method, never the craft, and never forces a step-by-step paradigm on the model.
+- **Why:** the model already has the craft; guidance is a low rung of the mistake-proofing ladder, and the environment and the human's practice hold more.
+- **Rejected:** keeping the line as the main carrier of the method.

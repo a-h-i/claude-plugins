@@ -15,6 +15,9 @@ A lesson goes to the highest place that can hold it:
 | 4. Guidance | is warned against, when the work is relevant | a skill, a rule |
 | 5. A page | is argued against, with the recorded reason, before a part is changed | `design/`, `docs/` |
 
+- **The method itself follows the ladder.** Most of it belongs in the upper places and in the human's
+  own practice: tests the builder can't edit, required checks, hooks, the plan as state. A skill is
+  guidance. It carries the method, not a craft the model already has, and stays thin.
 - **A hard rule names what enforces it:** the guard, the check, the eval or the reviewer that holds
   it. A hard rule is one that says never, always or must; one that nothing holds says so.
 
