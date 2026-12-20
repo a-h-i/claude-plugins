@@ -26,7 +26,7 @@ Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the r
 | | Plan review | Who builds | Review of the result |
 |---|---|---|---|
 | **Ordinary** (the default) | your own check, then the user | one worker | a reviewer worker on the pull request, in at most two rounds ("The review loop" below) |
-| **Tiny:** one file, no design change | your own check, then the user | one worker | the groundwork reviewers as subagents, started by the worker because its spec asks |
+| **Tiny:** one file, no design change | your own check, then the user | one worker | review subagents that load `groundwork:principles`, started by the worker because its spec asks |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | the review loop, then the user's own read of the risky parts |
 | **Large:** more than one session can build | as risky, or go back and split the iteration | a worker per independent part | as risky |
 
@@ -103,9 +103,9 @@ between them, a line each way.
 1. The builder opens the pull request with the hold label and reports.
 2. Start the reviewer, read-only, in its own worktree on the pull request's branch, with
    `flow:review-pr` ("As a reviewer worker") named in its spec, and this in so many words: "This
-   task asks you to start read-only review subagents: `groundwork:aposd-engineer`, then
-   `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's own
-   reviewers whose paths the change touches." Name those: its `.claude/agents/`, or a review panel
+   task asks you to start read-only review subagents: one that loads `groundwork:principles` and
+   reads the design of the change, then the repository's own reviewers whose paths the change
+   touches." Name those: its `.claude/agents/`, or a review panel
    it keeps, such as a roster of experts by path. Give each a model from `groundwork:subagent-team`.
    The spec also carries, word for word: "This is round <n> of at most two; round 2 checks only
    the fixes and the code they touched. Post the round as one review on the pull request, a comment

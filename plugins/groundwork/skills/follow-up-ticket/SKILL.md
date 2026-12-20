@@ -6,7 +6,7 @@ argument-hint: "[the problem, a review finding, or a file:line]"
 
 # Follow-up ticket
 
-The user's own `CLAUDE.md` and rules come first, then the repository's (its issue template wins over the layout below), then this skill.
+The user's own rules come first, then the repository's (its issue template wins over the layout below), then this skill.
 
 A follow-up states the problem, not the solution. The team picks the solution when it picks the ticket up, with context the writer doesn't have yet; a ticket that prescribes endpoints, shapes or field names gets built as written, or argued with.
 
@@ -44,6 +44,6 @@ A constraint is not a solution: "a non-numeric id must not crash the request" be
 
 ## 3. Show it, then file it
 
-It goes wherever the project already tracks work: what its `CLAUDE.md` or contributing guide says, else what it visibly uses (a tracker linked from commits and pull requests, GitHub issues, a backlog file). When nothing shows one, return the text and ask where follow-ups go; never start a list of your own, in `design/` or elsewhere.
+It goes wherever the project already tracks work: what its agent instructions or contributing guide say, else what it visibly uses (a tracker linked from commits and pull requests, GitHub issues, a backlog file). When nothing shows one, return the text and ask where follow-ups go; never start a list of your own, in `design/` or elsewhere.
 
 Show the exact title and body and say where it would go (project, labels). File it only after the user says yes to that text, each time: with a connector, `gh issue create --title … --body-file …`, or an edit to the backlog file. When you can't write there, return the text to paste. After filing, give the link, and add it wherever the work records its follow-ups (a planning folder's README, a review list row).

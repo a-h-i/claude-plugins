@@ -1,6 +1,6 @@
 ---
 name: repo-docs
-description: Use when writing, changing, moving or removing a Markdown page in a repository's `docs/` or `design/` (a guide, runbook, procedure, troubleshooting or contributor page), when a code change makes a page wrong, or when asked to tidy, shorten, reorganize or audit a repository's documentation. Says where a page goes, what one page is for, whether it should exist, and how it stays true and short. Plans are flow:flow-conventions; moving design docs and plans into `design/` is flow:design-folder.
+description: Use when writing, changing, moving or removing a Markdown page in a repository's `docs/` or `design/` (a guide, runbook, procedure, troubleshooting or contributor page), when a code change makes a page wrong, or when asked to tidy, shorten, reorganize or audit a repository's documentation. Says where a page goes, what one page is for, whether it should exist, and how it stays true and short. A plan's folder is groundwork:plan-folder; moving design docs and plans into `design/` is groundwork:repo-layout.
 argument-hint: "[page or folder to write or tidy]"
 ---
 
@@ -14,19 +14,51 @@ By the question its reader has:
 
 | The reader asks | Folder | A page is |
 |---|---|---|
+| How do I start? | `docs/quickstart.md` | the path from nothing to a first result |
 | How do I use it? | `docs/` | one thing a user does or sets |
+| What does this word mean? | `docs/concepts/` | a term the other pages assume, for something outside the product |
 | How do I reach this goal? | `docs/runbooks/` | a goal that comes up again, what triggers it, and the whole path |
 | How is this one step done? | `docs/procedures/` | a step that several runbooks share |
 | What is wrong? | `docs/troubleshooting/` | one symptom: what healthy looks like, the commands that show it, the causes seen |
 | What exactly does this option do? | `docs/reference/` | generated from the code |
+| What changed for me in this release? | `docs/releases/` | one note per change, for those who use the product |
 | How do I work on this repository? | `docs/contributing/` | one task of a contributor |
 | How does this part work, and why? | `design/` | one part, as built |
 
+The layout of `design/`:
+
+```
+design/
+  README.md              what the folder is for, the kinds of statement, one line per page, the words
+  <area>.md              how a part works, and why
+  <area>/                an area with three or more pages, with its own README.md
+  assets/                the diagrams and images the pages show
+  system/                the design system, when the project has one
+  research/<subject>.md  facts about a tool or a provider, each with its source
+  not-doing.md           ideas decided against: why, and what would reopen them
+  plans/<slug>/          work not built yet: groundwork:plan-folder
+```
+
 - **A folder starts with its third page.** Until then the page sits in `docs/`.
-- **A folder has a `README.md`** with one line per page, changed in the same commit as the page.
-- **Sessions find pages by task:** `AGENTS.md` or `CLAUDE.md` has a short table, "about to do X, follow Y", for the pages with rules a change must follow.
+- **A folder has a `README.md`** with one line per page, changed in the same commit as the page. It says in which order to read pages that build on each other.
+- **`design/README.md` also holds** what the folder is for and how it differs from `docs/`, the three kinds of statement, and the words its pages use.
+- **Two audiences are kept apart.** Those who use the product read `docs/`; those who work on the repository read `docs/contributing/`, which `CONTRIBUTING.md` lists.
+- **A release note is for those who use the product:** what they must know or do to take the release. One file per change, added in that change, under `docs/releases/unreleased/`. Nothing about developing the product goes in one.
 - **A module's own README** stays beside its code: what it is and how to call it.
 - Plans, audits, research and reports never go in `docs/`.
+
+## The top-level files
+
+| File | For | Holds |
+|---|---|---|
+| `README.md` | people arriving | what the project is, how to start, where the pages are |
+| `AGENTS.md` | coding agents | what the repository is, its safety rules, a table "about to do X, follow Y", and how to work here |
+| `CONTRIBUTING.md` | people who work on it | setting up, branches, commits and pull requests, how work is planned, and the table of contributor guides |
+
+- **`AGENTS.md` sends a session to the page for its task.** The table names the page that holds the rules for that work; the file keeps only what applies to almost any change.
+- **Safety rules come before the table:** what an agent never does here, such as using root or reading a secret, and what it may do without asking.
+- **In `CONTRIBUTING.md`, each planning question has one home:** why (the outcomes worked toward), how (the plan of a piece of work), and what and when (the tracker).
+- A repository that already uses another instructions file keeps it.
 
 ## What a page is for
 
@@ -48,7 +80,10 @@ Name the reader and the purpose, and what they can't get from the code, `--help`
 ## Writing it
 
 - Present tense, no history.
-- A rule names what enforces it; a choice carries its reason.
+- **A design page sorts what it says into three kinds,** so a reader knows what may be changed:
+  - a **rule** is enforced, and names what enforces it: a check, a test, the system itself;
+  - a **choice** is ours, and carries its reason; it can be replaced, but the rest assumes it;
+  - a **sample** is expected to change in someone's copy, and says where it is set.
 - A step is the command, the result that means it worked, and where to look if it didn't.
 - **Steps come from a real run.** Where nobody has run them, the page says so at the top.
 - **Rewrite the section you change,** don't add a paragraph to it. Cut what the change made redundant.

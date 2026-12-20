@@ -1,11 +1,11 @@
 ---
 name: flow-conventions
-description: Use when starting, resuming, recording or closing work in a plan folder (`design/plans/<name>/`) — recording a decision, writing or updating an outline, design, iteration plan or ledger, moving what was built into `design/` or `docs/`, removing a finished plan — or when starting or extending a pull request's review list. The other flow skills follow it.
+description: Use when working through the flow in a plan folder (`design/plans/<name>/`) — writing or updating an outline, a design or an iteration plan, moving what an iteration built into `design/` or `docs/`, closing a plan — or when starting or extending a pull request's review list. The plan folder itself is groundwork:plan-folder. The other flow skills follow it.
 ---
 
 # Flow conventions
 
-The user's own rules come first, then the repository's, then the prompt, then this plugin. A repository with its own layout for plans keeps it; offer this one once, with `flow:design-folder`.
+The user's own rules come first, then the repository's, then the prompt, then this plugin. A repository with its own layout for plans keeps it; offer this one once, with `groundwork:repo-layout`.
 
 `design/` describes what is built, `design/plans/` what is not built yet. A plan shrinks as its iterations ship, until its folder is removed.
 
@@ -20,7 +20,7 @@ The user's own rules come first, then the repository's, then the prompt, then th
 
 **An iteration** is a vertical slice with an outcome: through every layer it needs, ending in something someone can use or see, with a "Done when" that can be checked. By default it is one tracker item and one pull request.
 
-**Reviewers,** where a step calls for them: `groundwork:aposd-engineer` first, `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's matching agents in `.claude/agents/`, its `.claude/review/` rules, and the router of any installed plugin for its stack. At most four at once (`groundwork:subagent-team`).
+**Reviewers,** where a step calls for them: a subagent that reads the design through `groundwork:principles`, then the repository's matching agents in `.claude/agents/`, its `.claude/review/` rules, and the router of any installed plugin for its stack. At most four at once (`groundwork:subagent-team`).
 
 ## Read what is written first
 
@@ -29,36 +29,27 @@ Before planning, changing or judging a part of the code, read its pages: find th
 - **They say why it is built this way.** A choice that looks odd in the code may be deliberate. Going against a page is the user's decision: name the page and what it says, before writing the code.
 - **When a page and the code disagree,** say so and find out which is stale; don't quietly follow either. A stale page is corrected in the change that touches that part.
 
-## The folders
+## What the flow adds to a plan
+
+The plan folder is as `groundwork:plan-folder` lays it out: where it lives, what is tracked, its `README.md`, `design.md`, `decisions.md`, `questions.md` and `findings.md`, the form of a decision, and how it is closed. Load it with this skill. The flow adds:
 
 ```
-design/
-  README.md            index: one line per page
-  <area>.md            how a part works, and why
-  system/              the design system, made by ui:design-system
-  research/<subject>.md  facts about a tool or a provider, each with its source
-  not-doing.md         ideas decided against: why, and what would reopen them
-  plans/<name>/
-    README.md          goal, tracker item, state, the iteration table, what is in the folder
-    outline.md         what is wanted and why, as the user agreed it
-    design.md          the high-level plan: goals, architecture, iterations
-    decisions.md       the decisions in force, by topic
-    questions.md       only when something is open: the question, and who answers
-    findings.md        only when facts were looked up or tried: each with its source
-    iterations/
-      <n>-<name>.md            the detailed plan of one iteration
-      <n>-<name>-<topic>.md    a large change to it after the plan was approved
-    work/              gitignored: ledger.md, reports/<area>.md, mockups/, demo/<n>/, review/pr-<number>.md
-docs/                  how to use, run and work on what is built: flow:repo-docs
+design/plans/<name>/
+  README.md            adds the tracker item and the iteration table
+  outline.md           what is wanted and why, as the user agreed it
+  design.md            the high-level plan: goals, architecture, iterations
+  iterations/
+    <n>-<name>.md            the detailed plan of one iteration
+    <n>-<name>-<topic>.md    a large change to it after the plan was approved
+  work/                adds mockups/, demo/<n>/, review/pr-<number>.md
+design/system/         the design system, made by ui:design-system
 ```
 
-`<name>` is a short kebab-case name for the goal. Create only the files the work needs: one iteration may have nothing but its plan.
+One iteration may have nothing but its plan.
 
-**Setting it up.** Before writing a plan in a repository without `design/README.md`, use `flow:design-folder`; a review or a triage never starts that. Where other owners turn the folder down and have no place for plans, use the same folders and keep them out of git: add `design/` to the file `git rev-parse --git-path info/exclude` names.
+**Setting it up.** Before writing a plan in a repository without `design/README.md`, use `groundwork:repo-layout`; a review or a triage never starts that.
 
-**`work/`** lives in the main checkout when there are worktrees, and every session uses it by absolute path. What the plan rests on moves from a report into `findings.md`.
-
-**Never in a tracked file:** secrets, customer data, raw logs, an unfixed vulnerability, or a mockup the user has not agreed to share. In a public repository, a plan is published.
+**Never in a tracked file,** beyond what `groundwork:plan-folder` lists: a mockup the user has not agreed to share.
 
 ## Plans and git
 
@@ -73,21 +64,8 @@ docs/                  how to use, run and work on what is built: flow:repo-docs
 |---|---|---|
 | `outline.md` | the outcome, the demo moment, the first version, what is left out, the choices costly to reverse | At most a page; changed only with the user's yes |
 | `design.md` | what is still to be built | Links to the outline, doesn't repeat it. Rewritten in the same edit as the decision that changes it |
-| `decisions.md` | why, and what was rejected, where someone may raise the alternative again | Only what is in force, by topic. Edited in place; the old form stays as a Rejected line only when its reason still matters |
 | `README.md` | where things stand | The iteration table: name, tracker item, pull request, state. Updated in the same edit as any file it points to |
-| an area page in `design/` | how the built part works, and why | Present tense, no history. A rule names what enforces it; a choice carries its reason |
-
-A decision:
-
-```
-## <Topic>
-
-### <Title>
-
-- **Decided (<who>, <YYYY-MM-DD>):** <one line>.
-- **Why:** <the reason>.
-- **Rejected:** <the alternative, and why not>.
-```
+| an area page in `design/` | how the built part works, and why | Present tense, no history. Each statement is a rule, a choice or a sample, as `groundwork:repo-docs` says |
 
 **Status.** Every `design.md`, iteration plan and change to one opens with `Status: draft` or `Status: approved <YYYY-MM-DD>`. Only the user's yes makes it approved; a finished review does not. An approved plan not built yet is still updated when something changes; ask again when the user would want to decide it.
 
@@ -95,20 +73,13 @@ A decision:
 
 Each iteration's pull request does this for what it built, so a plan never describes the present:
 
-1. How the part works, with the reasons and rejected alternatives a reader may ask about, goes into its area page in `design/`. A new page gets its line in `design/README.md`.
-2. What changes for users or operators goes into `docs/`, or wherever the repository keeps that, as `flow:repo-docs` says: load it before writing a page, in `design/` too.
-3. Facts that outlast the plan go to `design/research/`.
-4. Cut all of that from `design.md`, `decisions.md` and `findings.md`, and mark the iteration built in the README.
-5. Last, before merging: remove the iteration's plan. Its review needs it until then.
+1. Move it to its pages, as `groundwork:plan-folder` says for finished work: how the part works and why to `design/`, what changes for users or operators to `docs/`, lasting facts to `design/research/`.
+2. Cut all of that from `design.md`, `decisions.md` and `findings.md`, and mark the iteration built in the README.
+3. Last, before merging: remove the iteration's plan. Its review needs it until then.
 
 ## Closing a plan
 
-With the last iteration's pull request, or when the rest is dropped:
-
-1. Every remaining line of `decisions.md` and `findings.md` is moved as above, or dropped on purpose.
-2. Every open question or unbuilt part becomes an item wherever the project tracks its work (`groundwork:follow-up-ticket`, filed only after a yes), never a list in `design/`, or is dropped with the user's agreement. A part decided against goes to `design/not-doing.md`: `- **<Idea>** (<YYYY-MM-DD>): <why not>. Reopen when <what would change it>.`
-3. Nothing outside the folder links into it (`grep -rn 'plans/<name>'`).
-4. Remove the folder; the pull request says where each part went and what was dropped. Once merged, delete its `work/` after telling the user what is in it.
+With the last iteration's pull request, or when the rest is dropped, close the plan as `groundwork:plan-folder` says. The pull request says where each part went and what was dropped.
 
 ## Review lists
 

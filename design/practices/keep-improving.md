@@ -12,10 +12,12 @@ Every problem asks both questions: what is wrong in the product, and why the sys
 - **What an outcome showed decides what is pulled next.** An outcome that did not occur is a finding
   to act on, and is reported as plainly as one that did.
 - **Accepted work is followed until it is validated,** or until the evidence says it won't be.
-- **Each iteration leaves the part it touches no harder to change.** That is what keeps the cost of
-  the next change flat.
-- **A flaw in the design noticed along the way is raised,** then pulled as work of its own. It is
-  neither ignored nor fixed unasked inside another change.
+- **Each iteration leaves what it touches a little better.** A system in use grows more complex
+  unless work is done against it, and that work is what keeps the cost of the next change flat.
+- **A small improvement is made on the way,** when it neither bloats the change nor takes a long
+  detour. A bad habit found in the code is fixed in passing, never copied or extended.
+- **A larger one is raised and filed as work of its own,** also when it is in a part the work does
+  not touch. A flaw that was noticed is never left unsaid.
 - **The pages stay true:** the change that alters a part corrects what is written about it.
 
 ## The production system

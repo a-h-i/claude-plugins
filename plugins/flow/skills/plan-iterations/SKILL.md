@@ -6,7 +6,7 @@ argument-hint: "<plan name, or the request in your words>"
 
 # Plan the iterations
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin.
+The user's own rules come first, then the repository's, then the prompt, then this plugin.
 
 The result is a **high-level plan**, `design.md`: what we are aiming for, how the system fits together, and the order we build it in. It stops where `flow:build-iteration` starts: no task lists, function names or test cases. Those are planned per iteration when it is picked up, against the code as it is then.
 
@@ -48,7 +48,7 @@ Write `design.md`, starting with `Status: draft`:
 
 Independent reviewers in one message, four at most, each given the paths of `outline.md` and `design.md` and asked for findings in `groundwork:subagent-report`'s format:
 
-- **Design:** `groundwork:aposd-engineer`, and the repository agent that best matches the riskiest area: does the architecture hold against the code, and is there a simpler one?
+- **Design:** a subagent that loads `groundwork:principles`, and the repository agent that best matches the riskiest area: does the architecture hold against the code, and is there a simpler one?
 - **Cut:** a general-purpose agent: which part or iteration does the outcome not need yet? Is each iteration vertical, with an outcome of its own? Does the first really show the outline's?
 - **Builder:** a general-purpose agent reading as the builder of iteration 1: what would it have to ask?
 

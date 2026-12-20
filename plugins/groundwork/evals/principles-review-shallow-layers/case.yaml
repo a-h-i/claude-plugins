@@ -1,4 +1,4 @@
 schema_version: "1.1"
-name: clean-code-engineer-review
+name: principles-review-shallow-layers
 context:
   scaffold_script: ./setup.sh

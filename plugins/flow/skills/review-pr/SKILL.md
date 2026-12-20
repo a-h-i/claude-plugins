@@ -39,7 +39,7 @@ review loop"), the spec is the user's ask, and there is no user to talk to:
 
 - **Start the review agents the spec names,** one at a time, each given the change and its intent; check every finding in the code before keeping it.
 - **A gap in the intent** is a finding (SHOULD-FIX, "intent not recorded"), not a question.
-- **Post the round as one GitHub review** on the pull request: a comment per finding at its `file:line`, opening with its grade and source (`BLOCKER · review-pr (groundwork:aposd-engineer):`), then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict and the count by grade. On the user's own pull request GitHub allows only comments, so post it as a comment review.
+- **Post the round as one GitHub review** on the pull request: a comment per finding at its `file:line`, opening with its grade and source (`BLOCKER · review-pr (groundwork:principles):`), then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict and the count by grade. On the user's own pull request GitHub allows only comments, so post it as a comment review.
 - **Round 2** reads only the fixes and the code they touched, and resolves or answers the earlier threads.
 - **Report** the verdict and the counts to the lead. Never edit code, push, or change labels.
 

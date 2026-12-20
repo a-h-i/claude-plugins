@@ -6,7 +6,7 @@ argument-hint: "<PR number, or the review text>"
 
 # Triage a pull request's review
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin.
+The user's own rules come first, then the repository's, then the prompt, then this plugin.
 
 Load `flow:flow-conventions` for the plan folder and the review list. This session decides with the user and records; it does not edit code. Code changes go to the session building the pull request (`flow:build-iteration`, or whoever builds it), as a reviewer's finding, so the branch has one author and the list stays the record of what was decided. Asked to "just fix it" here, even in the same message as the review, leave the code alone, say why in one line and give the change request instead: a direct request is the case this rule is for.
 

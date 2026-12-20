@@ -1,6 +1,6 @@
 {
   "name": "ahi",
-  "description": "Claude Code plugins for a disciplined way of working: groundwork (principles, reviewer agents, subagent team rules, PR descriptions), ui (design systems, mockups, demo walks) and flow (from an idea to merged iterations).",
+  "description": "Claude Code plugins for a disciplined way of working: groundwork (principles, subagent team rules, PR descriptions), ui (design systems, mockups, demo walks) and flow (from an idea to merged iterations).",
   "owner": {
     "name": "Ahmed Ismail"
   },
@@ -8,7 +8,7 @@
     {
       "name": "groundwork",
       "source": "./plugins/groundwork",
-      "description": "principles, subagent-team, subagent-report, orca-workers, code-conventions, session-state, follow-up-ticket, describe-pr, stacked-prs, visualize, groundwork-router; aposd-engineer and clean-code-engineer agents",
+      "description": "principles, subagent-team, subagent-report, orca-workers, code-conventions, plan-folder, follow-up-ticket, describe-pr, stacked-prs, visualize, repo-docs, repo-layout, groundwork-router",
       "category": "development"
     },
     {
@@ -20,7 +20,7 @@
     {
       "name": "flow",
       "source": "./plugins/flow",
-      "description": "flow-conventions, design-folder, repo-docs, shape-idea, plan-iterations, fix-bug, build-iteration, review-pr, triage-review, reviewer-rules",
+      "description": "flow-conventions, shape-idea, plan-iterations, fix-bug, build-iteration, review-pr, triage-review, reviewer-rules",
       "category": "development"
     }
   ],

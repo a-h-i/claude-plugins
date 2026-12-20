@@ -6,7 +6,7 @@ argument-hint: "[tracker key, link, or the symptom in your words]"
 
 # Fix a bug
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin.
+The user's own rules come first, then the repository's, then the prompt, then this plugin.
 
 **The code under fix stays as it is until the cause is proven.** Until then, change it only to learn something (a log line, a shortened timeout), and take that out again.
 

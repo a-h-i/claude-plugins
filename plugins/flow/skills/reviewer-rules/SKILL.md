@@ -7,7 +7,7 @@ allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/fetch_comments.py *)
 
 # Reviewer rules
 
-The user's own `CLAUDE.md` and rules come first, then the repository's, then this skill.
+The user's own rules come first, then the repository's, then this skill.
 
 The rules capture what this reviewer will ask for, so it gets fixed before they have to ask. They are rules about the code, not an imitation of the person: no voice, no quotes, no names.
 
@@ -23,14 +23,14 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/fetch_comments.py <owner/repo> <login> [--si
 
 ## 2. Read across them
 
-Read every comment, oldest first, with its `diff_hunk` and path; open the code it points at when the comment alone is unclear. Read the repository's `CLAUDE.md`, its docs and any existing `.claude/review/` rules first, so you know what is already a rule.
+Read every comment, oldest first, with its `diff_hunk` and path; open the code it points at when the comment alone is unclear. Read the repository's agent instructions (`AGENTS.md` or `CLAUDE.md`), its docs and any existing `.claude/review/` rules first, so you know what is already a rule.
 
 Group the comments by the concern behind them, not their wording: "float?", "use Decimal here" and "why not cents?" are one concern. For each group note the pull requests it spans and the dates. Then sort:
 
 - **A rule:** raised on several pull requests (three or more, as a guide), and still the reviewer's stance at the latest comment.
 - **Weak:** raised on two. Keep it only marked as weak, or leave it out.
 - **Superseded:** the reviewer later took it back or reversed it. Only the latest stance can be a rule; drop the earlier one.
-- **Conflicts with the repository:** contradicts its `CLAUDE.md`, docs or an existing rule. Not a rule: list it under Conflicts for the user to settle.
+- **Conflicts with the repository:** contradicts its agent instructions, docs or an existing rule. Not a rule: list it under Conflicts for the user to settle.
 - **Noise:** one-offs (a concern raised on one pull request, however sound or well matched to the docs), praise, approvals, questions answered in the thread, typos and spelling, comments about code or libraries that are gone. Noise never becomes a rule, not even a low-severity one.
 - **Already covered:** a rule the repository already states. Don't repeat it; mention that the reviewer enforces it.
 

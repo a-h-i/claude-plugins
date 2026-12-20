@@ -28,9 +28,9 @@ the place to find out what we want. The spec is self-contained and holds:
 - how its work is reviewed: the review the skill it follows calls for, else review subagents on its
   own diff. Any subagent it must start is asked for in so many words, as Orca's preamble forbids
   subagents the task doesn't ask for: "Before
-  `worker_done`, this task asks you to start read-only review subagents on your diff, one after the
-  other: `groundwork:aposd-engineer`, then `groundwork:clean-code-engineer` where code is added or
-  reshaped. Check each finding in the code, fix what holds, and run the tests." Add the model
+  `worker_done`, this task asks you to start a read-only review subagent on your diff, which loads
+  `groundwork:principles` and `groundwork:subagent-report`. Check each finding in the code, fix what
+  holds, and run the tests." Add the model
   from `groundwork:subagent-team`'s table;
 - for a worker that only reads, such as a reviewer: that it never edits code, pushes or changes
   labels;

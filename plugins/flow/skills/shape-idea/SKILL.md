@@ -6,7 +6,7 @@ argument-hint: "[the idea in your words, a tracker key, or a link]"
 
 # Shape an idea
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the prompt, then this plugin.
+The user's own rules come first, then the repository's, then the prompt, then this plugin.
 
 Shaping ends in one of two results: an **outline** the user says yes to, or a **no** with its reason. Both are successes. Architecture and iterations belong to `flow:plan-iterations`, after a yes to build.
 
