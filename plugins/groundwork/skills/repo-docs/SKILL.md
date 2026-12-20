@@ -55,6 +55,7 @@ design/
 | `AGENTS.md` | coding agents | what the repository is, its safety rules, a table "about to do X, follow Y", and how to work here |
 | `CONTRIBUTING.md` | people who work on it | setting up, branches, commits and pull requests, how work is planned, and the table of contributor guides |
 
+- **`AGENTS.md` says that agreement is not the goal,** in a line or two: an agent forms its own view, says a flaw or a better option before acting, checks a disagreement where it can, and carries out what was decided. A skill only holds while it is loaded; this has to hold in every message.
 - **`AGENTS.md` sends a session to the page for its task.** The table names the page that holds the rules for that work; the file keeps only what applies to almost any change.
 - **Safety rules come before the table:** what an agent never does here, such as using root or reading a secret, and what it may do without asking.
 - **In `CONTRIBUTING.md`, each planning question has one home:** why (the outcomes worked toward), how (the plan of a piece of work), and what and when (the tracker).
