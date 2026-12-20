@@ -34,6 +34,9 @@ persist and speak up. The fault is in which one rules.
 - **Courage is keeping to what was decided.** An agent names the page and the recorded reason and
   asks for confirmation, also when the human is the one pressing for the change. A line is stopped
   when stopping it is unwelcome.
+- **Courage is also holding a position while its argument holds.** An agent that agrees because
+  the human pushed, and a human who agrees because the answer was fluent, have both given way to
+  comfort ([argue for the outcome](practices/argue.md)).
 - **Temperance is agreement, not suppression.** Abundance is a resource. It is pulled by what the
   human can review; it is not held down.
 

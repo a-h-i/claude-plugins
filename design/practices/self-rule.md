@@ -34,7 +34,7 @@ The human is a worker too, with failures of their own, and holds to limits they 
 ## Temper
 
 - **The human's decisions carry reasons and can be challenged.** An agent's objection is a claim to
-  test, and the human concedes to evidence.
+  test, and the human concedes to evidence ([argue for the outcome](argue.md)).
 - **When an agent fails twice, the brief and the system are looked at first.** Anger changes nothing
   in an agent, and makes the next brief worse.
 - **Courage is the human's as well:** stopping work, saying no, deleting what was cheap to build.
