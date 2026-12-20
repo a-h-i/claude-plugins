@@ -1,10 +1,31 @@
-# claude-plugins
+# Politeia Katachi
 
-A Claude Code plugin marketplace (`ahi`) for a disciplined way of working with agents: principles
-used as grounding rather than taught, reviewer agents, rules for running subagent teams, and a
-flow from an idea to merged, reviewed iterations, with its plans and design pages kept in the
-repository. The plugins defer to your own `CLAUDE.md` and
-rules, and to the repository's.
+*The form of the well-ordered city.*
+
+Politeia Katachi, Katachi for short, is a way of developing software with agents, and this
+repository is its Claude Code plugin marketplace (`ahi`).
+
+It adapts extreme programming, the Toyota Production System and lean software development to work
+where writing code is abundant and human attention is the constraint:
+
+> Maximize validated outcomes per unit of human attention over the life of the project, while the
+> human understands the system, in depth on its critical paths, and no single failure is
+> unrecoverable.
+
+| Read | For |
+| :- | :- |
+| [The manifesto](design/manifesto.md) | The thesis and its twelve principles, on one screen |
+| [Foundations](design/foundations.md) | The terms, the states and phases of work, what is abundant and what is scarce, what each kind of worker is for |
+| [Practices](design/practices.md) | How the work runs: pull, level the load, stop the line, mistake-proofing, keep improving, review, self-rule, waste |
+| [The Republic lens](design/republic.md) | Why a worker or a team goes wrong, read through Plato's three-part soul |
+
+The plugins are the tools for working this way: principles used as grounding rather than taught,
+reviewer agents, rules for running subagent teams, and a flow from an idea to merged, reviewed
+iterations, with its plans and design pages kept in the repository. They defer to your own
+`CLAUDE.md` and rules, and to the repository's.
+
+The manifesto is newer than some of the skills. Where the two disagree, the manifesto says where the
+skills are heading.
 
 ## Install
 
@@ -30,7 +51,8 @@ On recent Claude Code versions, one step also works:
 
 ## Where plans and design live
 
-`flow` keeps design in the repository, tracked and visible:
+`flow` keeps design in the repository, tracked and visible, as this repository does in
+[`design/`](design/README.md):
 
 ```
 design/
