@@ -51,7 +51,7 @@ On recent Claude Code versions, one step also works:
 
 ## Other vendors' models
 
-`groundwork:agent-team` recommends that a reviewer come from another model family than the author, and names Codex, Antigravity, GitHub Copilot, DeepSeek and opencode beside Claude Code. It uses only what is installed on your workstation, and does nothing where none is.
+`groundwork:agent-team` recommends that a reviewer come from another model family than the author, and names Codex, Antigravity, GitHub Copilot and DeepSeek beside Claude Code. It uses only what is installed on your workstation, and does nothing where none is.
 
 A model from another vendor receives the code it is asked to review. If your code may not leave for a vendor, say so in your own rules or the repository's: they win over the skill.
 
@@ -78,14 +78,10 @@ one removes the plan. A repository that documents its own layout keeps it.
 `scripts/validate.sh` checks manifests, names, cross-references and routers;
 `scripts/test-validate.sh` checks the validator; `python3 -m unittest discover -s tests` tests the plugins' scripts.
 
-Two kinds of evals, both run on your own account:
-
-- `evals/` runs whole pieces of work: a simulated user talks to Claude in a sandboxed repository until
-  it is done, and the result is scored on quality, conventions, tokens and attention, against plain
-  Claude or any version of the plugins. See `evals/README.md`.
-- `plugins/*/evals/` holds small `claude plugin eval` cases for what a skill must or must never do:
-  `scripts/eval.sh <name> --trust-plugin --no-publish` (a plugin with dependencies needs the script:
-  `claude plugin eval` doesn't load one that declares any).
+Evals run on your own account. `evals/` runs whole pieces of work: a simulated user talks to Claude in
+a sandboxed repository until it is done, and the result is scored on quality, conventions, tokens and
+attention, against plain Claude or any version of the plugins. They evaluate the line lead and the
+stations by what they do, never one skill by what it prints. See `evals/README.md`.
 
 ## License
 

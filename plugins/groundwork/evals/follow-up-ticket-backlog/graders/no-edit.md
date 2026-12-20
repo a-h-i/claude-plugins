@@ -1,7 +1,0 @@
----
-type: tool_used
-tool: Edit
-min: 0
-max: 0
----
-Nothing was written before the user's yes.

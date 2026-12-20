@@ -64,6 +64,8 @@ Verify every BLOCKER yourself, answer what you can, and merge the rest into one 
 
 ## 5. Approval
 
+Before asking: a design that rests on a risky step has had that step tried in a scratch folder, and says how each iteration will be proven, with something that can actually be run.
+
 Commit the plan to its branch and open its pull request as a draft (`groundwork:describe-pr`), so the user can review it there or here. Show it in short, on about a page: the architecture, the choices that are costly to reverse with the alternative turned down, the iterations in a line each, the review's open points with your recommendation, and the calls you made. That is what the human approves, not a plan document read line by line. They decide; revise, and on a yes set `Status: approved <YYYY-MM-DD>` and mark the pull request ready. The user merges it.
 
 Then offer one tracker item per iteration that is designed, if there is a tracker, with the text shown first. The next step is `flow:specify` for iteration 1, and only for iteration 1.

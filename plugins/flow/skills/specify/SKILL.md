@@ -59,6 +59,8 @@ The human changes, adds or cuts. Their yes is recorded on the iteration's plan. 
 
 ## Making them hold
 
+**Try the proof before asking for the yes.** For each scenario and each live run it names, check that it can be run at all with what exists: the command, the environment, the version. A proof that can't be run is a gap in the design, found now and not three review rounds in.
+
 1. **Write each scenario as an acceptance test** through the outer interface, in the repository's own test framework, failing for the right reason before the build.
 2. **Keep them where the builder can't change them:** a path a permission, a hook or a required check protects. Name what enforces it; a rule in a brief is not enough. Where nothing can enforce it yet, say so to the human, and have the reviewer compare the scenarios with the approved text.
 3. **The builder's brief names the scenarios and the tests,** and says that one it thinks is wrong stops the line.

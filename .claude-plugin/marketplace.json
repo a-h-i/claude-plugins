@@ -1,6 +1,6 @@
 {
   "name": "ahi",
-  "description": "Claude Code plugins for a disciplined way of working: groundwork (principles, subagent team rules, PR descriptions), ui (design systems, mockups, demo walks) and flow (from an idea to merged iterations).",
+  "description": "Politeia Katachi, the form of the well-ordered city: agentic software development that maximizes validated outcomes per unit of human attention over the life of the project, while the human understands the system, in depth on its critical paths, and no single failure is unrecoverable. It evolves extreme programming, the Toyota Production System and lean software development for agents. groundwork holds the principles and how agents work together, flow is the line from discovery to a validated outcome, ui covers design systems, mockups and demo walks.",
   "owner": {
     "name": "Ahmed Ismail"
   },

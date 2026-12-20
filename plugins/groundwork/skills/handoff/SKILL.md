@@ -66,7 +66,7 @@ Need: <a fact | a decision | a change to the plan>, from <leader | human>
 
 Written to the file the brief names; the reply is the result in a few lines and the path. Cite `file:line`, never paste code. It always has these places, and an empty one says what was checked:
 
-- **Done:** each thing the brief asked for, with its evidence.
+- **Done:** each thing the brief asked for, with its evidence: the test or job and its result at the commit named. Nothing is "fixed" or "proven" ahead of the run that shows it.
 - **Deviations:** where the work left the plan, and why.
 - **Failed:** checks that failed and what was tried.
 - **Not checked:** what nothing verified.
@@ -88,7 +88,7 @@ Fix: one line.
 ## Receiving a report
 
 - **Thank a stop,** and answer it: most need a fact or a recorded decision, not the human.
-- **Check before passing on.** Each thing asked for has evidence, the deviations are acceptable, the changed files are the ones given. A verdict is confirmed in the code before it reaches the human.
+- **Check before passing on.** Each thing asked for has evidence, the deviations are acceptable, the changed files are the ones given. Read the checks yourself, at the commit reported: "CI is green" in a report is a claim, and a required check that is red is found by looking. A verdict is confirmed in the code before it reaches the human.
 - **Findings go back to the same worker.** What was seen beyond the brief is never dropped: a small one is made on the way, a larger one goes to the queue or a follow-up, and each gets an answer.
 - **When a worker fails twice, look at the brief first.**
 - **What a report says hindered it is acted on,** or answered: a hindrance reported twice is something to improve in the system.

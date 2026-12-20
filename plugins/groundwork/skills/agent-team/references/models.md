@@ -11,8 +11,8 @@ A family is a vendor's line of models. A harness is the tool that runs an agent;
 | Antigravity | `antigravity` | Gemini, and others it offers |
 | GitHub Copilot | `copilot` | several: it lists its own |
 | DeepSeek | `dsh` | DeepSeek |
-| opencode | `opencode` | whatever providers are configured |
 
-- **See what is installed:** `command -v claude codex antigravity copilot dsh opencode`.
+- **See what is installed:** `command -v claude codex antigravity copilot dsh`.
 - **See which models a harness offers:** its own listing (`--help`, or its model command). Inside Orca: `orca agent models --agent <name>`.
+- **In a harness that offers several vendors' models, use its provider's own.** The other vendors' models it offers tend to have very low limits there.
 - **Tiers within a family** are the vendor's own: pick its smallest, middle and strongest current model for the roles in the skill.

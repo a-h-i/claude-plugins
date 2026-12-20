@@ -55,10 +55,11 @@ Give every agent a model on purpose. Roles, when the user has set none:
 |---|---|
 | Fetching a page, reading a thread, listing files, a search with a known target | the smallest |
 | Recon, searches, building from an agreed plan | the middle |
-| Building what touches locks, transactions, authorization, data crossing tenants or a data migration | the strongest |
+| Building where a mistake can destroy data or can't be undone, or where the design still has open ends: locks, transactions, authorization, data crossing tenants, a migration, a cutover | the strongest, with the risky rule written into the brief |
 | Reviewing a plan or a finished branch, an audit, a bug one attempt failed to fix | the strongest |
 
 - **When unsure,** one tier up for review, one tier down for search.
+- **A model is chosen for the task, never for the quota that is left.** When the strongest is out of reach, risky work waits, or the human decides to go on with what there is.
 - **A reviewer comes from another model family than the author,** when one is installed: models of one family tend to miss the same things. With several reviewers, mix the families.
 - **Use what is there.** `references/models.md` lists the families and harnesses and how to see which are installed. One that is missing is skipped, without a word.
 - **Another vendor's model receives the code it reviews.** The user's or the repository's rule on that wins.

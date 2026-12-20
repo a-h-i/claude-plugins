@@ -43,6 +43,8 @@ Tag each behaviour `sound`, `concern` (matches, with a risk), `mismatch` (contra
 
 ## 2. A round
 
+**Read the required checks at the head first,** yourself, not from a report. A red one is settled before the round: reviewing a head whose required check fails is wasted review, and a red check nobody mentions is itself a finding.
+
 **Classify the blast radius first:** a migration that can't be undone, async work, authorization, data crossing a tenant or trust boundary, money or scoring math. That only ever adds scrutiny.
 
 The reviewer checks, against the intent:
@@ -65,7 +67,7 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 - **Collect:** split comments into findings and grade each (BLOCKER, SHOULD-FIX, NOTE). Findings with one root cause or one fix are one item. Drop only feedback with no request, or a concern visibly fixed at the head, and say which.
 - **Verify at the head:** name the premises the claim rests on and settle each from the code or by running it. **CONFIRMED**, **REFUTED**, or **UNCERTAIN** with the premise nobody could check and what would settle it.
 - **Judge it against the scenarios, the design and the decisions,** not the code alone. A finding that contradicts one names the line.
-- **Write it in the review list** before acting: one row per root cause, with every thread that raised it. One list per pull request, at `design/plans/<name>/work/review/pr-<number>.md`, extended each round; its format is in `references/review-list.md`.
+- **Write it in the review list** before acting: one row per root cause, with every thread that raised it. A cause that returns in a later round goes on its existing row, never a new one, so a cause back for the third time is seen. One list per pull request, at `design/plans/<name>/work/review/pr-<number>.md`, extended each round; its format is in `references/review-list.md`.
 
 ## 4. Decide
 
@@ -78,7 +80,10 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 
 - **Small** (a rename, a helper inlined, a constant): make it.
 - **Large** (a route, authorization, a model, several layers): write it down first as a change to the iteration's plan, have the line lead agree it, then build it as `flow:build-iteration` says.
-- **Reply on each thread once its commit is pushed,** citing the commit. A refused request cites the evidence. A reply to a person that refuses what they asked goes through the line lead first.
+- **Reply on each thread once its commit is pushed and the check that shows the fix has run,** with: the commit, the test or job, and its result at that commit. "Fixed", "proves" and "passes" are never written ahead of the run. When a check fails after a reply, say so on the thread.
+- **A reply never makes a finding milder than it was.** Answer the finding as raised; where you think it is smaller, say so as a disagreement, with the evidence.
+- **"Confirmed" means what the finding asked for was done.** Where part was left out, the reply says which part and why, and the thread stays open.
+- A refused request cites the evidence. A reply to a person that refuses what they asked goes through the line lead first.
 - Bring each decision into `decisions.md` in the commit of its change.
 
 ## 6. Rounds, and the end
@@ -88,10 +93,12 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 
 **The loop ends when a round leaves only NOTEs.** The builder then reports what is still open, and the reviewer is released.
 
+**On risky work, one reviewer finding nothing is not the end.** It says how far that reviewer could see, not that the change is right. A second read follows, from another model family where one is installed, and a run against real data or a real user's files where there are any.
+
 **Two rounds is what a change normally needs; it is not a limit.** After the second, the builder and the reviewer each judge whether the loop is converging:
 
 - **Converging:** fewer and smaller findings each round, each fix closing its thread. Go on.
-- **Not converging:** the same finding back in other words, a fix that opens as many findings as it closes, the two readings no closer than a round ago, or findings moving from the change to the design. Pull the cord.
+- **Not converging:** the count of blockers has not fallen, the same root cause is back in a neighbouring case, the same finding is back in other words, a fix opens as many findings as it closes, fixes arrive faster than the findings could have been understood, the two readings are no closer than a round ago, or the findings have moved from the change to the design. Pull the cord: no fix to the code closes a finding about the design.
 
 Either may pull it, at any round, and says which sign it saw. The line lead answers first: a contested finding gets both readings side by side, a design problem goes back to the design, a change too large to converge is split. What is the human's goes to them.
 

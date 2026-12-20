@@ -6,10 +6,14 @@ Where things stand: `line-lead`, `agent-team`, `handoff`, `discover`, `specify`,
 
 `flow-conventions` is dissolved.
 
-Next step: the evals: many test what these skills used to say.
+The per-skill eval cases and `scripts/eval.sh` are removed.
+
+Next step: Ahmed reads [eval-scenarios.md](eval-scenarios.md). The cases are built in `evals/cases/` only after his yes.
 
 | File | Holds |
 |---|---|
 | [design.md](design.md) | the skills to build, in order, and what each is for |
 | [decisions.md](decisions.md) | what was decided, and why |
 | [questions.md](questions.md) | what is still open |
+| [findings.md](findings.md) | what a real review history showed, with its source |
+| [eval-scenarios.md](eval-scenarios.md) | the twelve eval cases, as scenarios, for approval |

@@ -123,3 +123,21 @@
 
 - **Decided (Ahmed, 2026-12-20):** builders and reviewers alike leave what they touch a little better and report what they saw beyond their brief. One rule for all roles; a reviewer suggests where it may not write.
 - **Rejected:** a narrower rule for reviewers, raising only blockers and should-fixes outside the brief (Claude's proposal, and the rule until now).
+
+## Evaluation
+
+### Stations and the line lead are evaluated, by behaviour
+
+- **Decided (Ahmed, 2026-12-20):** about twelve work-level cases in `evals/` for the line lead and the stations, judged by what happened and not by rigid output. All per-skill cases are removed, to save time and cost.
+- **Why:** a "skill fired" or a file-path matcher is a test of structure: a rename broke about forty of them with no change in behaviour.
+- **Accepted cost:** the `ui` plugin and the `groundwork` skills used on their own have no evals.
+
+### opencode is not named
+
+- **Decided (Ahmed, 2026-12-20):** opencode is removed from the harnesses `agent-team` names.
+
+### Ten changes from a real review history
+
+- **Decided (Ahmed, 2026-12-20):** the gaps the autark8s #809 history showed are closed in `review`, `handoff`, `specify`, `plan-iterations` and `agent-team`: a reply names the check and its result; required checks are read at the head before a round; two more signs of non-convergence; a finding is never restated as milder and "confirmed" means done; a root cause keeps its row across rounds; a lead reads the checks itself; the proof is tried before a plan is approved; the strongest model where the design has open ends, never chosen for quota; on risky work no findings is not the end; a harness's own provider's models.
+- **Why:** each was a way the loop ran three rounds without anyone seeing it. See [findings.md](findings.md).
+- **How the case is read (Ahmed):** as what a hard problem does to the loop, not as a fault of the models or agents.
