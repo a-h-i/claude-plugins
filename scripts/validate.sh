@@ -157,6 +157,19 @@ for e in errors: print(f"ERROR: {e}", file=sys.stderr)
 sys.exit(1 if errors else 0)
 PY
 
+# Frontmatter must be strict YAML: other harnesses refuse a skill Claude Code accepts.
+python3 - <<'PY' || fail=1
+import glob, re, sys, yaml
+bad = 0
+for path in sorted(glob.glob("plugins/*/skills/*/SKILL.md") + glob.glob("plugins/*/agents/*.md")):
+    m = re.match(r"---\n(.*?)\n---\n", open(path).read(), re.S)
+    try:
+        yaml.safe_load(m.group(1)) if m else None
+    except yaml.YAMLError as e:
+        print(f"ERROR: {path} frontmatter is not valid YAML: {str(e).splitlines()[0]}"); bad = 1
+sys.exit(bad)
+PY
+
 [ -z "$(find plugins -type l)" ] || err "symlinks are not allowed; vendor the files"
 
 [ $fail -eq 0 ] && echo "OK: marketplace is valid" || exit 1

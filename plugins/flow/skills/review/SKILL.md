@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use when a built iteration's change needs its review, when review comments arrive on its pull request from a reviewer agent, a bot or a person (the operator or a teammate), or when asked to review, triage or answer the review of planned work. One loop: settle the intent, review in rounds, verify every finding in the code, decide, fix, and feed back what keeps coming up. The reviewer never edits code.
+description: Use when a built iteration's change needs its review, when review comments arrive on its pull request from a reviewer agent, a bot or a person (the operator or a teammate), or when asked to review, triage or answer the review of planned work. In one loop it settles the intent, reviews in rounds, verifies every finding in the code, decides, fixes, and feeds back what keeps coming up. The reviewer never edits code.
 argument-hint: "[PR number or URL, or the plan and iteration]"
 ---
 

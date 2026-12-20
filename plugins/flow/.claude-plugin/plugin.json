@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Politeia Katachi's line: a line lead that takes work in and runs it by the manifesto, and the stations it passes through, from discovery, design and scenarios to a verified build, one review loop, acceptance and a validated outcome, with improvement of the system itself. Plans are tracked in design/plans/.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",
