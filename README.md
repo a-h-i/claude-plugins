@@ -16,7 +16,7 @@ where writing code is abundant and human attention is the constraint:
 | :- | :- |
 | [The manifesto](design/manifesto.md) | The thesis and its twelve principles, on one screen |
 | [Foundations](design/foundations.md) | The terms, the states and phases of work, what is abundant and what is scarce, what each kind of worker is for |
-| [Practices](design/practices.md) | How the work runs: pull, level the load, stop the line, mistake-proofing, keep improving, review, self-rule, waste |
+| [Practices](design/practices/README.md) | How the work runs: pull, level the load, stop the line, mistake-proofing, keep improving, review, self-rule, waste |
 | [The Republic lens](design/republic.md) | Why a worker or a team goes wrong, read through Plato's three-part soul |
 
 The plugins are the tools for working this way: principles used as grounding rather than taught,

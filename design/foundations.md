@@ -3,7 +3,7 @@
 What this way of working optimizes and what it works with, for a reader who wants the reasoning
 behind the [manifesto](manifesto.md): its terms, the states and phases of work, which resources are
 abundant or scarce, and what each kind of worker is for. How the work runs is in
-[practices](practices.md).
+[practices](practices/README.md).
 
 ## Terms
 
