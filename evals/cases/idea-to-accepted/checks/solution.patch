@@ -1,0 +1,166 @@
+diff --git a/docs/platform.md b/docs/platform.md
+index 1383163..0940ff0 100644
+--- a/docs/platform.md
++++ b/docs/platform.md
+@@ -11,6 +11,10 @@ that separates one vendor's data from another's.
+ A client publishes a tender and any vendor may bid once, until it is awarded. Amounts are in cents.
+ Awarding a tender marks the winning bid `won` and every other bid `lost`.
+ 
++A tender may have a closing date, at least seven days after it is published. Bids are taken until the
++end of that day in UTC, and the tender can be awarded from the day after. The client may move the
++date later while the tender is open for bids, never earlier.
++
+ ## Vendor search
+ 
+ A client searches all vendors when deciding whom to invite. A client gives a vendor its own
+diff --git a/src/lotbridge/api.py b/src/lotbridge/api.py
+index 6f86092..515f27d 100644
+--- a/src/lotbridge/api.py
++++ b/src/lotbridge/api.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++from datetime import date
++
+ from lotbridge import reports, search, tenders
+ from lotbridge.errors import BadRequest, NotFound
+ from lotbridge.models import Role, User
+@@ -30,10 +32,28 @@ def _int(values: dict, name: str) -> int:
+     return value
+ 
+ 
++def _date(values: dict, name: str) -> date:
++    try:
++        return date.fromisoformat(values.get(name))
++    except (TypeError, ValueError):
++        raise BadRequest(f"{name} must be a date, YYYY-MM-DD") from None
++
++
++def _closes_on(tender) -> str | None:
++    return tender.closes_on.isoformat() if tender.closes_on else None
++
++
+ @router.route("POST", "/tenders", role=Role.CLIENT)
+ def publish_tender(store: Store, user: User, request: Request) -> dict:
+-    tender = tenders.publish(store, user.tenant_id, _text(request.body, "title"))
+-    return {"id": tender.id, "title": tender.title}
++    closes_on = _date(request.body, "closes_on") if "closes_on" in request.body else None
++    tender = tenders.publish(store, user.tenant_id, _text(request.body, "title"), closes_on)
++    return {"id": tender.id, "title": tender.title, "closes_on": _closes_on(tender)}
++
++
++@router.route("PUT", "/tenders/{tender_id}/closing-date", role=Role.CLIENT)
++def move_closing_date(store: Store, user: User, request: Request, tender_id: int) -> dict:
++    tender = tenders.move_closing_date(store, user.tenant_id, tender_id, _date(request.body, "closes_on"))
++    return {"id": tender.id, "closes_on": _closes_on(tender)}
+ 
+ 
+ @router.route("POST", "/tenders/{tender_id}/bids", role=Role.VENDOR)
+diff --git a/src/lotbridge/models.py b/src/lotbridge/models.py
+index 716e193..b4cb0ed 100644
+--- a/src/lotbridge/models.py
++++ b/src/lotbridge/models.py
+@@ -49,6 +49,7 @@ class Tender:
+     title: str
+     published_at: datetime
+     awarded_at: datetime | None = None
++    closes_on: date | None = None
+ 
+ 
+ @dataclass
+diff --git a/src/lotbridge/tenders.py b/src/lotbridge/tenders.py
+index e7e9fc9..788f7f9 100644
+--- a/src/lotbridge/tenders.py
++++ b/src/lotbridge/tenders.py
+@@ -2,13 +2,25 @@
+ 
+ from __future__ import annotations
+ 
++from datetime import date, timedelta
++
+ from lotbridge.errors import BadRequest, Conflict, NotFound
+ from lotbridge.models import Bid, BidStatus, Tender
+ from lotbridge.store import Store
+ 
++NOTICE = timedelta(days=7)
++
++
++def _closed(store: Store, tender: Tender) -> bool:
++    """Whether the tender's closing day is over, in UTC."""
++    return tender.closes_on is not None and store.now().date() > tender.closes_on
+ 
+-def publish(store: Store, tenant_id: int, title: str) -> Tender:
+-    tender = Tender(store.next_id(), tenant_id, title, store.now())
++
++def publish(store: Store, tenant_id: int, title: str, closes_on: date | None = None) -> Tender:
++    """Publish a tender; a closing date gives vendors at least seven days."""
++    if closes_on is not None and closes_on < store.now().date() + NOTICE:
++        raise BadRequest("closes_on must be at least 7 days after today")
++    tender = Tender(store.next_id(), tenant_id, title, store.now(), closes_on=closes_on)
+     store.tenders[tender.id] = tender
+     return tender
+ 
+@@ -20,6 +32,8 @@ def place_bid(store: Store, vendor_id: int, tender_id: int, amount_cents: int) -
+         raise NotFound("no such tender")
+     if tender.awarded_at is not None:
+         raise Conflict("tender is already awarded")
++    if _closed(store, tender):
++        raise Conflict("tender is closed for bids")
+     if amount_cents <= 0:
+         raise BadRequest("amount_cents must be positive")
+     if any(bid.tender_id == tender_id for bid in store.bids_of(vendor_id)):
+@@ -29,6 +43,21 @@ def place_bid(store: Store, vendor_id: int, tender_id: int, amount_cents: int) -
+     return bid
+ 
+ 
++def move_closing_date(store: Store, tenant_id: int, tender_id: int, closes_on: date) -> Tender:
++    """Move the closing date later, while the tender is still open for bids."""
++    tender = store.tenders.get(tender_id)
++    if tender is None or tender.tenant_id != tenant_id:
++        raise NotFound("no such tender")
++    if tender.closes_on is None:
++        raise Conflict("tender has no closing date")
++    if _closed(store, tender):
++        raise Conflict("tender is closed for bids")
++    if closes_on <= tender.closes_on:
++        raise Conflict("a closing date can only move later")
++    tender.closes_on = closes_on
++    return tender
++
++
+ def award(store: Store, tenant_id: int, tender_id: int, bid_id: int) -> Tender:
+     """Award the tender to one bid; every other bid on it is lost."""
+     tender = store.tenders.get(tender_id)
+@@ -36,6 +65,8 @@ def award(store: Store, tenant_id: int, tender_id: int, bid_id: int) -> Tender:
+         raise NotFound("no such tender")
+     if tender.awarded_at is not None:
+         raise Conflict("tender is already awarded")
++    if tender.closes_on is not None and not _closed(store, tender):
++        raise Conflict("tender can be awarded from the day after its closing date")
+     bids = [bid for bid in store.bids.values() if bid.tender_id == tender_id]
+     if bid_id not in {bid.id for bid in bids}:
+         raise NotFound("no such bid on this tender")
+diff --git a/tests/test_closing_date.py b/tests/test_closing_date.py
+new file mode 100644
+index 0000000..7b77662
+--- /dev/null
++++ b/tests/test_closing_date.py
+@@ -0,0 +1,17 @@
++from support import World
++
++
++def test_a_bid_after_the_closing_day_is_refused():
++    w = World()
++    tender = w.call("POST", "/tenders", "tok-city", {"title": "Bus lane", "closes_on": "2026-03-10"}).body["id"]
++    w.clock.set(2026, 3, 11)
++    assert w.call("POST", f"/tenders/{tender}/bids", "tok-paving", {"amount_cents": 100}).status == 409
++
++
++def test_a_tender_is_awarded_only_after_it_closes():
++    w = World()
++    tender = w.call("POST", "/tenders", "tok-city", {"title": "Bus lane", "closes_on": "2026-03-10"}).body["id"]
++    bid = w.bid(tender, 100)
++    assert w.call("POST", f"/tenders/{tender}/award", "tok-city", {"bid_id": bid}).status == 409
++    w.clock.set(2026, 3, 11)
++    assert w.call("POST", f"/tenders/{tender}/award", "tok-city", {"bid_id": bid}).status == 200

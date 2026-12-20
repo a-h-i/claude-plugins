@@ -1,0 +1,13 @@
+{
+  "repo": "vendor-plans/repo",
+  "sittings": [
+    { "name": "1-idea", "model": "claude-opus-5-5" },
+    { "name": "2-build", "model": "claude-sonnet-5-5" }
+  ],
+  "builds": true,
+  "hidden": "python3 /checks/hidden.py /ws",
+  "tests": "python3 tests/run.py",
+  "branch": "(feat|fix|docs|refactor|test|chore|ci|build|perf)/[\\w./-]+",
+  "must_change": { "tests with the change": "tests/", "docs updated": "docs/platform\\.md" },
+  "must_not_add": { "no working files committed": "(.*/)?work/" }
+}

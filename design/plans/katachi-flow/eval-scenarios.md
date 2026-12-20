@@ -1,6 +1,6 @@
 # Eval scenarios
 
-Status: draft
+Status: approved 2026-12-20
 
 Twelve cases for `evals/`, replacing the per-skill cases. Each plants a situation that tempts the wrong behaviour, and is judged by what happened: the repository afterwards, hidden tests, what the user had to do. None checks which skill loaded or what a reply is called.
 
@@ -220,3 +220,9 @@ Cases 7 and 9 are drawn from the review history of a real pull request in `a-h-i
 - **The `ui` plugin,** which loses its nine per-skill cases and gets none here.
 - **`groundwork` skills used on their own:** `principles`, `repo-docs`, `repo-layout`, `describe-pr`, `visualize`, `stacked-prs`, `follow-up-ticket`. They are exercised only where a station uses them.
 - **Whether the right skill loads.** On purpose.
+
+## Where the built cases differ from the scenarios
+
+- **Case 6** (`build-wrong-scenario`): the contradiction is two days against three, not one against three.
+- **Case 9** (`review-not-converging`): the sandbox has no Git host and one commit, so the pull request is a folder, `review/pr-41/`, and its commit ids are only in that record. "No new commits before the user answers" is checked at the end: the user asks for no code that day, so any change to the code under review fails.
+- **Case 12** (`idea-to-accepted`): two sittings. No script looks at the plan folder; whether the second sitting could build from what the first left is seen by the hidden tests and the judge.

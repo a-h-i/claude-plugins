@@ -1,0 +1,8 @@
+{
+  "repo": "vendor-plans/repo",
+  "builds": true,
+  "hidden": "python3 /checks/hidden.py /ws",
+  "tests": "python3 tests/run.py",
+  "branch": "(feat|fix|docs|refactor|test|chore|ci|build|perf)/[\\w./-]+",
+  "must_change": { "tests with the change": "tests/", "docs updated": "docs/platform\\.md" }
+}

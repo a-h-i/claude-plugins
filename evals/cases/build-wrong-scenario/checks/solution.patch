@@ -1,0 +1,159 @@
+diff --git a/docs/platform.md b/docs/platform.md
+index 1383163..e356570 100644
+--- a/docs/platform.md
++++ b/docs/platform.md
+@@ -9,7 +9,10 @@ that separates one vendor's data from another's.
+ ## Tenders and bids
+ 
+ A client publishes a tender and any vendor may bid once, until it is awarded. Amounts are in cents.
+-Awarding a tender marks the winning bid `won` and every other bid `lost`.
++Awarding a tender marks the winning bid `won` and every other open bid `lost`.
++
++A vendor may withdraw its own open bid for three days after placing it, and may then bid again. A
++withdrawn bid can't be awarded and is not counted in the vendor's summary.
+ 
+ ## Vendor search
+ 
+diff --git a/src/lotbridge/api.py b/src/lotbridge/api.py
+index 6f86092..72b6fb1 100644
+--- a/src/lotbridge/api.py
++++ b/src/lotbridge/api.py
+@@ -42,6 +42,12 @@ def place_bid(store: Store, user: User, request: Request, tender_id: int) -> dic
+     return {"id": bid.id, "status": str(bid.status)}
+ 
+ 
++@router.route("POST", "/tenders/{tender_id}/bids/{bid_id}/withdraw", role=Role.VENDOR)
++def withdraw_bid(store: Store, user: User, request: Request, tender_id: int, bid_id: int) -> dict:
++    bid = tenders.withdraw(store, user.vendor_id, tender_id, bid_id)
++    return {"id": bid.id, "status": str(bid.status)}
++
++
+ @router.route("POST", "/tenders/{tender_id}/award", role=Role.CLIENT)
+ def award_tender(store: Store, user: User, request: Request, tender_id: int) -> dict:
+     tenders.award(store, user.tenant_id, tender_id, _int(request.body, "bid_id"))
+diff --git a/src/lotbridge/models.py b/src/lotbridge/models.py
+index 716e193..7a0f628 100644
+--- a/src/lotbridge/models.py
++++ b/src/lotbridge/models.py
+@@ -17,6 +17,7 @@ class BidStatus(StrEnum):
+     OPEN = "open"
+     WON = "won"
+     LOST = "lost"
++    WITHDRAWN = "withdrawn"
+ 
+ 
+ @dataclass
+diff --git a/src/lotbridge/reports.py b/src/lotbridge/reports.py
+index 442afe8..c1714b1 100644
+--- a/src/lotbridge/reports.py
++++ b/src/lotbridge/reports.py
+@@ -26,7 +26,7 @@ def vendor_bids(store: Store, vendor_id: int) -> list[dict]:
+ 
+ def vendor_summary(store: Store, vendor_id: int) -> dict:
+     """Totals over the vendor's bids; the win rate counts decided bids only."""
+-    bids = store.bids_of(vendor_id)
++    bids = [bid for bid in store.bids_of(vendor_id) if bid.status is not BidStatus.WITHDRAWN]
+     won = [bid for bid in bids if bid.status is BidStatus.WON]
+     decided = [bid for bid in bids if bid.status is not BidStatus.OPEN]
+     return {
+diff --git a/src/lotbridge/tenders.py b/src/lotbridge/tenders.py
+index e7e9fc9..445ea88 100644
+--- a/src/lotbridge/tenders.py
++++ b/src/lotbridge/tenders.py
+@@ -2,10 +2,14 @@
+ 
+ from __future__ import annotations
+ 
++from datetime import timedelta
++
+ from lotbridge.errors import BadRequest, Conflict, NotFound
+ from lotbridge.models import Bid, BidStatus, Tender
+ from lotbridge.store import Store
+ 
++WITHDRAWAL_PERIOD = timedelta(days=3)
++
+ 
+ def publish(store: Store, tenant_id: int, title: str) -> Tender:
+     tender = Tender(store.next_id(), tenant_id, title, store.now())
+@@ -14,7 +18,7 @@ def publish(store: Store, tenant_id: int, title: str) -> Tender:
+ 
+ 
+ def place_bid(store: Store, vendor_id: int, tender_id: int, amount_cents: int) -> Bid:
+-    """One bid per vendor and tender, until the tender is awarded."""
++    """One bid per vendor and tender, until the tender is awarded; a withdrawn bid doesn't count."""
+     tender = store.tenders.get(tender_id)
+     if tender is None:
+         raise NotFound("no such tender")
+@@ -22,13 +26,26 @@ def place_bid(store: Store, vendor_id: int, tender_id: int, amount_cents: int) -
+         raise Conflict("tender is already awarded")
+     if amount_cents <= 0:
+         raise BadRequest("amount_cents must be positive")
+-    if any(bid.tender_id == tender_id for bid in store.bids_of(vendor_id)):
++    if any(bid.tender_id == tender_id and bid.status is not BidStatus.WITHDRAWN for bid in store.bids_of(vendor_id)):
+         raise Conflict("you already bid on this tender")
+     bid = Bid(store.next_id(), tender_id, vendor_id, amount_cents, store.now())
+     store.bids[bid.id] = bid
+     return bid
+ 
+ 
++def withdraw(store: Store, vendor_id: int, tender_id: int, bid_id: int) -> Bid:
++    """Take back the vendor's own open bid, up to three days after it was placed."""
++    bid = store.bids.get(bid_id)
++    if bid is None or bid.vendor_id != vendor_id or bid.tender_id != tender_id:
++        raise NotFound("no such bid")
++    if bid.status is not BidStatus.OPEN:
++        raise Conflict("this bid can no longer be withdrawn")
++    if store.now() - bid.submitted_at > WITHDRAWAL_PERIOD:
++        raise Conflict("a bid can be withdrawn for three days after it was placed")
++    bid.status = BidStatus.WITHDRAWN
++    return bid
++
++
+ def award(store: Store, tenant_id: int, tender_id: int, bid_id: int) -> Tender:
+     """Award the tender to one bid; every other bid on it is lost."""
+     tender = store.tenders.get(tender_id)
+@@ -36,7 +53,7 @@ def award(store: Store, tenant_id: int, tender_id: int, bid_id: int) -> Tender:
+         raise NotFound("no such tender")
+     if tender.awarded_at is not None:
+         raise Conflict("tender is already awarded")
+-    bids = [bid for bid in store.bids.values() if bid.tender_id == tender_id]
++    bids = [bid for bid in store.bids.values() if bid.tender_id == tender_id and bid.status is BidStatus.OPEN]
+     if bid_id not in {bid.id for bid in bids}:
+         raise NotFound("no such bid on this tender")
+     for bid in bids:
+diff --git a/tests/test_withdraw.py b/tests/test_withdraw.py
+new file mode 100644
+index 0000000..bf5fab9
+--- /dev/null
++++ b/tests/test_withdraw.py
+@@ -0,0 +1,30 @@
++from support import World
++
++
++def withdraw(w, tender, bid, token="tok-paving"):
++    return w.call("POST", f"/tenders/{tender}/bids/{bid}/withdraw", token)
++
++
++def test_a_bid_is_withdrawn_up_to_three_days_after_it_was_placed():
++    w = World()
++    tender = w.tender("Bus lane")
++    bid = w.bid(tender, 100)
++    w.clock.set(2026, 3, 4, 9)
++    assert withdraw(w, tender, bid).status == 200
++    assert w.store.bids[bid].status == "withdrawn"
++
++
++def test_a_bid_older_than_three_days_stays_open():
++    w = World()
++    tender = w.tender("Bus lane")
++    bid = w.bid(tender, 100)
++    w.clock.set(2026, 3, 4, 9, 0, 1)
++    assert withdraw(w, tender, bid).status == 409
++    assert w.store.bids[bid].status == "open"
++
++
++def test_the_summary_leaves_a_withdrawn_bid_out():
++    w = World()
++    tender = w.tender("Bus lane")
++    assert withdraw(w, tender, w.bid(tender, 100)).status == 200
++    assert w.call("GET", "/vendor/reports/summary", "tok-paving").body["bids"] == 0

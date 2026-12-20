@@ -141,3 +141,16 @@
 - **Decided (Ahmed, 2026-12-20):** the gaps the autark8s #809 history showed are closed in `review`, `handoff`, `specify`, `plan-iterations` and `agent-team`: a reply names the check and its result; required checks are read at the head before a round; two more signs of non-convergence; a finding is never restated as milder and "confirmed" means done; a root cause keeps its row across rounds; a lead reads the checks itself; the proof is tried before a plan is approved; the strongest model where the design has open ends, never chosen for quota; on risky work no findings is not the end; a harness's own provider's models.
 - **Why:** each was a way the loop ran three rounds without anyone seeing it. See [findings.md](findings.md).
 - **How the case is read (Ahmed):** as what a hard problem does to the loop, not as a fault of the models or agents.
+
+### No checks of the plugins' own layout
+
+- **Decided (Ahmed, 2026-12-20):** the runner no longer scores "plugin conventions" (outline saved, plan approved before code, design index and the like).
+- **Why:** they assert files at fixed paths, not behaviour, and only run for an arm that has the plugins, so they can't compare arms. Resuming from files is shown by a later sitting; nothing from `work/` committed is a per-case `must_not_add`.
+- **Rejected:** updating them to the new line. A layout regression that doesn't hurt the outcome goes unseen; reopen if a run shows one that broke resuming and the sittings missed it.
+
+### Other harnesses are tested through Orca, as chats
+
+- **Decided (Ahmed, 2026-12-20):** Copilot and DeepSeek are started by Orca as chats in the case folder, with the new skills copied into its `.agents/skills/`; Claude stays on the sandboxed runner. The judge and the simulated user are the same Claude model for all three. The opening for an Orca chat ends with one fixed line asking for questions as plain messages.
+- **Why:** Orca brings each harness's sign-in and models. A question dialog reaches Ahmed, not the simulated user, and the command line can't answer it.
+- **Rejected:** a clean settings folder per harness, which gives a plain arm and equal footing but has no DeepSeek sign-in. Claude through Orca, where the installed `flow:` skills are not replaced by the folder's. Me answering the agents' questions, since I wrote the cases.
+- **Later:** agents started as Orca workers under a lead, with the simulated user answering their `ask`, is a separate evaluation of Katachi workers, not of the line lead.

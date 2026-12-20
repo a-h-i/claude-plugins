@@ -39,7 +39,7 @@ Scenario: <one behaviour, in the words of the domain>
   Then <what they can observe>
 ```
 
-Given, when, then is the shape. No tool is required for it.
+Given, when, then is the shape. No tool is required for it. They are saved in the plan as `iterations/<n>-<name>-scenarios.md`, opening with `Status: draft` until the human's yes.
 
 - **One behaviour each,** as someone outside would observe it. It names no selector, table, function or file.
 - **A scenario the human can't read has failed.** Use the words they use.
