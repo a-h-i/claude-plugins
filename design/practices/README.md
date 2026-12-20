@@ -13,5 +13,6 @@ it. Each practice follows from the [manifesto](../manifesto.md); the terms and t
 | [mistake-proofing.md](mistake-proofing.md) | Where a lesson is built in, rules that name their enforcer, and what pages are for |
 | [keep-improving.md](keep-improving.md) | Improving the product and the system that produces it |
 | [review.md](review.md) | What the human reviews, and how a reviewer agent reads |
+| [argue.md](argue.md) | Agreement is not the goal: forming a view, objecting, settling a disagreement, and what follows a decision |
 | [self-rule.md](self-rule.md) | The human's own limits: steering, approving, temper, what they owe the agent, keeping the craft |
 | [waste.md](waste.md) | The forms waste takes, and the rules on proportion and handoffs |

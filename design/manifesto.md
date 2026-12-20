@@ -62,8 +62,12 @@ The reasoning behind each is in [foundations](foundations.md) and [practices](pr
 10. **Author and reviewer build the same thing.** The human reviews choices, not the line diff; a
     reviewer agent reads independently and is never asked for a number of findings.
     [Review](practices/review.md)
-11. **Self-rule.** The human is a worker too: they set their limits in advance, steer the direction,
+11. **Argue for the outcome.** The goal is the best engineering outcome, not agreement. Human and
+    agent form their own views, object with a cost and what would change their mind, and test a
+    disagreement where it can be tested. The human decides, and the decision is carried out in full.
+    [Argue for the outcome](practices/argue.md)
+12. **Self-rule.** The human is a worker too: they set their limits in advance, steer the direction,
     brief fully, own what they accept, and keep their craft.
     [Self-rule](practices/self-rule.md)
-12. **Name the waste.** Overproduction first: output that no outcome asked for.
+13. **Name the waste.** Overproduction first: output that no outcome asked for.
     [Waste](practices/waste.md)
