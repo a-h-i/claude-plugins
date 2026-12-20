@@ -131,4 +131,4 @@ In a young project most of all, today's guess about what varies is usually wrong
 - **When two principles pull apart in a case,** name both readings and what each costs. The user
   decides. The two schools part on names, function length and shape, comments, small classes against
   deep modules, and test-first; for a design that matters, get the two readings independently
-  (`groundwork:subagent-team`).
+  (`groundwork:agent-team`).

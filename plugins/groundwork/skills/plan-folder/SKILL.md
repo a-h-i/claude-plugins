@@ -13,7 +13,7 @@ A conversation is not storage: compaction arrives without warning and keeps a su
 
 One folder per piece of work, named after its tracker key or a short kebab-case slug of the goal. First match wins:
 
-1. The project's own planning layout, when it has one.
+1. The project's own planning layout, when it has one. Offer this one once, with `groundwork:repo-layout`.
 2. `design/plans/<slug>/` in the repository, with `design/plans/<slug>/work/` as its work directory.
 3. Outside a repository, or when git can't be run: the session's own directory when the system names one, else a temp directory. Say so; never create `.git` yourself.
 
@@ -21,14 +21,16 @@ One folder per piece of work, named after its tracker key or a short kebab-case 
 - **Where the repository's owners don't want the folder tracked,** use the same folders and keep them out of git: add `design/` to the file `git rev-parse --git-path info/exclude` names.
 - **A plan is work in progress, not settled design.** It says what is being decided and built, and changes as that changes. The settled design is in the repository's design and docs pages.
 - **With worktrees, `work/` sits in the main checkout** and every session uses it by absolute path.
-- **A tracked plan is published with the repository.** Never secrets, customer data, raw logs or transcripts, or an unfixed vulnerability; in `work/` neither, beyond what the work needs.
+- **A tracked plan is published with the repository.** Never secrets, customer data, raw logs or transcripts, an unfixed vulnerability, or a mockup the user has not agreed to share; in `work/` neither, beyond what the work needs.
 
 Tell the user where the folder is once, when you create it, and again in the final report.
 
 ## The plan and git
 
-- **The plan is committed and merged before the implementation starts,** so that every session and worktree works from the same plan. It follows the repository's rules for branches and pull requests.
-- **After that it changes with the work that changes it:** a spike's findings, a decision, a part that was built, in the same change.
+- **The plan is committed and merged before the implementation starts,** on a branch and pull request of its own, so that every session and worktree works from the same plan. It follows the repository's rules for branches and pull requests.
+- **After that it changes with the work that changes it:** a spike's findings, a decision, a part that was built, in the same commit as the code. It gets a pull request of its own only when no other change carries it.
+- **One author per branch.** A session that only reads or reviews records what it decides in `work/`; the session that owns the branch brings it into the plan with the change.
+- **The plan of one iteration** lives on that iteration's branch, and is removed before it merges.
 
 ## What goes in, and when
 
@@ -36,15 +38,21 @@ Write each fact when it is settled, not at the end of the session.
 
 | File | Holds | How it's written |
 |---|---|---|
-| `README.md` | the goal in one line, where things stand, the next step, a table of the folder's files with one line each | Created with the folder; updated in the same edit as any file it points to |
-| `design.md` | what is agreed and still to be built: the behaviour or requirements | Present tense. Rewritten in the same edit as the decision that changes it |
+| `README.md` | the goal in one line, where things stand, the next step, a table of the folder's files with one line each; with iterations, a table of them: name, tracker item, pull request, state | Created with the folder; updated in the same edit as any file it points to |
+| `outline.md` | what is wanted and why, as the user agreed it | At most a page; changed only with the user's yes |
+| `design.md` | what is agreed and still to be built: the goals, the architecture, the behaviour, the iterations | Present tense. Links to the outline, doesn't repeat it. Rewritten in the same edit as the decision that changes it |
+| `iterations/<n>-<name>.md` | the working plan of one iteration; `<n>-<name>-<topic>.md` for a large change to it | By whoever builds it |
 | `decisions.md` | why, and what was rejected, where someone may raise the alternative again | Only what is in force, by topic. Edited in place; the old form stays as a Rejected line only when its reason still matters |
 | `questions.md` | open questions, each with who has to answer it | Only while something is open; an answered one becomes a decision |
 | `findings.md` | what a spike or a search showed and the plan rests on, each fact with its source | When the spike ends |
 | `work/ledger.md` | progress: tasks and their state, commits, what runs in the background and where its output goes | As each changes |
 | `work/reports/<area>.md` | raw findings: facts with `file:line`, commands and their results, links; not pasted code | By whoever found them |
 
-Create only the files the work needs. A decision:
+Create only the files the work needs: a small piece of work may have nothing but one iteration's plan. `work/` also takes mockups, demo scripts and review lists.
+
+**Status.** An outline, a design and anything else the user approves opens with `Status: draft` or `Status: approved <YYYY-MM-DD>`. Only the user's yes makes it approved; a finished review does not. An approved plan not built yet is still updated when something changes; ask again when the user would want to decide it.
+
+A decision:
 
 ```
 ## <Topic>
@@ -63,7 +71,7 @@ Create only the files the work needs. A decision:
 
 ## When the work is done
 
-The plan's folder is removed, when the work is finished or the rest is dropped. Before that, everything left in it is moved or dropped on purpose:
+A plan describes what is not built yet, so it shrinks as parts are built: each change that builds a part moves that part out, by the steps below, and cuts it from the plan. The folder is removed when the work is finished or the rest is dropped, and by then everything left in it has been moved or dropped on purpose:
 
 1. **How the built part works, and why,** with the decisions and rejected alternatives a later reader may ask about, goes into its page in `design/`. A new page gets its line in `design/README.md`.
 2. **What changes for those who use or run it** goes into `docs/`, or wherever the repository keeps that. Load `groundwork:repo-docs` before writing a page, in `design/` too.

@@ -420,7 +420,7 @@ def run(case: Path, arm: str, ref: str | None, n: int, out_root: Path, stubs: li
     live = WORK / uuid.uuid4().hex[:12]
     live.mkdir(parents=True)
     dirs = [stub(d, live / "stubs") if d.name in stubs or d.parent.name in stubs else d for d in plugin_dirs(ref, live / "plugins")] if ref else []
-    design_layout = any("design/plans/" in f.read_text() for d in dirs if d.name == "flow" for f in d.glob("skills/flow-conventions/SKILL.md"))
+    design_layout = any("design/plans/" in f.read_text() for d in dirs for name in ("flow-conventions", "plan-folder") for f in d.glob(f"skills/{name}/SKILL.md"))
     (out / "run.json").write_text(json.dumps({"arm": arm, "ref": ref and sh("git", "rev-parse", ref, cwd=ROOT).strip(), "design_layout": design_layout, "stubs": stubs, "rule": rule,
                                               "tested": TESTED, "judge": JUDGE, "claude": sh("claude", "--version").strip()}))
     tool_dir(case, live / "tools")

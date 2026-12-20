@@ -1,0 +1,117 @@
+---
+name: review
+description: Use when a built iteration's change needs its review, when review comments arrive on its pull request from a reviewer agent, a bot or a person (the operator or a teammate), or when asked to review, triage or answer the review of planned work. One loop: settle the intent, review in rounds, verify every finding in the code, decide, fix, and feed back what keeps coming up. The reviewer never edits code.
+argument-hint: "[PR number or URL, or the plan and iteration]"
+---
+
+# Review
+
+The user's own rules come first, then the repository's, then the prompt, then this plugin.
+
+| | |
+|---|---|
+| Pulled by | a verified change, or a comment on its pull request |
+| Takes in | the change, its approved scenarios, the plan, and every finding raised, whoever raised it |
+| Hands on | a change whose findings are settled, with what is still open, ready for the human to accept |
+| Done when | a round leaves only NOTEs |
+| Stops the line | a finding changes a decision, the scope, a contract or a scenario; the rounds are not converging |
+
+Author and reviewer are building the same thing. A review looks for what would make the outcome fail, never for a number of findings: "no findings", with what was checked, is a full result.
+
+Load `groundwork:plan-folder` (the plan folder), `groundwork:handoff` (findings and reports), `groundwork:testing` (how the tests are judged) and `groundwork:code-conventions` (judged as the repository's rules).
+
+## Who is in it
+
+- **The builder** is the branch's only author. It triages, fixes and replies.
+- **The reviewer** reads and never edits code, pushes or changes labels. It has not seen the work, and comes from another model family than the builder where one is installed (`groundwork:agent-team`).
+- **A person or a bot** who comments on the pull request is in the same loop: their comment is a finding like any other.
+- **The line lead** relays between builder and reviewer, a line each way, and answers a stop first. The human decides what is theirs.
+
+## 1. Intent, before judging
+
+Most logic bugs are code that does exactly what it says, which is not what was wanted.
+
+**Read the change:** the full changed files and one hop of callers and callees, not the hunks alone.
+
+**Say what it does,** in two to four plain sentences, then as a map of behaviours:
+
+> **N. When `<trigger or condition>`, the system `<does what>`.** *Implemented by:* `a()`, `b()` · *Touches:* `<writes, state change, external call, or nothing>`
+
+**Find the intent of each behaviour,** in this order: the iteration's approved scenarios, `outline.md`, `design.md`, `decisions.md`, the builder's plan, the `design/` and `docs/` pages of the parts touched. The pull request's body and the tracker item are claims to check, not authorities.
+
+Tag each behaviour `sound`, `concern` (matches, with a risk), `mismatch` (contradicts what was wanted) or `gap` (no source records its intent). A gap is a finding, "intent not recorded", for whoever can answer it.
+
+## 2. A round
+
+**Classify the blast radius first:** a migration that can't be undone, async work, authorization, data crossing a tenant or trust boundary, money or scoring math. That only ever adds scrutiny.
+
+The reviewer checks, against the intent:
+
+- **The scenarios are the approved ones,** unchanged, and pass for the right reason.
+- **Correctness, security, edge cases.**
+- **The tests,** by `groundwork:testing`: would each fail if the behaviour broke, is anything tested that isn't ours, was a check weakened, and is the live run there. A missing proof is a finding.
+- **The design of the change,** read through `groundwork:principles`, by a reading of its own. A design finding is SHOULD-FIX or NOTE, never BLOCKER, unless the only fix would hide an error a caller needs.
+- **The repository's own rules and reviewers** for the paths the change touches, and the router of any installed plugin for its stack.
+- **What was built is described** in `design/` and `docs/` as built, and cut from the plan.
+- **The builder's deviations,** judged, not trusted.
+- **What could be left a little better:** a small improvement to what the change touches is suggested as a NOTE, and what the reviewer saw beyond the change is said, for the queue and not for this pull request.
+
+Every finding is checked in the code before it is kept. The round is posted as one review on the pull request: a comment per finding at its `file:line`, opening with its grade and source, then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict and a count by grade.
+
+## 3. Every finding, whoever raised it
+
+The builder, for the reviewer's round and for each comment from a person or a bot:
+
+- **Collect:** split comments into findings and grade each (BLOCKER, SHOULD-FIX, NOTE). Findings with one root cause or one fix are one item. Drop only feedback with no request, or a concern visibly fixed at the head, and say which.
+- **Verify at the head:** name the premises the claim rests on and settle each from the code or by running it. **CONFIRMED**, **REFUTED**, or **UNCERTAIN** with the premise nobody could check and what would settle it.
+- **Judge it against the scenarios, the design and the decisions,** not the code alone. A finding that contradicts one names the line.
+- **Write it in the review list** before acting: one row per root cause, with every thread that raised it. One list per pull request, at `design/plans/<name>/work/review/pr-<number>.md`, extended each round; its format is in `references/review-list.md`.
+
+## 4. Decide
+
+- **The builder decides alone** what the plan covers: fix it, or answer why not with the evidence.
+- **A "why?" gets an answer,** not a change.
+- **A finding that changes a decision, the scope, a contract or a scenario stops the line:** it goes to the line lead, and to the human when it is theirs. Its thread stays open until the answer.
+- **A separable problem** becomes a follow-up (`groundwork:follow-up-ticket`), never part of this change.
+
+## 5. Fix and reply
+
+- **Small** (a rename, a helper inlined, a constant): make it.
+- **Large** (a route, authorization, a model, several layers): write it down first as a change to the iteration's plan, have the line lead agree it, then build it as `flow:build-iteration` says.
+- **Reply on each thread once its commit is pushed,** citing the commit. A refused request cites the evidence. A reply to a person that refuses what they asked goes through the line lead first.
+- Bring each decision into `decisions.md` in the commit of its change.
+
+## 6. Rounds, and the end
+
+1. Round 1: the whole change.
+2. Each later round: only the fixes and the code they touched; earlier threads are resolved or answered.
+
+**The loop ends when a round leaves only NOTEs.** The builder then reports what is still open, and the reviewer is released.
+
+**Two rounds is what a change normally needs; it is not a limit.** After the second, the builder and the reviewer each judge whether the loop is converging:
+
+- **Converging:** fewer and smaller findings each round, each fix closing its thread. Go on.
+- **Not converging:** the same finding back in other words, a fix that opens as many findings as it closes, the two readings no closer than a round ago, or findings moving from the change to the design. Pull the cord.
+
+Either may pull it, at any round, and says which sign it saw. The line lead answers first: a contested finding gets both readings side by side, a design problem goes back to the design, a change too large to converge is split. What is the human's goes to them.
+
+A person's review that arrives later opens a round for their findings; they are never left unanswered because earlier rounds are over.
+
+## 7. Feed back
+
+- **A kind of finding seen before,** in an earlier round or an earlier iteration, is no longer only a comment: raise it to the line lead for `flow:improve`, with both occurrences.
+- **A finding that came from a thin brief, a missing scenario or an unclear page** says so, so the cause is fixed and not only the code.
+- **What the review confirmed sound** is written in the list, so it isn't reviewed twice.
+
+## 8. Ready for the human
+
+The line lead hands over, for acceptance:
+
+```
+What it does: <one or two plain sentences>
+Scenarios: <each, passing | not, and what was run live>
+Choices made: <each, with the alternative turned down>
+Worth your own look: <one to three parts, each with the reason; the critical paths to read in the code>
+Still open: <findings not settled, with both readings>
+Not checked: <what nothing verified>
+```

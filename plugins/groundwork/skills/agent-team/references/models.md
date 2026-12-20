@@ -1,0 +1,18 @@
+# Model families and harnesses
+
+Written 2026-12-20. The commands were seen installed on one workstation; which families each harness runs is from memory and not checked. Names change often: trust what the harness lists over this page.
+
+A family is a vendor's line of models. A harness is the tool that runs an agent; some run one family, some several.
+
+| Harness | Command | Families it runs |
+|---|---|---|
+| Claude Code | `claude` | Claude |
+| Codex | `codex` | OpenAI |
+| Antigravity | `antigravity` | Gemini, and others it offers |
+| GitHub Copilot | `copilot` | several: it lists its own |
+| DeepSeek | `dsh` | DeepSeek |
+| opencode | `opencode` | whatever providers are configured |
+
+- **See what is installed:** `command -v claude codex antigravity copilot dsh opencode`.
+- **See which models a harness offers:** its own listing (`--help`, or its model command). Inside Orca: `orca agent models --agent <name>`.
+- **Tiers within a family** are the vendor's own: pick its smallest, middle and strongest current model for the roles in the skill.

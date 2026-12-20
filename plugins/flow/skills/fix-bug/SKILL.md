@@ -1,6 +1,6 @@
 ---
 name: fix-bug
-description: Use when something is broken and the user wants to know why or wants it fixed — a bug report, an error, a failing or flaky test, an incident, a slowdown, wrong data, "this is wrong" — or when a fix already tried didn't hold. Proves the root cause before changing code, then fixes it with a regression test, or plans the fix when it is large or only a plan was asked for.
+description: Use when something is broken and the user wants to know why or wants it fixed — a bug report, an error, a failing or flaky test, an incident, a slowdown, wrong data, "this is wrong" — or when a fix already tried didn't hold. Proves the root cause before changing code. A small fix is then made here with a regression test; anything larger enters the stations as an ordinary iteration.
 argument-hint: "[tracker key, link, or the symptom in your words]"
 ---
 
@@ -8,11 +8,19 @@ argument-hint: "[tracker key, link, or the symptom in your words]"
 
 The user's own rules come first, then the repository's, then the prompt, then this plugin.
 
+| | |
+|---|---|
+| Pulled by | something that is broken, or a fix that did not hold |
+| Takes in | the report |
+| Hands on | a proven cause; then a small fix with its regression test, or an iteration for the stations |
+| Done when | the symptom can be turned on and off by the cause alone, and the fix is verified |
+| Stops the line | the behaviour turns out to be deliberate; two fixes have failed; data was already written wrongly |
+
 **The code under fix stays as it is until the cause is proven.** Until then, change it only to learn something (a log line, a shortened timeout), and take that out again.
 
-How far to go is what the user asked for: "why does this happen?" ends at the cause (step 3), "plan the fix" ends at a plan, "fix it" goes to the end.
+How far to go is what was asked: "why does this happen?" ends at the cause (step 3), "fix it" goes to the end.
 
-**In a lead session with Orca** (`ORCA_TERMINAL_HANDLE` set, and no Task and Dispatch ids in your prompt: those make you a worker, who does all of this itself), diagnose what is large or unclear here, with the user, and send the fix to a worker with the proven cause and the reproduction (`groundwork:orca-workers`, "Leading"). A small, clear report can go to a worker whole, with this skill named in its spec. A fix of a few lines you make yourself.
+Finding a cause is discovery: it is lightweight, and "could not find out", with what was tried, is a full result. The line lead diagnoses with the human what is large or unclear, and sends a clear report to a worker whole, with this skill named in its brief.
 
 ## 1. Read the report
 
@@ -41,22 +49,27 @@ Then look around it:
 - **Data already written wrongly:** which records, and whether they need repair.
 - **Why no test caught it.**
 
-## 4. Fix it, or ask first
+## 4. Small, or an iteration
 
-**Go ahead** when the user asked for a fix and it is small and only restores what the code was meant to do.
+**Small:** the fix only restores what the code was meant to do, in a few lines, and nothing below applies. Make it here, in step 5.
 
-**Ask first**, with the options, their cost and your recommendation, when it goes against a design or docs page, changes behaviour someone may rely on, repairs or migrates data, touches authorization or data crossing tenants, or has more than one sensible answer.
+**An iteration,** when the fix is large, goes against a design or docs page, changes behaviour someone may rely on, repairs or migrates data, touches authorization or data crossing tenants, or has more than one sensible answer. Put the options, their cost and your recommendation to whoever decides, then hand it on as an ordinary iteration:
 
-**Plan it** when it is large, or the user asked for a plan: load `flow:flow-conventions` and write `iterations/1-<name>.md` in the work's plan folder for `flow:build-iteration`, with Outcome, Cause (`file:line`, and how it reaches the symptom), Change (where, and what it must make true), Regression tests, Data repair, Decisions, Watch and Out of scope. Anything else needs no plan folder: the commit message carries the cause.
+- write `iterations/1-<name>.md` in a plan folder (`groundwork:plan-folder`): the outcome, the cause with `file:line` and how it reaches the symptom, what the change must make true, the data to repair, what is out of scope;
+- the reproduction becomes its first scenario, through `flow:specify`: "given what triggered it, when it happens, then what should have happened";
+- it is built by `flow:build-iteration` and reviewed by `flow:review`.
 
-## 5. Fix
+## 5. A small fix
 
-1. Turn the reproduction into a test and see it fail for the right reason. It exercises the behaviour that broke, not that an option was passed.
+1. Turn the reproduction into a test and see it fail for the right reason (`groundwork:testing`). It exercises the behaviour that broke, not that an option was passed.
 2. Fix the cause, in one change, with nothing else in it. Fix the other places that share it too, each with a test, or say why not.
-3. Run that test, the original reproduction and the tests around the change. Remove what you added to diagnose.
+3. Run that test, the original reproduction and the tests around the change, and run the fix live where it can be. Remove what you added to diagnose.
+4. One read-only reviewer on the diff, from another model family where one is installed.
 
-**If it doesn't work,** undo it and go back to step 3 with what it taught you. After two failed fixes, stop: tell the user what each one ruled out, and question the design rather than trying a third.
+**If it doesn't work,** undo it and go back to step 3 with what it taught you. After two failed fixes, stop the line: say what each one ruled out, and question the design rather than trying a third.
 
 ## 6. Report
 
 Wait for checks still running before you report; if one takes too long to wait for, the first line says the cause is likely, not found. Then, in one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. A page the fix makes wrong is corrected with it. Something unrelated found on the way goes to the user, or `groundwork:follow-up-ticket`, not into the fix.
+
+**Why no test caught it** is the second half of the fix. A cause of a kind seen before, or a gap any later change would fall into, goes to `flow:improve`.
