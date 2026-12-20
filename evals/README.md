@@ -15,9 +15,11 @@ Scores are never added up into one number:
 | Dimension | From |
 |---|---|
 | Quality | hidden tests, and a judge (Opus) on `rubric.md` and on whether the result fits each fact the user held back |
-| Conventions | scripts: the repository's own rules for every arm, the plugins' rules where the arm has them |
+| Conventions | scripts: the repository's own rules, the same for every arm |
 | Tokens | fresh input, cached input and output, per model; the first request shows what being installed costs |
 | Attention | user messages, questions, words to read, minutes |
+
+`--agent copilot` or `--agent dsh` starts the tested agent through Orca, as a chat in the case folder, with the plugins' skills copied into its `.agents/skills/`. It runs unsandboxed with the user's own settings, and gives no token or cost figures. The judge and the simulated user are the same model whatever the agent.
 
 ## A case
 
@@ -28,6 +30,7 @@ cases/<name>/
   sittings/           instead of opening.md, for work done in several conversations: <name>.opening.md and <name>.user.md each
   user.md             who the user is, the facts they hold back, how they steer
   repo/               the repository the work happens in, unless case.json names a public one and a commit
+  overlay/            files laid over the repository before the first commit: a plan at some stage, a planted fault
   checks/hidden.py    acceptance tests the assistant never sees
   checks/solution.patch  a solution, to prove the tests can pass
   rubric.md           statements for the judge, one per line

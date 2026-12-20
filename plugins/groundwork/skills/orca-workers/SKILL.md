@@ -1,15 +1,16 @@
 ---
 name: orca-workers
-description: Use when a lead session sends work to Orca workers — starting, briefing, answering, checking or cleaning them up (`orca orchestration worker-start`), or when a worker's task could split into sub-workers or parallel worktrees. Adds handover, limits and cleanup to Orca's own `orchestration` skill.
+description: Use when a lead session sends work to Orca workers — starting, briefing, answering, checking or cleaning them up (`orca orchestration worker-start`), or when a worker leads a team of its own in parallel worktrees. Adds the board, teams and cleanup to Orca's own `orchestration` skill.
 ---
 
 # Orca workers
 
 Orca's `orchestration` skill (`orca skills get orchestration`) holds the commands; this adds how
-to lead workers, the limits and the cleanup. The user's own rules win over both.
+to lead workers, teams and the cleanup. The user's own rules win over both.
 
-Whether a worker is the right choice, over doing it yourself or a subagent, is in
-`groundwork:subagent-team`, "Who does the work".
+Whether a worker is the right choice, how many run and which model each gets are in
+`groundwork:agent-team`. What a spec carries and how a worker reports are in `groundwork:handoff`.
+Load both.
 
 ## Leading
 
@@ -17,29 +18,19 @@ The lead stays with the user on plans, ideas and diagnosis; workers build. The l
 code a worker owns, and the user never has to manage a worker.
 
 **Hand over something settled.** What is still open is settled with the user first; a worker isn't
-the place to find out what we want. The spec is self-contained and holds:
+the place to find out what we want. The spec is a brief as `groundwork:handoff` describes, with
+two things Orca needs:
 
-- the outcome, and the plan or the proven cause to read first, as a path on the branch it starts from;
-- the skill to follow and where in it to start, when one covers the work, and by name every skill
-  whose rules apply, such as `groundwork:code-conventions`: a worker loads only the skills its spec names;
-- what it may change, what it must leave alone, and which other workers are running next to it;
-- what it decides itself (anything inside the plan) and what it asks (anything that changes a
-  decision, the scope or a contract);
-- how its work is reviewed: the review the skill it follows calls for, else review subagents on its
-  own diff. Any subagent it must start is asked for in so many words, as Orca's preamble forbids
-  subagents the task doesn't ask for: "Before
-  `worker_done`, this task asks you to start read-only review subagents on your diff, one after the
-  other: `groundwork:aposd-engineer`, then `groundwork:clean-code-engineer` where code is added or
-  reshaped. Check each finding in the code, fix what holds, and run the tests." Add the model
-  from `groundwork:subagent-team`'s table;
-- for a worker that only reads, such as a reviewer: that it never edits code, pushes or changes
-  labels;
-- the evidence to report: commits, tests run and their result, deviations from the plan, what was not
-  tested. At most a page; details go to a file.
+- the plan or the proven cause as a path on the branch the worker starts from;
+- any subagent it must start, asked for in so many words, as Orca's preamble forbids subagents the
+  task doesn't ask for: "Before `worker_done`, this task asks you to start a read-only review
+  subagent on your diff, which loads `groundwork:principles` and `groundwork:handoff`. Check each
+  finding in the code, fix what holds, and run the tests." Add its model, from another family
+  than the worker's where one is installed (`--agent codex`, for one).
 
 Commit what it needs first, then start it in its own worktree from that branch: `--worktree new-child
 --base-branch <branch> --name <short-name>`, always with `--model`:
-the user's choice for that kind of work, else the one in `groundwork:subagent-team`'s table. From then on the
+the user's choice for that kind of work, else the one in `groundwork:agent-team`'s table. From then on the
 worker's branch is the only one for that work: a decision that changes goes to the worker, which
 brings it into the plan with the code.
 
@@ -63,16 +54,15 @@ deviations are acceptable, and the changed files are the ones it was given. Read
 risk is, not all of it again. Findings go back to the same worker. Then tell the user in a few lines:
 what is done, the pull request, the one to three parts worth their own look, what was not tested.
 
-## Nesting
+## Teams
 
-A worker may start its own workers only when its spec says "may start up to N workers".
+A worker leads a team only when its spec says "may lead a team of up to N workers", N at most four.
 
-- Two levels at most: a sub-worker's spec says it never starts workers.
-- At most four agents report to one lead at a time, subagents included; queue the rest. A
-  sub-worker counts as one of the top lead's four, so "up to N" comes out of them.
+- Three levels at most: a team member's spec says it never starts workers.
+- A team's members count against their team lead, not against the lead above it.
 - Any worker may run one read-only subagent at a time, such as the reviewer of its diff.
-- A sub-worker gets a `new-child` of its worker's worktree; never `--on` or `new-top-level`.
-- The worker merges its sub-workers' results and sends one `worker_done`. Questions for the user
+- A member gets a `new-child` of its team lead's worktree; never `--on` or `new-top-level`.
+- The team lead merges its members' results and sends one `worker_done`. Questions for the user
   go up the chain with `ask`.
 
 ## Cleanup

@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cp -r "$(dirname "$0")/../_fixtures/shop/." .

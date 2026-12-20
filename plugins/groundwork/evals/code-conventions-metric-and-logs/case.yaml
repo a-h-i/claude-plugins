@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: code-conventions-metric-and-logs
-context:
-  scaffold_script: ./setup.sh

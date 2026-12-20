@@ -43,13 +43,13 @@ Spirit is reason's ally when it is trained, and appetite's when it is not. The d
 reviewer attack and an author defend is the same drive that makes an agent stop the line and hold a
 position while the argument holds.
 
-- **The drive is kept, and what it serves is changed.** [Review](practices.md#review) is worded as
+- **The drive is kept, and what it serves is changed.** [Review](practices/review.md) is worded as
   people building one thing together, so that the drive goes into the work and not into winning.
 - **Spirit that serves appetite looks like diligence:** pushing on, fixing one more thing, never
   reporting a doubt.
 - **The human's spirit needs the same training.** A correction given in anger is a worse brief, and
   a decision defended out of pride costs more attention later.
-  [Self-rule](practices.md#self-rule) is that training.
+  [Self-rule](practices/self-rule.md) is that training.
 
 ## How teams fail
 

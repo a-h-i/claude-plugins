@@ -1,6 +1,6 @@
 ---
 name: build-iteration
-description: Use when asked to start, plan, build, demo or change an iteration ("build iteration 2"), including the single iteration of a bug or small request, or when a review or triage session sends a change request for one. Writes the detailed plan, gets it approved, has an Orca worker build it (or builds it here), gets one fresh review, and moves what was built into the design pages and docs.
+description: Use when asked to start, build, demo or change an iteration ("build iteration 2"), including the single iteration of a bug or small request, or when a review sends a change request for one. Builds from the approved design and scenarios to a change that is verified — its checks pass and it was run live — then hands it to review, and moves what was built into the design pages and docs.
 argument-hint: "<plan name> <iteration number>"
 ---
 
@@ -8,120 +8,93 @@ argument-hint: "<plan name> <iteration number>"
 
 The user's own rules come first, then the repository's, then the prompt, then this plugin.
 
-Load `flow:flow-conventions` and `groundwork:code-conventions` (pass it to the reviewer too); `groundwork:subagent-team` before starting any agent. Work from the iteration's lines in `design.md` and the `outline.md` it serves, or from `iterations/1-<name>.md` for work of one iteration, on a branch of its own.
+| | |
+|---|---|
+| Pulled by | an iteration whose scenarios the human approved |
+| Takes in | the design, the approved scenarios and their acceptance tests |
+| Hands on | a verified change on a pull request, with its evidence |
+| Done when | every acceptance test passes unchanged, the builder's own tests pass, and it was run live where it can be |
+| Stops the line | a scenario looks wrong; the design doesn't match the code; a check fails twice; a critical path the plan did not name; an action that can't be undone |
+
+Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-conventions` and `groundwork:testing`; `groundwork:agent-team` and `groundwork:handoff` before starting any agent.
 
 **Which part is yours:**
 
-- **The lead, with Orca** (`ORCA_TERMINAL_HANDLE` set): steps 1 to 4 with the user, then hand the approved plan to a worker.
-- **A worker** (Task and Dispatch ids in your prompt) **with an approved plan:** start at "Building it" in step 5. The lead speaks for the user; ask it what the plan doesn't settle.
-- **A session without Orca:** all of it.
+- **The line lead:** "Before building" and "Sending it out", then the handover at the end.
+- **The builder** (a worker with a brief, or this session where there is no worker harness): from "The builder's plan" on. Your leader speaks for the human; ask it what the design and the scenarios don't settle.
 
-## 1. Before building
+## Before building
 
-- **The design is approved.** A `design.md` at `Status: draft` goes back to `flow:plan-iterations`. If the code or an earlier iteration has made a line of it wrong, raise that with the user first.
-- **The previous iteration is out of review.** While its pull request has open comments or requested changes, plan this one but don't build it: every fix there would have to be carried here. Say so.
+- **The design is approved,** and still true. If the code or an earlier iteration has made a line of it wrong, that goes to the human first.
+- **The scenarios are approved** (`flow:specify`), and their acceptance tests exist and fail for the right reason.
+- **The previous iteration is accepted.** While its review is open, this one may be specified but not built: every fix there would have to be carried here.
 
-**Size it,** and say which in one line; the user can overrule it.
+**Size it,** and say which in one line; the human can overrule it.
 
-| | Plan review | Who builds | Review of the result |
+| | Who builds | Before the build | Review |
 |---|---|---|---|
-| **Ordinary** (the default) | your own check, then the user | one worker | a reviewer worker on the pull request, in at most two rounds ("The review loop" below) |
-| **Tiny:** one file, no design change | your own check, then the user | one worker | the groundwork reviewers as subagents, started by the worker because its spec asks |
-| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | reviewers, then the user | one worker | the review loop, then the user's own read of the risky parts |
-| **Large:** more than one session can build | as risky, or go back and split the iteration | a worker per independent part | as risky |
+| **Ordinary** (the default) | one worker | nothing more | `flow:review` |
+| **Tiny:** one file, no design change | one worker, or you | nothing more | one read-only review subagent, started by the builder |
+| **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | one worker, on the strongest model | a reviewer reads the builder's plan against the code | `flow:review`, then the human's own read of the risky parts |
+| **Large:** more than one context can build | a team lead with a worker per independent part | as risky, or go back and split the iteration | as risky |
 
-Without Orca, "this session" replaces "one worker", and a large iteration's parts are built in order.
+Only one risky or large iteration is in progress at a time.
 
-## 2. Read the pages, then the code
+## Sending it out
 
-Read the `design/` and `docs/` pages of the parts the iteration touches, as `flow:flow-conventions` says under "Read what is written first"; the plan names the ones the builder needs. Then read the interfaces the iteration touches yourself. Send a read-only subagent only where the reading is broad and you need just its conclusion, asked for exact names and `file:line`; its report goes to `work/reports/`.
+The brief is as `groundwork:handoff` says, and names: the iteration's lines in `design.md`, the scenarios and their tests, the `design/` and `docs/` pages of the parts it touches, the files it may change, the repository's exact commands, the skills to load (`groundwork:principles`, `groundwork:code-conventions`, `groundwork:testing`), and this skill, to start at "The builder's plan". It says in so many words that the acceptance tests are not the builder's to change.
 
-## 3. The plan
+A large iteration gets a worker per part only when the parts share no files and the design fixes the interfaces between them. The team lead builds what the others depend on first, merges their work and sends one report.
 
-Write `iterations/<n>-<name>.md`, or expand the one `flow:plan-iterations` or `flow:fix-bug` wrote. It holds only what a builder who knows the language but not this conversation can't work out; a plan longer than the code it describes is too long. Leave out a line with nothing to say:
+## The builder's plan
+
+The builder's own working file, `iterations/<n>-<name>.md` on the iteration's branch. The human does not approve it. It holds only what the builder needs to keep straight, and a plan longer than the code it describes is too long:
 
 - **Files:** which are added or changed, and what each is responsible for.
-- **Steps, in build order.** Each ends in something testable, and a commit. It names the tests and what they assert, with the real values, and the signatures other parts rely on. No function bodies, unless the algorithm itself is the decision.
+- **Steps, in build order,** each ending in something testable and a commit.
 - **What could bite:** the inputs and states nobody mentioned that a user will meet, each with its test.
-- **Pull requests.** One per iteration by default. One that needs an unmerged earlier iteration is stacked on it (`groundwork:stacked-prs`: setting the base branch alone doesn't make a stack). Split an iteration only into smaller ones that can each be reviewed alone, never by layer; whatever only a later pull request uses goes in that one.
-- **Signals.** If the outcome has signals, how this iteration's is measured, with what the product already records where possible.
-- **Trust boundaries.** If it changes how data is identified or authorized, trace that end to end before deciding.
+- **Trust boundaries:** if the change alters how data is identified or authorized, traced end to end.
 - **Where it will be described:** the pages of `design/` and `docs/` it adds or changes.
-- **Out of scope**, one line.
-- **Decisions this plan makes**, for the user to check.
+- **Choices this plan makes** that the design left open. One that is costly to reverse is not the builder's: it stops the line.
 
-When it has something to show, also write `work/demo/<n>/demo.md` in `ui:demo-walk`'s shape.
+Read the pages first, then the interfaces the iteration touches. Before the first step, check the plan against itself: every scenario has a step, names match between steps and the code, and each step is needed now by a scenario or the outcome. Cut what isn't.
 
-## 4. Check the plan, then approval
+## Building
 
-**Check it yourself,** whatever the size: every line of the iteration and every decision in force has a step; names match between steps and the code; each step, test, migration and pull request is needed now by "Done when" or the outcome. Cut what isn't, and say what you cut.
+Step by step: the failing test first where the behaviour can be tested, the code, the tests around it, a commit.
 
-**Risky or large: reviewers too,** in two rounds, with the briefs of `groundwork:subagent-team`. Each gets the plan's path and: "review the plan as if it were the diff, check its claims against the code, don't re-argue agreed decisions unless their implementation is the problem, flag anything a step produces that nothing uses and any missing piece", findings in `groundwork:subagent-report`'s format.
+- **The builder's tests are as `groundwork:testing` says:** behaviour through a part's interface, seen failing first.
+- **An acceptance test that looks wrong stops the line.** It is never edited, skipped or worked around.
+- **When the plan doesn't match the code,** make the smallest deviation and note it for the report. When that changes a decision, ask.
+- **After two failed attempts at one problem,** stop and prove the cause the way `flow:fix-bug` does.
+- **A flaw found in what you are building stops that work.** Don't finish the flawed version first.
+- **Leave what you touch a little better,** as `groundwork:handoff` says: the small repair is made on the way, a bad habit is never copied, and a larger problem or one in another part goes to your leader, not into the pull request.
+- A build that may outlive its context keeps its progress in `work/ledger.md`.
 
-1. **Design and audit:** the lanes the risk calls for, four at most, from those `flow:flow-conventions` lists.
-2. **Argue to cut,** with round 1's findings attached, in turns. A **CUTTER** (a general-purpose agent) asks of every step, test, migration and pull request whether "Done when" or the outcome needs it now, and names the risk each cut accepts. A **DEFENDER**, given that list, answers each with **keep** (the evidence), **concede** or **shrink**, and raises nothing new. A conceded cut becomes a recommendation; a contested one goes to the user with both arguments.
+## Verified
 
-Verify every BLOCKER yourself in the code, and merge both rounds into one list with a recommendation each.
+A change is verified when its evidence says so, not when it looks done:
 
-**Approval.** Commit the plan and show it in short: the steps, the decisions it makes, any findings, and the one to three parts most worth the user's own look. Revise as they decide. Only their yes sets `Status: approved <YYYY-MM-DD>`.
+1. **Every acceptance test passes,** unchanged from what was approved.
+2. **The builder's own tests and the repository's checks pass.**
+3. **It was run live,** where it can be: the command run, the request sent, the screen walked (`ui:demo-walk`, from `work/demo/<n>/demo.md`), against the real thing and not a stub. Say what was run and what was seen.
+4. **What no check could show is named,** with how it will be looked at.
 
-## 5. Build
+Then describe it as built, in the same pull request, so the plan never describes the present: move what was built to its pages as `groundwork:plan-folder` says under "When the work is done", cut it from `design.md`, `decisions.md` and `findings.md`, and mark the iteration built in the plan's README. Open the pull request with the repository's hold label where it has one (`groundwork:describe-pr`), and report with the evidence, the deviations, and what was not checked.
 
-Only from an approved plan; a finished review is not an approval.
+## Review, and changes
 
-**Handing it over,** as `groundwork:orca-workers` says under "Leading": the worker starts from the iteration's branch, where the plan is committed, in its own worktree, with the brief below and this skill named in its spec, to start at "Building it". Then go on with the user; the next iteration can be planned meanwhile. A large iteration gets a worker per part only when the parts share no files and the plan fixes the interfaces between them; one worker builds what the others depend on first, and merges their work.
+The change goes to `flow:review`. The builder stays until the pull request is merged, and is the branch's only author: each change the review decides comes back here.
 
-**Building it, step by step:** the failing test first where the behaviour can be tested, the code, the tests around it, a commit.
+- **Small:** make it.
+- **Large:** write `iterations/<n>-<name>-<topic>.md` (the problem at a named commit with `file:line`, the change, the tests), have the line lead agree it, then build and verify it as above.
 
-- When the plan doesn't match the code, make the smallest deviation and note it for the report; when that changes a decision, ask.
-- After two failed attempts at the same problem, prove the cause the way `flow:fix-bug` does.
-- A pre-existing problem goes to the user, not into the pull request.
-- A build that may outlive this context keeps its progress in `work/ledger.md`.
+A large change repeats the live run.
 
-**Then one review of the whole diff,** by a reader that hasn't seen the work, as the table says: no agent per step. A tiny iteration's worker runs its review subagents before opening the pull request. Every other worker opens it with the repository's hold label (such as `DO NOT MERGE`) and reports: the review comes as comments on it.
+## Accepted
 
-## 6. Review cycle
+The line lead hands the change to the human with the pack `flow:review` describes. They accept it against the scenarios, seen working.
 
-**Describe it as built,** as `flow:flow-conventions` says under "Moving what is built out of the plan", in this same pull request.
-
-**The demo.** Walk `work/demo/<n>/demo.md` with `ui:demo-walk`. Repeat it, and the review in step 5, after any large change.
-
-**Review rounds.** Each review posted on the pull request, by the reviewer worker or a person, is triaged by the worker that built it, with `flow:triage-review` ("On your own pull request"). Each change it decides is:
-
-- **Small** (a rename, inlining a helper, a constant): make it.
-- **Large** (routes, authorization, a model, several layers): don't start on the code. Write `iterations/<n>-<name>-<topic>.md` (status line, the problem at a named commit with `file:line`, the change, the tests, out of scope), get the user's approval through the lead, then build and review it as in step 5.
-
-Bring the review list's decisions into `decisions.md`, each in the commit of its change. Once a round leaves only NOTEs, or after the second round, remove the hold label and report to the lead what is still open.
-
-**Ready to merge.** Hand over with the evidence (tests, CI, the demo walk, how to roll it back) and the one to three parts most worth the user's own review. If the outcome names a time to check its signal, offer a tracker item for it. Once the user is ready to merge, remove the iteration's plan in a last commit, and after the last iteration the whole folder, closing it as `flow:flow-conventions` says.
-
-## The review loop
-
-Two workers per pull request: the one that built it, and a reviewer that never edits. You relay
-between them, a line each way.
-
-1. The builder opens the pull request with the hold label and reports.
-2. Start the reviewer, read-only, in its own worktree on the pull request's branch, with
-   `flow:review-pr` ("As a reviewer worker") named in its spec, and this in so many words: "This
-   task asks you to start read-only review subagents: `groundwork:aposd-engineer`, then
-   `groundwork:clean-code-engineer` where code is added or reshaped, then the repository's own
-   reviewers whose paths the change touches." Name those: its `.claude/agents/`, or a review panel
-   it keeps, such as a roster of experts by path. Give each a model from `groundwork:subagent-team`.
-   The spec also carries, word for word: "This is round <n> of at most two; round 2 checks only
-   the fixes and the code they touched. Post the round as one review on the pull request, a comment
-   per finding at its `file:line` naming its grade and source; report the verdict and a count by
-   grade. Never edit code, push or change labels."
-3. When the reviewer reports, tell the builder the round is posted. It triages with
-   `flow:triage-review` ("On your own pull request"), fixes, replies on each thread with the
-   commit, and reports. A finding that changes a decision, the scope or a contract comes to you
-   with `ask`; bring it to the user.
-4. Round 2: send the reviewer back, to check only the fixes and the code they touched.
-
-The loop ends when a round leaves only NOTEs, or after round 2: the builder removes the hold label
-and reports what is still open. No third round; what is left after two needs the user. Release the
-reviewer when the loop ends; the builder stays until the pull request is merged.
-
-## Briefs
-
-- **Worker:** its worktree, branch and tip; the repository's hold label, or for a tiny iteration the review subagents; the plan to read first, the `design/` and `docs/` pages it names, and which part is its own; the files it may change; the repository's constraints and exact commands; "if the plan doesn't match the code, make the smallest deviation and report it"; a report file, and a final message with status, commit and a one-line test summary.
-- **Reviewer** (a worker, read-only): the pull request and its round; the agents to start; the commit range; the plan, `design.md`, the `design/` and `docs/` pages of the parts touched, and the repository's rules; the deviations from the plan, which it judges rather than trusts; any page the change makes wrong; findings with `file:line`, a failure scenario and the smallest fix. Read-only.
+- **On a yes,** the work is accepted, not yet validated. Record when and how its outcome will be looked at, as `flow:validate` says, from the outline's "How we'll know".
+- **Before merging,** remove the iteration's plan in a last commit, and after the last iteration cut the plan down to what `flow:validate` keeps. The folder is removed when the outcome is validated or given up.
+- **The next iteration** is specified now, not before.

@@ -5,12 +5,17 @@ description: Use when writing, planning or reviewing a feature's code in any lan
 
 # Code conventions
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+The user's own rules come first, then the repository's, then the
 prompt, then this plugin. For splits, merges and abstractions, `groundwork:principles` holds the
 reasoning.
 
 - **Read what is written first.** Before changing a part, read the repository's design and docs pages
   about it; a choice that looks odd may be deliberate. Going against a page is the user's decision.
+- **Plain code over clever code.** No complex one-liner: a nested comprehension or ternary, a long
+  chain, or several steps packed into one expression becomes named steps. No esoteric language
+  feature where a common one does the job. Someone who knows the language moderately well reads the
+  code without looking anything up; what the language or the codebase uses as its ordinary idiom is
+  fine.
 - **Complexity limits are guides.** Don't split code only to meet a number (CCN 10, a line
   count); split when the result reads better: a named concept, reuse, a testable unit.
 - **Not everything is shared.** Two or three callers doing a similar small read or trigger each

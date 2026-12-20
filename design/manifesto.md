@@ -29,7 +29,7 @@ dropped by what it does for the resources that are scarce now.
 
 ## Principles
 
-The reasoning behind each is in [foundations](foundations.md) and [practices](practices.md).
+The reasoning behind each is in [foundations](foundations.md) and [practices](practices/README.md).
 
 1. **Human attention is the constraint.** Code, rework and workers are abundant; attention,
    understanding and verification capacity are not.
@@ -46,24 +46,24 @@ The reasoning behind each is in [foundations](foundations.md) and [practices](pr
    [The right worker](foundations.md#the-right-worker)
 5. **Pull, not push.** Work starts because an outcome asks for it, never because an agent is free.
    An idle agent is acceptable.
-   [Pull, not push](practices.md#pull-not-push)
+   [Pull, not push](practices/pull.md)
 6. **Level the load.** Work is mixed and staggered so that neither the human, the agent nor the
    infrastructure is overloaded.
-   [Level the load](practices.md#level-the-load)
+   [Level the load](practices/level-the-load.md)
 7. **Stop the line.** A problem is raised where it is found, and a raised problem is a good result.
-   [Stop the line](practices.md#stop-the-line)
+   [Stop the line](practices/stop-the-line.md)
 8. **Mistake-proof the work.** A lesson is built in at the highest place that can hold it: the
    design, a guard, a check, guidance, then a page. Recorded decisions are kept, and changed on
    purpose.
-   [Mistake-proofing](practices.md#mistake-proofing)
+   [Mistake-proofing](practices/mistake-proofing.md)
 9. **Keep improving** the product and the system that produces it, in small steps, and remove what
    no longer earns its place.
-   [Keep improving](practices.md#keep-improving)
+   [Keep improving](practices/keep-improving.md)
 10. **Author and reviewer build the same thing.** The human reviews choices, not the line diff; a
     reviewer agent reads independently and is never asked for a number of findings.
-    [Review](practices.md#review)
+    [Review](practices/review.md)
 11. **Self-rule.** The human is a worker too: they set their limits in advance, steer the direction,
     brief fully, own what they accept, and keep their craft.
-    [Self-rule](practices.md#self-rule)
+    [Self-rule](practices/self-rule.md)
 12. **Name the waste.** Overproduction first: output that no outcome asked for.
-    [Waste](practices.md#waste)
+    [Waste](practices/waste.md)

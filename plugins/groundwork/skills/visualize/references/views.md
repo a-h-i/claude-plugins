@@ -119,3 +119,12 @@ function expandSkill(command: string): string {
   return `use the ${skillName} skill`
 }
 ```
+
+## Outlining a change
+
+For a pull request description or a summary of what a change did.
+
+- **Use the smallest set of views that explains the change.** The usual ones: changed tables and endpoint contracts, the data structures the change rests on, pseudocode of the changed behaviour, a shallow file tree of changed responsibilities, a changed component tree with its hooks, state and package boundaries, and a changed call or data flow.
+- **Order them by the story of the change,** not by a fixed list: sometimes the files come first, sometimes a table, a type or a contract has to be established first.
+- **Name each view after what it shows in this change,** in one short line above it. No heading for a view that isn't there.
+- `diff` for a focused change to an existing shape; the complete shape when it is new or clearer without diff notation.

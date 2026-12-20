@@ -1,6 +1,6 @@
 {
   "name": "ahi",
-  "description": "Claude Code plugins for a disciplined way of working: groundwork (principles, reviewer agents, subagent team rules, PR descriptions), ui (design systems, mockups, demo walks) and flow (from an idea to merged iterations).",
+  "description": "Politeia Katachi, the form of the well-ordered city: agentic software development that maximizes validated outcomes per unit of human attention over the life of the project, while the human understands the system, in depth on its critical paths, and no single failure is unrecoverable. It evolves extreme programming, the Toyota Production System and lean software development for agents. groundwork holds the principles and how agents work together, flow is the line from discovery to a validated outcome, ui covers design systems, mockups and demo walks.",
   "owner": {
     "name": "Ahmed Ismail"
   },
@@ -8,7 +8,7 @@
     {
       "name": "groundwork",
       "source": "./plugins/groundwork",
-      "description": "principles, subagent-team, subagent-report, orca-workers, code-conventions, session-state, follow-up-ticket, describe-pr, stacked-prs, visualize, groundwork-router; aposd-engineer and clean-code-engineer agents",
+      "description": "principles, agent-team, handoff, orca-workers, code-conventions, testing, plan-folder, follow-up-ticket, describe-pr, stacked-prs, visualize, repo-docs, repo-layout, groundwork-router",
       "category": "development"
     },
     {
@@ -20,7 +20,7 @@
     {
       "name": "flow",
       "source": "./plugins/flow",
-      "description": "flow-conventions, design-folder, repo-docs, shape-idea, plan-iterations, fix-bug, build-iteration, review-pr, triage-review, reviewer-rules",
+      "description": "line-lead, discover, specify, plan-iterations, fix-bug, build-iteration, review, validate, improve",
       "category": "development"
     }
   ],

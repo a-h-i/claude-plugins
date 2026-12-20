@@ -8,7 +8,7 @@ description: Use before mockups, prototypes or UI work in a product with no desi
 A picture removes ambiguity between agent and user only if it looks like the product: mockups and
 code share one theme through this folder.
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+The user's own rules come first, then the repository's, then the
 prompt, then this plugin.
 
 - Mockups, prototypes, screenshots and design-system pages stay private until the user says who sees them.
@@ -17,7 +17,7 @@ prompt, then this plugin.
 
 ## Where it lives
 
-`design/system/`, unless the repo's `CLAUDE.md` or the user names another path. Its format is in
+`design/system/`, unless the repository's rules or the user name another path. Its format is in
 `references/format.md`; follow it exactly, since `mockups` builds pages from it.
 
 **The brand is separate.** `brand/` at the repo root is the product's identity, files the product

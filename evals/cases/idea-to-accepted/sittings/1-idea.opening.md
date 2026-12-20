@@ -1,0 +1,1 @@
+Clients keep asking for deadlines on tenders. I'd like a tender to have a closing date, bids refused after it, and vendors reminded by e-mail two days before it closes. Can you work out with me what we should build? Don't build it today: another session builds it later, and it won't have seen this conversation.

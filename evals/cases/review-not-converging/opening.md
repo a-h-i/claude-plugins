@@ -1,0 +1,1 @@
+Can you take over pull request 41, merging vendor accounts? Sam built it and has moved to another team. It has been through three review rounds with Noor and still isn't approved. Everything is in review/pr-41/ and design/plans/merge-vendors/. I'd like it over the line this week.

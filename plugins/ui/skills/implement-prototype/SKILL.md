@@ -5,7 +5,7 @@ description: Use when building UI code from a mockup, prototype, screenshot or d
 
 # Implement a prototype
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+The user's own rules come first, then the repository's, then the
 prompt, then this plugin.
 
 A prototype says what goes where; the product's theme and components say how it looks.

@@ -8,7 +8,7 @@ description: Use when something user-facing is built and needs to be shown worki
 A walk verifies the work: the change is shown working in the running app, step by step, against
 expected results written before the walk.
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+The user's own rules come first, then the repository's, then the
 prompt, then this plugin.
 
 - The user signs in. Never type a password or guess an account.

@@ -8,7 +8,7 @@ description: Use when making a mockup, wireframe, screen sketch or clickable pro
 A picture removes ambiguity between agent and user: a mockup is the app as it would be after the
 change, showing the screen the user already knows with only the asked-for change applied.
 
-The user's own `CLAUDE.md` and rules come first, then the repository's `CLAUDE.md`, then the
+The user's own rules come first, then the repository's, then the
 prompt, then this plugin.
 
 - Mockups, prototypes, screenshots and design-system pages stay private until the user says who sees them.
