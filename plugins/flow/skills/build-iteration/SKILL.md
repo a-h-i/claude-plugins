@@ -80,7 +80,7 @@ A change is verified when its evidence says so, not when it looks done:
 3. **It was run live,** where it can be: the command run, the request sent, the screen walked (`ui:demo-walk`, from `work/demo/<n>/demo.md`), against the real thing and not a stub. Each run is recorded in the iteration's issue as soon as it ends, with what was run and what was seen.
 4. **What no check could show is named,** with how it will be looked at.
 
-Then describe it as built, in the same pull request, so the plan never describes the present: move what was built to its pages as `groundwork:plan-folder` says under "When the work is done", cut it from `design.md`, `decisions.md` and `findings.md`, and update the iteration's issue. Complete the pull request's description (`groundwork:describe-pr`), with the live proofs and `Closes #<iteration's issue>`, mark it ready with the repository's hold label where it has one, and report with the evidence, the deviations, and what was not checked.
+Then describe it as built, in the same pull request, so the plan never describes the present: move what was built to its pages as `groundwork:plan-folder` says under "When the work is done", cut it from `design.md`, `decisions.md` and `findings.md`, and update the iteration's issue. Complete the pull request's description (`groundwork:describe-pr`), with the live proofs, `Closes #<iteration's issue>` and a `Closes` for each issue it resolves, mark it ready with the repository's hold label where it has one, and report with the evidence, the deviations, and what was not checked.
 
 ## Review, and changes
 

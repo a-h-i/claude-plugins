@@ -13,6 +13,8 @@ Titled `Plan: <goal>`, opened with the plan's folder.
 ```markdown
 **Outcome:** <one line>
 **Plan:** design/plans/<slug>/
+**Resolves:** #<n> (iteration <name>), … <or nothing>
+**Relates to:** #<n>, … <or nothing>
 **Now:** <where things stand, and the next step>
 **Needs you:** <each decision or review waiting for the human, and what it blocks; or nothing>
 
@@ -30,6 +32,7 @@ Opened when the iteration is next to be specified; until then it is a name in th
 ```markdown
 **Outcome:** <one line>
 **Scenarios:** <link>
+**Resolves:** #<n>, … <or nothing>
 
 - [x] <step> (<commit>)
 - [ ] <step>
@@ -38,6 +41,14 @@ Opened when the iteration is next to be specified; until then it is a name in th
 |---|---|---|---|
 | <what it shows> | passed / failed / not run | <commit> | <link to the comment> |
 ```
+
+## The issues a plan resolves
+
+The bugs, features and requests that exist apart from the plan. Search for them when the plan's issue is opened, and add one found later.
+
+- **Resolves:** the plan delivers all of what it asks for. **Relates to:** it touches it, or delivers a part.
+- **The pull request closes it, not the plan's issue:** GitHub acts on `Closes #<n>` only in a pull request or a commit. The pull request of the iteration that completes it carries `Closes #<n>` for it, beside the iteration's own; an earlier one that delivers a part carries `Refs #<n>`.
+- **When the plan closes,** each one under Resolves is closed, or gets a comment saying what is left and moves to Relates to.
 
 ## Comments
 

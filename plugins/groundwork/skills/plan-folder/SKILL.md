@@ -89,7 +89,7 @@ A plan describes what is not built yet, so it shrinks as parts are built: each c
 6. **A fact about the user's own setup** goes to the user's own rules or notes, not the repository.
 7. **Nothing outside the folder links into it** (`grep -rn 'plans/<slug>'`).
 
-Then remove the folder, close its issue, and say where each part went and what was dropped. Delete its `work/` after telling the user what is in it.
+Then remove the folder, check that the issues it resolves are closed, close its own issue, and say where each part went and what was dropped. Delete its `work/` after telling the user what is in it.
 
 ## Resuming
 
