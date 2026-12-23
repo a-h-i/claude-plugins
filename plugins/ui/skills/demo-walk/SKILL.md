@@ -62,7 +62,9 @@ Recording: <path>
    the tool can. Fill the Walk table as you go.
 4. A step that doesn't match is a finding for the work, reported with what was seen; don't fix
    code mid-walk.
-5. Hand over: the Walk table, the findings, and the recording's path.
+5. Record it at once where the work's proofs are kept, normally as a comment on its GitHub issue:
+   the commit, the starting state, the steps and the Walk table, without the recording.
+6. Hand over: the Walk table, the findings, and the recording's path.
 
 **No browser tool, or not a web app:** a CLI or TUI app gets the same walk in a terminal. With no
 way to drive the app, give the user the steps as a checklist with their expected results to run

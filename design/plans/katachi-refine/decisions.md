@@ -21,3 +21,11 @@
 - **Decided (Ahmed, 2026-12-20):** a skill carries the method, never the craft, and never forces a step-by-step paradigm on the model.
 - **Why:** the model already has the craft; guidance is a low rung of the mistake-proofing ladder, and the environment and the human's practice hold more.
 - **Rejected:** keeping the line as the main carrier of the method.
+
+## Where the state lives
+
+### Progress and live proofs are in GitHub issues
+
+- **Decided (Ahmed, 2026-12-23):** one issue per plan and a sub-issue per iteration: the state in the body, events and proofs as comments. Their format wins over a repository's issue templates, as they are not typical issues. GitHub only for the first version.
+- **Why:** the ledger was in the gitignored `work/`. The human and other agents couldn't follow it, and when a coordinator's workspace was deleted, live proofs had to be run again. Git removes a worktree holding ignored files without a warning.
+- **Rejected:** tracking the ledger in the repository (a commit for every update, on a branch that never merges, and lost when not pushed); other trackers, for now.

@@ -80,7 +80,7 @@ Everything that arrives, from the human or from a worker, is sorted before anyth
 - **A brief carries the outcome, the reasons, the limits and what is already known,** and leaves the path. It says that a raised problem is a good result, and names the skills the worker needs: `groundwork:testing` for anyone who writes or judges tests.
 - **A worker may lead a small team of its own,** with its own context and plan. It sends you one report for the team; you don't read its members' reports. How many teams run is a levelling question: the budget, the machines, and what the human must review.
 - Load `groundwork:agent-team` before spawning, and `groundwork:orca-workers` inside Orca.
-- **Keep the state in the plan's folder** (`groundwork:plan-folder`), so the work survives this conversation.
+- **Keep the state in the plan's GitHub issue** (`groundwork:plan-folder`), updated as it changes, so the work survives this conversation and this machine, and the human can follow it without asking.
 
 ## When a worker stops
 

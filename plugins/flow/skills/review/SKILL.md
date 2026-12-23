@@ -67,7 +67,7 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 - **Collect:** split comments into findings and grade each (BLOCKER, SHOULD-FIX, NOTE). Findings with one root cause or one fix are one item. Drop only feedback with no request, or a concern visibly fixed at the head, and say which.
 - **Verify at the head:** name the premises the claim rests on and settle each from the code or by running it. **CONFIRMED**, **REFUTED**, or **UNCERTAIN** with the premise nobody could check and what would settle it.
 - **Judge it against the scenarios, the design and the decisions,** not the code alone. A finding that contradicts one names the line.
-- **Write it in the review list** before acting: one row per root cause, with every thread that raised it. A cause that returns in a later round goes on its existing row, never a new one, so a cause back for the third time is seen. One list per pull request, at `design/plans/<name>/work/review/pr-<number>.md`, extended each round; its format is in `references/review-list.md`.
+- **Write it in the review list** before acting: one row per root cause, with every thread that raised it. A cause that returns in a later round goes on its existing row, never a new one, so a cause back for the third time is seen. One list per pull request, kept in one comment on it and edited each round; its format is in `references/review-list.md`.
 
 ## 4. Decide
 

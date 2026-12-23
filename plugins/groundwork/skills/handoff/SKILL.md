@@ -18,7 +18,7 @@ A thin brief saves nothing; its cost comes back as rework and review. A brief is
 - **What it decides and what it asks:** anything inside the plan is its own; anything that changes a decision, the scope or a contract comes back.
 - **The skills whose rules apply, by name.** A worker loads only what its brief names. For one that can't load a skill, paste the rules.
 - **How its work is checked,** and any agent it must start itself, asked for in so many words.
-- **The evidence to bring back,** and the file to write the report to.
+- **The evidence to bring back,** the file to write the report to, and the issue where progress and proofs go, when the work has one.
 - **For a team lead:** that it may lead up to four, and that it sends one report for the team.
 
 It leaves the path to the worker. Every brief also says, as rights and not as warnings:

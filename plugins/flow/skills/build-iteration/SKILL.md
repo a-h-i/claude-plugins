@@ -69,7 +69,7 @@ Step by step: the failing test first where the behaviour can be tested, the code
 - **After two failed attempts at one problem,** stop and prove the cause the way `flow:fix-bug` does.
 - **A flaw found in what you are building stops that work.** Don't finish the flawed version first.
 - **Leave what you touch a little better,** as `groundwork:handoff` says: the small repair is made on the way, a bad habit is never copied, and a larger problem or one in another part goes to your leader, not into the pull request.
-- A build that may outlive its context keeps its progress in `work/ledger.md`.
+- **Progress goes in the iteration's issue as it happens** (`groundwork:plan-folder`): each step with its commit, pushed first. The pull request is opened as a draft at the first commit, so the work can be followed.
 
 ## Verified
 
@@ -77,10 +77,10 @@ A change is verified when its evidence says so, not when it looks done:
 
 1. **Every acceptance test passes,** unchanged from what was approved.
 2. **The builder's own tests and the repository's checks pass.**
-3. **It was run live,** where it can be: the command run, the request sent, the screen walked (`ui:demo-walk`, from `work/demo/<n>/demo.md`), against the real thing and not a stub. Say what was run and what was seen.
+3. **It was run live,** where it can be: the command run, the request sent, the screen walked (`ui:demo-walk`, from `work/demo/<n>/demo.md`), against the real thing and not a stub. Each run is recorded in the iteration's issue as soon as it ends, with what was run and what was seen.
 4. **What no check could show is named,** with how it will be looked at.
 
-Then describe it as built, in the same pull request, so the plan never describes the present: move what was built to its pages as `groundwork:plan-folder` says under "When the work is done", cut it from `design.md`, `decisions.md` and `findings.md`, and mark the iteration built in the plan's README. Open the pull request with the repository's hold label where it has one (`groundwork:describe-pr`), and report with the evidence, the deviations, and what was not checked.
+Then describe it as built, in the same pull request, so the plan never describes the present: move what was built to its pages as `groundwork:plan-folder` says under "When the work is done", cut it from `design.md`, `decisions.md` and `findings.md`, and update the iteration's issue. Complete the pull request's description (`groundwork:describe-pr`), with the live proofs and `Closes #<iteration's issue>`, mark it ready with the repository's hold label where it has one, and report with the evidence, the deviations, and what was not checked.
 
 ## Review, and changes
 
