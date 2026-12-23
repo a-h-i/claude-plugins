@@ -17,7 +17,7 @@ holds; this file holds the routing the descriptions can't. One kind of work can 
 | write, plan or review a feature's code: complexity limits, shared helpers, validation, metric labels, log levels | `groundwork:code-conventions` |
 | a pull request description from commits or a PR | `groundwork:describe-pr` |
 | split a large pull request; plan, create, restack or merge stacked ones | `groundwork:stacked-prs` |
-| keep a long piece of work's decisions, questions, progress and findings in files; resume it | `groundwork:plan-folder` |
+| keep a long piece of work's decisions, questions and findings in files and its progress and proofs in GitHub issues; resume it | `groundwork:plan-folder` |
 | turn a problem found along the way into a follow-up ticket | `groundwork:follow-up-ticket` |
 | explain a flow, pipeline, layered architecture or interacting components as a picture | `groundwork:visualize` |
 | write, plan or review tests: what to test, at which level, mocks, integration tests, a live run | `groundwork:testing` |

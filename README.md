@@ -45,7 +45,7 @@ On recent Claude Code versions, one step also works:
 
 | Plugin | What it gives you |
 | :- | :- |
-| `groundwork` | `principles` (design principles, with A Philosophy of Software Design and Clean Code as two schools), `agent-team`, `handoff` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (one lead session that plans with you while workers build: handing over, questions, limits, cleanup), `code-conventions` (language-neutral code rules), `plan-folder` (work that outlives the context, kept in files), `follow-up-ticket` (problem-only tickets), `describe-pr`, `stacked-prs` (splitting work into stacked pull requests by feature, and running them with `gh stack`), `visualize`, `repo-layout` (sets up `design/` in a new project, or moves existing design docs and plans into it), `repo-docs` (where a documentation page goes, whether it should exist, and tidying a repository's docs), `testing` (what a test is evidence for, what to test and what not to, mocks, integration tests and live runs), `groundwork-router` |
+| `groundwork` | `principles` (design principles, with A Philosophy of Software Design and Clean Code as two schools), `agent-team`, `handoff` (the subagent's side: arguing, out-of-scope findings, the findings format), `orca-workers` (one lead session that plans with you while workers build: handing over, questions, limits, cleanup), `code-conventions` (language-neutral code rules), `plan-folder` (work that outlives the context: the plan in files, progress and live proofs in GitHub issues), `follow-up-ticket` (problem-only tickets), `describe-pr`, `stacked-prs` (splitting work into stacked pull requests by feature, and running them with `gh stack`), `visualize`, `repo-layout` (sets up `design/` in a new project, or moves existing design docs and plans into it), `repo-docs` (where a documentation page goes, whether it should exist, and tidying a repository's docs), `testing` (what a test is evidence for, what to test and what not to, mocks, integration tests and live runs), `groundwork-router` |
 | `ui` | `design-system` (a project's design system as a repo folder, or a small start with a brand kit for a new product), `mockups`, `implement-prototype` (code from a prototype on the product's theme), `demo-walk` |
 | `flow` | `line-lead` (the session you talk to: intake, the queue, pull, levelling, stop-the-line and the handover), `discover` (an idea or a question to an agreed outline, an answer, or a no), `plan-iterations` (the outline to architecture and iterations), `specify` (an iteration's scenarios, approved by you before it is built), `fix-bug` (a bug from report to proven cause to fix, or to a plan when the fix is large), `build-iteration`, `review` (one loop for a built change: intent first, rounds, every finding verified whoever raised it, what keeps coming up fed back), `validate` (whether the outcome of accepted work occurred, with its evidence), `improve` (one small change to the system, at the highest place that can hold it, when something cost attention twice) |
 
@@ -66,9 +66,12 @@ design/
   research/              facts about tools and providers, with their sources
   not-doing.md           ideas decided against, and what would reopen them
   plans/<name>/          what is not built yet: outline, design, decisions, iteration plans
-    work/                gitignored: ledgers, raw reports, mockups, demo scripts, review lists
+    work/                gitignored scratch: raw reports, mockups, demo scripts
 docs/                    how to use, run and work on what is built
 ```
+
+Progress is in GitHub issues: one per plan with the current state, a sub-issue per iteration with its
+steps and live proofs. Review lists are a comment on the pull request.
 
 Each iteration's pull request moves what it built from the plan into `design/` and `docs/`; the last
 one removes the plan. A repository that documents its own layout keeps it.

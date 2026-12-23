@@ -21,11 +21,13 @@ code a worker owns, and the user never has to manage a worker.
 the place to find out what we want. The spec is a brief as `groundwork:handoff` describes, with
 two things Orca needs:
 
-- the plan or the proven cause as a path on the branch the worker starts from;
+- the plan or the proven cause as a path on the branch the worker starts from, and the number of the
+  issue its progress and proofs go to;
 - any subagent it must start, asked for in so many words, as Orca's preamble forbids subagents the
   task doesn't ask for: "Before `worker_done`, this task asks you to start a read-only review
-  subagent on your diff, which loads `groundwork:principles` and `groundwork:handoff`. Check each
-  finding in the code, fix what holds, and run the tests." Add its model, from another family
+  subagent on your diff, which loads `groundwork:principles` and `groundwork:handoff`. Post its
+  report unchanged on the pull request, also when it found nothing. Then check each finding in the
+  code, fix what holds, and run the tests." Add its model, from another family
   than the worker's where one is installed (`--agent codex`, for one).
 
 Commit what it needs first, then start it in its own worktree from that branch: `--worktree new-child
@@ -34,8 +36,9 @@ the user's choice for that kind of work, else the one in `groundwork:agent-team`
 worker's branch is the only one for that work: a decision that changes goes to the worker, which
 brings it into the plan with the code.
 
-**Keep a board** in the work's `ledger.md`, so it survives a compaction: one row per worker with its
-task, dispatch id, worktree, branch, state, and what it waits for. After starting workers, tell the
+**Keep the board** in the plan's GitHub issue (`groundwork:plan-folder`), so it survives a compaction
+or a lost workspace: one row per worker with its task, dispatch id, worktree, branch, state, and what
+it waits for. After starting workers, tell the
 user in one line what went out, and go on with the conversation. Never poll; Orca wakes you.
 
 **When a worker asks:** answer from the plan, the decisions and the code when they settle it, and say
@@ -69,7 +72,9 @@ A worker leads a team only when its spec says "may lead a team of up to N worker
 
 A worker stays until its pull request is merged or dropped, for the review's changes. Once a
 coordinator will send a worker no more follow-ups, it cleans up what it started, and a
-worker does so before its own `worker_done`:
+worker does so before its own `worker_done`. First check each worktree to be removed: its commits are
+pushed, its progress and proofs are in the issue, and `git status --short --ignored` shows nothing
+still needed, since git deletes ignored files without a warning. Then:
 
 1. `orca orchestration worker-release --dispatch <id>`, then follow the receipt.
 2. `orca worktree rm --worktree <selector>` for the worktree the run made; `--delete-branch` only

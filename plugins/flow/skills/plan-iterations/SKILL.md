@@ -48,7 +48,7 @@ Write `design.md`, starting with `Status: draft`:
   - **Shown by:** what someone will be able to do or see, in a line. Its scenarios come later.
   - **Watch:** what a builder could get wrong, and the mockup when it has a screen (`ui:mockups`).
 
-  An iteration is a vertical slice through every layer it needs; by default one tracker item and one pull request. Cut or merge an iteration with no outcome of its own. One that grows an outcome not yet shown waits for that signal, unless the user decides otherwise; it gets one line and "designed when it is reached". An open question only a trial can settle is a spike, first: its outcome is the answer, within a time limit.
+  An iteration is a vertical slice through every layer it needs; by default one issue and one pull request. Cut or merge an iteration with no outcome of its own. One that grows an outcome not yet shown waits for that signal, unless the user decides otherwise; it gets one line and "designed when it is reached". An open question only a trial can settle is a spike, first: its outcome is the answer, within a time limit.
 - **Calls made without the user,** numbered.
 - **Left to the builder.**
 
@@ -68,4 +68,4 @@ Before asking: a design that rests on a risky step has had that step tried in a 
 
 Commit the plan to its branch and open its pull request as a draft (`groundwork:describe-pr`), so the user can review it there or here. Show it in short, on about a page: the architecture, the choices that are costly to reverse with the alternative turned down, the iterations in a line each, the review's open points with your recommendation, and the calls you made. That is what the human approves, not a plan document read line by line. They decide; revise, and on a yes set `Status: approved <YYYY-MM-DD>` and mark the pull request ready. The user merges it.
 
-Then offer one tracker item per iteration that is designed, if there is a tracker, with the text shown first. The next step is `flow:specify` for iteration 1, and only for iteration 1.
+Then put the iterations in the plan's issue (`groundwork:plan-folder`); each gets its own sub-issue when it is next to be specified. The next step is `flow:specify` for iteration 1, and only for iteration 1.

@@ -64,7 +64,7 @@ These are not evidence of the outcome: the tests pass, the demo went well, it wa
 Once the answer is agreed:
 
 1. Record it in the area page where it explains a choice ("kept because …", "removed because …"), or in `design/not-doing.md` for something given up.
-2. Close the plan as `groundwork:plan-folder` says under "When the work is done", and remove its folder. The pull request says where each part went and what was dropped.
+2. Close the plan as `groundwork:plan-folder` says under "When the work is done", and remove its folder and close its issue, which stays open until then. The pull request says where each part went and what was dropped.
 3. Tell the human what it cost in their attention, where that was tracked, next to what it gave.
 
 **Given up on purpose** is also a close: the human decides an outcome is no longer worth looking for, and the plan's last commit says so.

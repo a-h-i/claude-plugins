@@ -41,7 +41,8 @@ Nothing else: no empty folders and no placeholder pages. The rest appears with t
 | Facts about a tool or a provider | `design/research/<subject>.md` |
 | An idea turned down | an entry in `design/not-doing.md` |
 | A design system | `design/system/`, with the `ui` plugin's design-system skill when it is installed |
-| Ledgers, raw reports, mockups, review lists | the plan's `work/` |
+| Ledgers and progress of work still open | the plan's GitHub issue (`groundwork:plan-folder`) |
+| Raw reports, mockups | the plan's `work/` |
 | How to use, run or deploy what is built | stays in `docs/`; offer `groundwork:repo-docs` to tidy it, as a separate change |
 
 - **Check "finished" in the code,** not in the plan's own status. Where you can't tell, say so and ask.
