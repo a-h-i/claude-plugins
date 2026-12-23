@@ -57,8 +57,17 @@ The reviewer checks, against the intent:
 - **What was built is described** in `design/` and `docs/` as built, and cut from the plan.
 - **The builder's deviations,** judged, not trusted.
 - **What could be left a little better:** a small improvement to what the change touches is suggested as a NOTE, and what the reviewer saw beyond the change is said, for the queue and not for this pull request.
+- **What the change could do without:** a guard another already gives, an option nobody asked for, a rule or a test that holds nothing. A removal is a finding like any other.
 
-Every finding is checked in the code before it is kept. **Every round is posted on the pull request, always,** as the record, also when it is reported to the builder, the line lead or anyone else, and also when it found nothing. It is one review (`COMMENT`, as GitHub refuses an approval or a change request from the author's own account): a comment per finding at its `file:line`, opening with its grade and source, then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict, a count by grade, the commit reviewed and what was checked. A finding with no line in the diff goes in the body.
+Every finding is checked in the code before it is kept.
+
+**A finding whose fix adds something says what it costs.** A reviewer does not pay for a guard it asks for, so left alone review only ever adds. For a new check, confirmation, flag, rule, test or page, the finding names:
+
+- the risk by what it would do here, not by its kind: "an operator could erase the wrong host by mistake", not "this erases data";
+- what already covers it, read in the code and in `decisions.md`. When that is enough, there is no finding;
+- what the addition costs whoever uses the thing or changes it next.
+
+**Every round is posted on the pull request, always,** as the record, also when it is reported to the builder, the line lead or anyone else, and also when it found nothing. It is one review (`COMMENT`, as GitHub refuses an approval or a change request from the author's own account): a comment per finding at its `file:line`, opening with its grade and source, then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict, a count by grade, the commit reviewed and what was checked. A finding with no line in the diff goes in the body.
 
 - **It is posted before anyone triages it,** in the reviewer's own words. Where the reviewer can't post, whoever started it posts its report unchanged.
 - **This holds for every review of the change:** the single reviewer of a tiny one, a second read, a reading of the design.
@@ -71,6 +80,7 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 - **Collect:** split comments into findings and grade each (BLOCKER, SHOULD-FIX, NOTE). Findings with one root cause or one fix are one item. Drop only feedback with no request, or a concern visibly fixed at the head, and say which.
 - **Verify at the head:** name the premises the claim rests on and settle each from the code or by running it. **CONFIRMED**, **REFUTED**, or **UNCERTAIN** with the premise nobody could check and what would settle it.
 - **Judge it against the scenarios, the design and the decisions,** not the code alone. A finding that contradicts one names the line.
+- **Weigh what it adds against what it costs.** A guard on a risk that is already covered is answered with what covers it, not built. A finding that reopens a recorded decision is answered with the decision's line, and goes to the human only with a fact the decision did not have.
 - **Write it in the review list** before acting: one row per root cause, with every thread that raised it. A cause that returns in a later round goes on its existing row, never a new one, so a cause back for the third time is seen. One list per pull request, kept in one comment on it and edited each round; its format is in `references/review-list.md`.
 
 ## 4. Decide
@@ -102,7 +112,7 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 **Two rounds is what a change normally needs; it is not a limit.** After the second, the builder and the reviewer each judge whether the loop is converging:
 
 - **Converging:** fewer and smaller findings each round, each fix closing its thread. Go on.
-- **Not converging:** the count of blockers has not fallen, the same root cause is back in a neighbouring case, the same finding is back in other words, a fix opens as many findings as it closes, fixes arrive faster than the findings could have been understood, the two readings are no closer than a round ago, or the findings have moved from the change to the design. Pull the cord: no fix to the code closes a finding about the design.
+- **Not converging:** the count of blockers has not fallen, the same root cause is back in a neighbouring case, the same finding is back in other words, a fix opens as many findings as it closes, each round asks for one more guard on a risk the last round already guarded, fixes arrive faster than the findings could have been understood, the two readings are no closer than a round ago, or the findings have moved from the change to the design. Pull the cord: no fix to the code closes a finding about the design.
 
 Either may pull it, at any round, and says which sign it saw. The line lead answers first: a contested finding gets both readings side by side, a design problem goes back to the design, a change too large to converge is split. What is the human's goes to them.
 
