@@ -1,6 +1,6 @@
 {
   "name": "groundwork",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Engineering principles as grounding, with A Philosophy of Software Design and Clean Code as two schools, language-neutral code conventions, rules for briefing and running subagent teams and Orca workers, a plan folder that long work is kept in and resumed from, problem-only follow-up tickets, visual explanations of flows and architectures, visual pull request descriptions, stacked pull requests, where a repository's design and docs pages go and how they stay true, a testing philosophy, and a router between them.",
   "author": { "name": "Ahmed Ismail" },
   "license": "GPL-3.0-only",
