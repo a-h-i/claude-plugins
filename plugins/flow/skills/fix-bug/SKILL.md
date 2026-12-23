@@ -64,7 +64,7 @@ Then look around it:
 1. Turn the reproduction into a test and see it fail for the right reason (`groundwork:testing`). It exercises the behaviour that broke, not that an option was passed.
 2. Fix the cause, in one change, with nothing else in it. Fix the other places that share it too, each with a test, or say why not.
 3. Run that test, the original reproduction and the tests around the change, and run the fix live where it can be. Remove what you added to diagnose.
-4. One read-only reviewer on the diff, from another model family where one is installed.
+4. One read-only reviewer on the diff, from another model family where one is installed. Its report is posted on the pull request, unchanged, also when it found nothing (`groundwork:handoff`).
 
 **If it doesn't work,** undo it and go back to step 3 with what it taught you. After two failed fixes, stop the line: say what each one ruled out, and question the design rather than trying a third.
 

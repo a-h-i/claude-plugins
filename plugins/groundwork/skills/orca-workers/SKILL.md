@@ -25,8 +25,9 @@ two things Orca needs:
   issue its progress and proofs go to;
 - any subagent it must start, asked for in so many words, as Orca's preamble forbids subagents the
   task doesn't ask for: "Before `worker_done`, this task asks you to start a read-only review
-  subagent on your diff, which loads `groundwork:principles` and `groundwork:handoff`. Check each
-  finding in the code, fix what holds, and run the tests." Add its model, from another family
+  subagent on your diff, which loads `groundwork:principles` and `groundwork:handoff`. Post its
+  report unchanged on the pull request, also when it found nothing. Then check each finding in the
+  code, fix what holds, and run the tests." Add its model, from another family
   than the worker's where one is installed (`--agent codex`, for one).
 
 Commit what it needs first, then start it in its own worktree from that branch: `--worktree new-child

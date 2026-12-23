@@ -83,7 +83,7 @@ Evidence: what you read or ran, with file:line.
 Fix: one line.
 ```
 
-**BLOCKER**: wrong behaviour, a security hole, or data loss. **SHOULD-FIX**: a broken repository rule or a defect that will cost later. **NOTE**: everything else. With nothing to report: `No findings`, plus what was checked. A source that grades differently (Critical / Important / Minor) maps onto these three in order.
+**BLOCKER**: wrong behaviour, a security hole, or data loss. **SHOULD-FIX**: a broken repository rule or a defect that will cost later. **NOTE**: everything else. With nothing to report: `No findings`, plus what was checked. **A review of a change that has a pull request is always posted there too,** as the record, whoever else it is reported to: by the reviewer, or unchanged by whoever started it when the reviewer can't post. A source that grades differently (Critical / Important / Minor) maps onto these three in order.
 
 ## Receiving a report
 

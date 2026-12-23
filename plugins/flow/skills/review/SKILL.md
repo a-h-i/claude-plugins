@@ -58,7 +58,11 @@ The reviewer checks, against the intent:
 - **The builder's deviations,** judged, not trusted.
 - **What could be left a little better:** a small improvement to what the change touches is suggested as a NOTE, and what the reviewer saw beyond the change is said, for the queue and not for this pull request.
 
-Every finding is checked in the code before it is kept. The round is posted as one review on the pull request: a comment per finding at its `file:line`, opening with its grade and source, then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict and a count by grade.
+Every finding is checked in the code before it is kept. **Every round is posted on the pull request, always,** as the record, also when it is reported to the builder, the line lead or anyone else, and also when it found nothing. It is one review (`COMMENT`, as GitHub refuses an approval or a change request from the author's own account): a comment per finding at its `file:line`, opening with its grade and source, then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict, a count by grade, the commit reviewed and what was checked. A finding with no line in the diff goes in the body.
+
+- **It is posted before anyone triages it,** in the reviewer's own words. Where the reviewer can't post, whoever started it posts its report unchanged.
+- **This holds for every review of the change:** the single reviewer of a tiny one, a second read, a reading of the design.
+- **One exception:** in a public repository, a vulnerability in code already released goes to the line lead privately, and the review says only that a finding was withheld.
 
 ## 3. Every finding, whoever raised it
 

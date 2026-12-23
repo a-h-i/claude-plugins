@@ -34,7 +34,7 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 | | Who builds | Before the build | Review |
 |---|---|---|---|
 | **Ordinary** (the default) | one worker | nothing more | `flow:review` |
-| **Tiny:** one file, no design change | one worker, or you | nothing more | one read-only review subagent, started by the builder |
+| **Tiny:** one file, no design change | one worker, or you | nothing more | one read-only review subagent, started by the builder, who posts its report on the pull request |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | one worker, on the strongest model | a reviewer reads the builder's plan against the code | `flow:review`, then the human's own read of the risky parts |
 | **Large:** more than one context can build | a team lead with a worker per independent part | as risky, or go back and split the iteration | as risky |
 
