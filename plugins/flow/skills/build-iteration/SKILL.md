@@ -26,7 +26,7 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 ## Before building
 
 - **The design is approved,** and still true. If the code or an earlier iteration has made a line of it wrong, that goes to the human first.
-- **The scenarios are approved** (`flow:specify`), and their acceptance tests exist and fail for the right reason.
+- **The scenarios are approved** (`flow:specify`), and their acceptance tests, where `flow:specify` wrote any, exist and fail for the right reason.
 - **The previous iteration is accepted.** While its review is open, this one may be specified but not built: every fix there would have to be carried here.
 
 **Size it,** and say which in one line; the human can overrule it.
@@ -75,9 +75,9 @@ Step by step: the failing test first where the behaviour can be tested, the code
 
 A change is verified when its evidence says so, not when it looks done:
 
-1. **Every acceptance test passes,** unchanged from what was approved.
+1. **Every acceptance test passes,** unchanged from what was approved. Where there is none, the builder's test is what review reads against the scenario.
 2. **The builder's own tests and the repository's checks pass.**
-3. **It was run live,** where it can be: the command run, the request sent, the screen walked (`ui:demo-walk`, from `work/demo/<n>/demo.md`), against the real thing and not a stub. Each run is recorded in the iteration's issue as soon as it ends, with what was run and what was seen.
+3. **It was run live,** where it can be and a real run could show what the tests did not: the command run, the request sent, the screen walked (`ui:demo-walk`, from `work/demo/<n>/demo.md`), against the real thing and not a stub. Each run is recorded in the iteration's issue as soon as it ends, with what was run and what was seen.
 4. **What no check could show is named,** with how it will be looked at.
 
 Then describe it as built, in the same pull request, so the plan never describes the present: move what was built to its pages as `groundwork:plan-folder` says under "When the work is done", cut it from `design.md`, `decisions.md` and `findings.md`, and update the iteration's issue. Complete the pull request's description (`groundwork:describe-pr`), with the live proofs, `Closes #<iteration's issue>` and a `Closes` for each issue it resolves, mark it ready with the repository's hold label where it has one, and report with the evidence, the deviations, and what was not checked.

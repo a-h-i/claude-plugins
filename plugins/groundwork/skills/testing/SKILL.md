@@ -48,6 +48,8 @@ A test an agent wrote for its own work is weak evidence: it shares the author's 
 | Changed by | its author, with the human's yes | the builder, freely |
 | Evidence for | accepted | verified |
 
+The second author is for a requirement that could be misread. Where the outcome fits in a line and the builder's test states it as plainly, no acceptance test is written, and review reads that test against the scenario.
+
 - **The builder never changes an acceptance test.** One it thinks is wrong stops the line.
 - **A disagreement between the two is a finding:** a defect, or an ambiguity in what was wanted.
 - **A scenario runs at the lowest level that still shows its outcome.** Not every one needs the whole system.
@@ -66,9 +68,9 @@ An integration test checks our assumption, not the dependency. Whether one is wr
 
 ## A live run
 
-Tests run on fixtures and mocks. A change to what runs on something real is run on something real before it merges.
+Tests run on fixtures and mocks. A change to what runs on something real is run on something real before it merges. A live run checks a belief the tests hold about something real: ask what a real run could show that the tests did not.
 
-- **The change says how it was proven:** the run and its result, or "no" with the reason and what would prove it.
+- **The change says how it was proven:** the run and its result, or "no" with the reason and what would prove it. "No" also fits a change where everything new is computed by our own code and a test ran that code for real.
 - **What can't behave differently when run needs none:** documentation, static checks, the tests' own machinery.
 - **What a live run showed that a test missed goes back into that test,** with its reason, so the next change can't lose it.
 - **Each run keeps to itself:** its own machine, namespace or folder, removed when it ends.
