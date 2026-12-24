@@ -1,65 +1,51 @@
 ---
 name: agent-team
-description: Use when deciding who does a piece of work (a script, you, a subagent, a worker or the human), how many agents run at once, whether a worker leads a team of its own, which model each agent gets, or who reviews whom; when spawning, naming or resuming agents; or when asking for an independent second opinion. How they are briefed and how they report is groundwork:handoff.
+description: Use when leading agents - deciding whether a piece of work is worth doing and who does it (a script, you, a subagent, a worker or the human), how many run at once, which model each gets and who reviews whom; when writing a brief or asking for an independent read; or when a worker stops or reports back. The worker's own side, and the format of findings, are groundwork:handoff.
 ---
 
 # Agent team
 
-The user's own rules come first, then the repository's, then the prompt, then this plugin: a model, a naming scheme or a limit the user has set wins.
+You lead the agents you start, and you are the only link between them. The user's own rules win over this page, then the repository's.
 
-The session that starts an agent is its **leader**, and the only link between the agents it started. What a brief and a report hold is `groundwork:handoff`.
+## Before anyone starts
 
-## Who does the work
+**Is it worth doing at this size?** A worker builds what the brief asks for, and builds it well, so a brief for too much comes back as too much, finished and tested. Count how often the problem occurs, look for what already does the job, and ask what the smallest version is that would show the outcome.
 
-Every agent costs a fresh context, a brief and a report to read, so each needs a reason from this table.
+Then who does it. Every agent costs a brief, a fresh context and a report to read.
 
 | Who | When |
 |---|---|
-| **A script** | The step must come out the same every time: a check, a gate, a transformation, a repeated command. It can join CI |
-| **You** | Everything decided with the human; reading the code that needs; a change of a few lines nobody else owns |
-| **A subagent** | You need an answer, not a change: an independent review, or reading so broad that only its conclusion belongs in your context |
-| **A worker** (a session of its own, in its own worktree) | Work that changes code from something already agreed, work that outlives your context, work the human wants to watch |
+| **A script** | It must come out the same every time |
+| **You** | What is decided with the human, and a change of a few lines nobody else owns |
+| **A subagent** | You need an answer, not a change |
+| **A worker,** a session in its own worktree | A change already agreed, or work that outlives your context |
 | **The human** | Intent, value, taste, risk, the final call |
 
-- **A step-by-step procedure written for an agent is a sign of the wrong worker.** The steps that must be the same each time go to a script; the rest is given as a purpose.
-- **No worker harness here:** you build, one thing at a time. Subagents don't build.
-- **Variation is a tool.** Two independent reads differ, which is what makes the second worth having. A failed attempt is tried again fresh instead of patched.
+- **Four at once is the most you lead,** since you read every report. Most work needs none or one.
+- **A worker may lead a team** when its brief says so, and answers for it with one report. Its members start no workers.
+- **One writer per worktree,** and no two agents on the same files or on an interface one of them is still deciding.
+- **Every agent gets a model on purpose:** the smallest for fetching and known searches, the middle for recon and for building from a plan, the strongest for review and wherever a mistake can't be undone. Never by the quota that is left.
+- **A reviewer comes from another model family than the author,** where one is installed (`references/models.md`): one family tends to miss the same things. Another vendor's model receives the code it reviews: a rule of the user or the repository on that wins.
 
-## Teams
+## The brief
 
-- **Four per leader.** A leader directs at most four agents at once, subagents and workers together, counting only those that report to it, so that it can read every report. Four is a ceiling: most work needs none or one. An agent that has reported and waits doesn't count.
-- **A worker may lead a team of its own** when its brief says so: its own four, its own context and its own plan. Two teams under one line lead run in parallel or staggered.
-- **A team sends one report.** The team lead reads its members' reports, checks them and answers for the result. The leader above never reads a member's report.
-- **Three levels:** the lead the human talks to, a team lead, its members. A member starts no workers; it may run one read-only subagent, such as the reviewer of its diff.
-- **How many teams run is not a number.** It is bounded by the item's budget, by CI and machines, by what is shared, and by what the human must review.
-- **More lanes than four:** merge related ones, drop the weakest, or queue the rest. Act on a finished report before filling its place.
+Write what the worker can't find out, and point at the rest:
 
-## Keeping apart
+- **who it is and whom it answers to,** and where it may write;
+- **the outcome and the reason for it,** so that it can judge the case you did not foresee;
+- **what is settled already,** as paths and links, not retold;
+- **the limits:** what to leave alone, what is dangerous here, who works next to it;
+- **the skills and the pages of the repository to follow, by name.** A worker loads only what its brief names: always `groundwork:handoff`, and for a review the review guidance that the repository and the installed plugins already have, not a list of your own;
+- **the evidence to bring back,** and where the report goes.
 
-- **One writer per worktree,** whoever it is.
-- **Two agents at once need independent work:** no shared files, and no interface one of them is still deciding.
-- **What can't be kept apart is taken one at a time,** and a restart or a change to something shared is announced before and after.
+Leave out the steps. A procedure written for an agent is a script that was not written, or a path that was the worker's to choose. For an agent that can't load a skill, paste the part it needs.
 
-## Starting and resuming
+**An independent read** gets the material and the question, never your verdict, your suspicion or a number of findings to reach: a reviewer given a conclusion returns it confirmed. For a contested choice, let one agent make the case and a second answer each point with keep, concede or shrink. What stays open goes to the human, both readings side by side.
 
-- **Start only the lanes the work touches.** A lane is one concern: a reading of the design, an area of code, a specialist. Before the first start, tell the human in one line which lanes, which model each gets, and why.
-- **Name every agent** after its lane or role (`recon-<area>`, `verifier`), and resume it by name for its next turn. Start a new one only when it failed or its context is spent.
-- **Several at once start together,** so they run in parallel.
-- **An agent that needs another lane** asks its leader, which puts the question to that lane and brings back the answer.
+## When it comes back
 
-## Models
-
-Give every agent a model on purpose. Roles, when the user has set none:
-
-| Work | Tier |
-|---|---|
-| Fetching a page, reading a thread, listing files, a search with a known target | the smallest |
-| Recon, searches, building from an agreed plan | the middle |
-| Building where a mistake can destroy data or can't be undone, or where the design still has open ends: locks, transactions, authorization, data crossing tenants, a migration, a cutover | the strongest, with the risky rule written into the brief |
-| Reviewing a plan or a finished branch, an audit, a bug one attempt failed to fix | the strongest |
-
-- **When unsure,** one tier up for review, one tier down for search.
-- **A model is chosen for the task, never for the quota that is left.** When the strongest is out of reach, risky work waits, or the human decides to go on with what there is.
-- **A reviewer comes from another model family than the author,** when one is installed: models of one family tend to miss the same things. With several reviewers, mix the families.
-- **Use what is there.** `references/models.md` lists the families and harnesses and how to see which are installed. One that is missing is skipped, without a word.
-- **Another vendor's model receives the code it reviews.** The user's or the repository's rule on that wins.
+- **A stop is thanked and answered.** Most need a fact or a recorded decision, not the human.
+- **A report is a claim.** Check the evidence, the files it changed and the required checks yourself, and read the code where the risk is.
+- **A finding is a claim too.** Confirm it in the code, and weigh what its fix adds against what the risk would do here, before you pass it on. Accepting a risk, and saying so, is an answer.
+- **When each round makes the change larger, stop,** and go back to what it is for.
+- **When a worker fails twice, look at your brief first.** What it says hindered it is acted on or answered, and so is what it saw beyond the brief.
