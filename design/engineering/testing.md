@@ -39,6 +39,10 @@ internal tests, accepted on the external ones.
 Test-driven development runs in two loops with two owners, so that what is wanted is written down by
 someone other than the one who builds it.
 
+The second owner is for a requirement that could be misread. Where the outcome fits in a line and the
+implementer's test states it as plainly, no external test is written, and review reads that test
+against the scenario. A scenario says what is new, not what the code below already has tests for.
+
 | | External | Internal |
 |---|---|---|
 | Owner | A specification agent | The implementer |

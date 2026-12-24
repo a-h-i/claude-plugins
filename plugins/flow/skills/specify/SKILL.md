@@ -44,7 +44,8 @@ Given, when, then is the shape. No tool is required for it. They are saved in th
 - **One behaviour each,** as someone outside would observe it. It names no selector, table, function or file.
 - **A scenario the human can't read has failed.** Use the words they use.
 - **Cover what the outcome needs and what would hurt:** the first use, the refusals (who may not, what is invalid), the failure someone will meet, and what must not change for those who use it today.
-- **In proportion.** A handful for most iterations. Not every input: the builder's own tests cover the parts.
+- **A scenario says what is new.** It does not restate what the code below already does and has tests for.
+- **In proportion.** A handful for most iterations, and one where the change is one behaviour. Not every input: the builder's own tests cover the parts.
 - **What no test can show is listed apart,** with how it will be looked at instead: a live run, a demo, a measurement after release.
 
 ## The human's yes
@@ -60,6 +61,8 @@ The human changes, adds or cuts. Their yes is recorded on the iteration's plan. 
 ## Making them hold
 
 **Try the proof before asking for the yes.** For each scenario and each live run it names, check that it can be run at all with what exists: the command, the environment, the version. A proof that can't be run is a gap in the design, found now and not three review rounds in.
+
+An acceptance test is for a requirement that could be misread. Where the outcome fits in a line and the builder's test would state it as plainly, write none: say so to the human, and the reviewer reads the builder's test against the scenario.
 
 1. **Write each scenario as an acceptance test** through the outer interface, in the repository's own test framework, failing for the right reason before the build.
 2. **Keep them where the builder can't change them:** a path a permission, a hook or a required check protects. Name what enforces it; a rule in a brief is not enough. Where nothing can enforce it yet, say so to the human, and have the reviewer compare the scenarios with the approved text.

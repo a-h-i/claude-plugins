@@ -48,26 +48,29 @@ A test an agent wrote for its own work is weak evidence: it shares the author's 
 | Changed by | its author, with the human's yes | the builder, freely |
 | Evidence for | accepted | verified |
 
+The second author is for a requirement that could be misread. Where the outcome fits in a line and the builder's test states it as plainly, no acceptance test is written, and review reads that test against the scenario.
+
 - **The builder never changes an acceptance test.** One it thinks is wrong stops the line.
 - **A disagreement between the two is a finding:** a defect, or an ambiguity in what was wanted.
 - **A scenario runs at the lowest level that still shows its outcome.** Not every one needs the whole system.
 
 ## Mocks and real things
 
-A mock serves the system under test, never the test.
+A mock is a belief about something the test did not run. It is sound when something else holds that belief: a type the compiler checks, the replaced part's own tests, real output, an integration test. It earns its place when running the real thing would cost the test more than the belief does.
 
-- **What we own and can run is used for real:** our database, our queue, our other modules.
-- **A mock stands in for what we don't own or can't run the same way twice:** a provider, the clock, randomness, email, payment. It sits at the edge, prints what the real thing prints and fails the way it fails, and is one shared fake, not rebuilt per test.
+- **Test the part that holds the new behaviour,** not the command above it with all it needs.
+- **Between our own parts, either is sound.** Run the real part where that is cheap. Replace it where its own tests hold its behaviour and a type holds its signature; the mock answers as that contract says. Where nothing holds the signature, as between two scripts, run the parts together.
+- **A mock stands in for what can't run here safely, cheaply or the same way twice:** a provider, the clock, randomness, email, payment. It prints what the real thing prints and fails the way it fails, and is one shared fake, not rebuilt per test.
 - **A mock holds what we believe about a dependency.** Where that belief isn't backed by documentation, only a run against the real thing checks it.
-- **Adding a mock to make a test pass is weakening a check.**
+- **Adding a mock to make a failing test pass is weakening a check.** A mock a new test is designed around is not that.
 
 An integration test checks our assumption, not the dependency. Whether one is written depends on how far the dependency can be trusted: `references/kinds-of-test.md`.
 
 ## A live run
 
-Tests run on fixtures and mocks. A change to what runs on something real is run on something real before it merges.
+Tests run on fixtures and mocks. A change to what runs on something real is run on something real before it merges. A live run checks a belief the tests hold about something real: ask what a real run could show that the tests did not.
 
-- **The change says how it was proven:** the run and its result, or "no" with the reason and what would prove it.
+- **The change says how it was proven:** the run and its result, or "no" with the reason and what would prove it. "No" also fits a change where everything new is computed by our own code and a test ran that code for real.
 - **What can't behave differently when run needs none:** documentation, static checks, the tests' own machinery.
 - **What a live run showed that a test missed goes back into that test,** with its reason, so the next change can't lose it.
 - **Each run keeps to itself:** its own machine, namespace or folder, removed when it ends.
@@ -89,4 +92,4 @@ Code that can destroy data, or act where there is no way back, decides in a pure
 
 ## Never, to get a change through
 
-Weaken an assertion, skip or delete a failing test, add a mock, loosen a check, or change an acceptance test. Each is a reason to stop and say so.
+Weaken an assertion, skip or delete a failing test, add a mock so that a failing test passes, loosen a check, or change an acceptance test. Each is a reason to stop and say so.

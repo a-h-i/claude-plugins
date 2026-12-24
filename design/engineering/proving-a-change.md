@@ -19,13 +19,16 @@ list. Its test-writing guide and its page on live proofs are where several rules
 ## Proving a change live
 
 Tests run on fixtures and mocks. A change to what runs on something real is run on something real
-before it merges.
+before it merges. A live run checks a belief the tests hold about something real, so the question
+before one is what a real run could show that the tests did not.
 
 - **The proof is part of the iteration.** What makes the iteration done names the run, where it runs
   and the result that counts. It is agreed before the build, so it is an external criterion, as a
   scenario is.
 - **The change says how it was proven:** the run and its result, or "no" with the reason and what
-  would prove it. "No" is for a change nothing at hand can run.
+  would prove it. "No" is for a change nothing at hand can run, or for one where a real run
+  could show nothing the tests did not: everything new is computed by our own code, and a test ran
+  that code for real.
 - **What can't behave differently when run needs none:** documentation, static checks, the tests'
   own machinery.
 - **A reviewer counts a missing proof as a finding.**
