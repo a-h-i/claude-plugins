@@ -54,12 +54,13 @@ A test an agent wrote for its own work is weak evidence: it shares the author's 
 
 ## Mocks and real things
 
-A mock serves the system under test, never the test.
+A mock is a belief about something the test did not run. It is sound when something else holds that belief: a type the compiler checks, the replaced part's own tests, real output, an integration test. It earns its place when running the real thing would cost the test more than the belief does.
 
-- **What we own and can run is used for real:** our database, our queue, our other modules.
-- **A mock stands in for what we don't own or can't run the same way twice:** a provider, the clock, randomness, email, payment. It sits at the edge, prints what the real thing prints and fails the way it fails, and is one shared fake, not rebuilt per test.
+- **Test the part that holds the new behaviour,** not the command above it with all it needs.
+- **Between our own parts, either is sound.** Run the real part where that is cheap. Replace it where its own tests hold its behaviour and a type holds its signature; the mock answers as that contract says. Where nothing holds the signature, as between two scripts, run the parts together.
+- **A mock stands in for what can't run here safely, cheaply or the same way twice:** a provider, the clock, randomness, email, payment. It prints what the real thing prints and fails the way it fails, and is one shared fake, not rebuilt per test.
 - **A mock holds what we believe about a dependency.** Where that belief isn't backed by documentation, only a run against the real thing checks it.
-- **Adding a mock to make a test pass is weakening a check.**
+- **Adding a mock to make a failing test pass is weakening a check.** A mock a new test is designed around is not that.
 
 An integration test checks our assumption, not the dependency. Whether one is written depends on how far the dependency can be trusted: `references/kinds-of-test.md`.
 
@@ -89,4 +90,4 @@ Code that can destroy data, or act where there is no way back, decides in a pure
 
 ## Never, to get a change through
 
-Weaken an assertion, skip or delete a failing test, add a mock, loosen a check, or change an acceptance test. Each is a reason to stop and say so.
+Weaken an assertion, skip or delete a failing test, add a mock so that a failing test passes, loosen a check, or change an acceptance test. Each is a reason to stop and say so.

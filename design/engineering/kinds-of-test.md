@@ -7,7 +7,7 @@ what makes a mock good or bad. One of the [engineering practices](README.md) of 
 
 | Kind | Proves | Runs against | When |
 |---|---|---|---|
-| Unit | A part behaves as its interface says | The part, with what we own used for real where that is cheap, and mocks only at the edges | On every change |
+| Unit | A part behaves as its interface says | The part alone. What it calls runs for real where that is cheap, or is replaced where something holds its contract | On every change |
 | Integration | An assumption of ours about a dependency holds | The real thing: our database, our queue, a provider's actual service | When our side of that boundary changes |
 | End-to-end | An outcome works for its user through the whole system | The running system, through its outer interface | Few, on the outcomes that matter |
 
@@ -36,17 +36,24 @@ what makes a mock good or bad. One of the [engineering practices](README.md) of 
 
 ## Mocks
 
-A mock serves the system under test, never the test.
+A mock is a belief about something the test did not run. It is sound when something else holds that
+belief, and it earns its place when running the real thing would cost the test more than the belief
+does.
 
 | A good mock | A bad mock |
 |---|---|
-| Stands in for what we don't own or can't run the same way twice: a provider, the clock, randomness, email, payment | Replaces our own code |
-| Sits at the edge of the system | Sits between our own parts |
+| Stands in for what can't run here safely, cheaply or the same way twice: a provider, the clock, randomness, email, payment | Stands in for something only because the test was hard to set up |
+| Between our own parts, replaces one that has its own tests, through a type the compiler checks | Sits between our own parts where nothing holds the contract, as between two scripts |
 | Prints what the real thing prints and fails the way it fails | Is more forgiving than the real thing, or returns whatever makes the test pass |
 | Is one shared fake, used by many tests | Is rebuilt in each test to fit it |
 | Follows documented behaviour, or behaviour an integration test has settled | Encodes a guess about the dependency that nothing checks |
 
-- **What we own and can run is used for real:** our database, our queue, our other modules.
+- **Test the part that holds the new behaviour,** not the command above it with all it needs.
+- **Between our own parts, either is sound.** Run the real part where that is cheap. Replace it where
+  its own tests hold its behaviour and a type holds its signature: the caller's test then needs none
+  of what the replaced part needs. Where nothing holds the signature, run the parts together.
+- **The mock answers as the replaced part's contract says,** never with whatever makes the test pass.
 - **A test asserts on outcomes, not on calls between our own parts.** For code whose work is to
   drive other tools, the calls across the edge, and their order, are the outcome.
-- **Adding a mock to make a test pass is weakening a check,** and a reason to stop the line.
+- **Adding a mock to make a failing test pass is weakening a check,** and a reason to stop the line.
+  A mock a new test is designed around is not that.
