@@ -42,7 +42,7 @@ Only one risky or large iteration is in progress at a time.
 
 ## Sending it out
 
-The brief is as `groundwork:handoff` says, and names: the iteration's lines in `design.md`, the scenarios and their tests, the `design/` and `docs/` pages of the parts it touches, the files it may change, the repository's exact commands, the skills to load (`groundwork:principles`, `groundwork:code-conventions`, `groundwork:testing`), and this skill, to start at "The builder's plan". It says in so many words that the acceptance tests are not the builder's to change.
+The brief is as `groundwork:agent-team` says, and names: the iteration's lines in `design.md`, the scenarios and their tests, the `design/` and `docs/` pages of the parts it touches, the files it may change, the repository's exact commands, the skills to load (`groundwork:principles`, `groundwork:code-conventions`, `groundwork:testing`), and this skill, to start at "The builder's plan". It says in so many words that the acceptance tests are not the builder's to change.
 
 A large iteration gets a worker per part only when the parts share no files and the design fixes the interfaces between them. The team lead builds what the others depend on first, merges their work and sends one report.
 

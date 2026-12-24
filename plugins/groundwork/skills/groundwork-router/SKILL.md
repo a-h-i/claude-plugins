@@ -11,9 +11,9 @@ holds; this file holds the routing the descriptions can't. One kind of work can 
 | Kind of work | Skill |
 | :- | :- |
 | judge or shape a design, a split or merge, an abstraction or layer, for complexity; judge or write code by A Philosophy of Software Design or Clean Code, and where the two disagree | `groundwork:principles` |
-| decide who does the work (a script, you, a subagent, a worker, the human), how many at once and in what teams, which model each gets and who reviews whom | `groundwork:agent-team` |
-| write a brief, ask for an independent read, work as a subagent or worker, stop and raise a problem, write or read a report and its findings | `groundwork:handoff` |
-| start, nest or clean up Orca workers | `groundwork:orca-workers` |
+| lead agents: whether the work is worth doing and who does it, how many and with which model, the brief, an independent read, checking what comes back | `groundwork:agent-team` |
+| do work someone briefed you for: what you are free to do, when to stop, the report and the format of a finding | `groundwork:handoff` |
+| lead agents inside Orca, beside `groundwork:agent-team` | `groundwork:orca-workers` |
 | write, plan or review a feature's code: complexity limits, shared helpers, validation, metric labels, log levels | `groundwork:code-conventions` |
 | a pull request description from commits or a PR | `groundwork:describe-pr` |
 | split a large pull request; plan, create, restack or merge stacked ones | `groundwork:stacked-prs` |
@@ -24,5 +24,5 @@ holds; this file holds the routing the descriptions can't. One kind of work can 
 | write, change, move or remove a page in `docs/` or `design/`; tidy a repository's documentation | `groundwork:repo-docs` |
 | give a repository its `design/` folder, or move existing design docs and plans into the layout | `groundwork:repo-layout` |
 
-A reviewer is a fresh subagent whose brief names the skills it loads: `groundwork:principles` for a
-design read, and `groundwork:handoff` for how it argues and reports.
+A reviewer is a fresh agent whose brief names what it follows: `groundwork:handoff`, the repository's
+own review guidance, and `groundwork:principles` for a design read.

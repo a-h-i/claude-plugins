@@ -18,7 +18,7 @@ The user's own rules come first, then the repository's, then the prompt, then th
 
 Every problem asks two questions: what is wrong in the product, and why the system let it through. The first is fixed where it was found. This station answers the second. An agent does not get better with experience; the skills, rules, guards and checks do.
 
-Load `groundwork:plan-folder` for the plan folder, and `groundwork:handoff` before sending anyone to look.
+Load `groundwork:plan-folder` for the plan folder, and `groundwork:agent-team` before sending anyone to look.
 
 ## What pulls it
 
