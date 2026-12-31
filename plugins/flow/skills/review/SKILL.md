@@ -88,7 +88,7 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 - **The builder decides alone** what the plan covers: fix it, or answer why not with the evidence.
 - **A "why?" gets an answer,** not a change.
 - **A finding that changes a decision, the scope, a contract or a scenario stops the line:** it goes to the line lead, and to the human when it is theirs. Its thread stays open until the answer.
-- **A separable problem** becomes a follow-up (`groundwork:follow-up-ticket`), never part of this change.
+- **A separable problem** becomes a follow-up (`groundwork:ticket`), never part of this change.
 
 ## 5. Fix and reply
 

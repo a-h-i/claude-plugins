@@ -84,7 +84,7 @@ Predicting every change early makes code rigid and bloated. Decide later, with m
   - Raise what you see, also in a part you are not changing.
   - Make a small improvement on your way, when it neither bloats the change nor takes a long detour.
   - Never copy or extend a bad habit you find; fix it as you pass.
-  - What is too large to do inline is raised and filed as a follow-up (`groundwork:follow-up-ticket`).
+  - What is too large to do inline is raised and filed as a follow-up (`groundwork:ticket`).
     The user's instructions set the scope: a larger redesign is proposed, never carried out unasked.
 
 ## Abstractions over time
