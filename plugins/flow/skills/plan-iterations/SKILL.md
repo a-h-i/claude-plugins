@@ -33,7 +33,7 @@ No outline:
 
 Read the code yourself. When the plan spans several unfamiliar areas, send read-only subagents for the broad reading, one per area and four at most, briefed with the outline and asked for facts with `file:line`, prior art and gotchas, into `work/reports/<area>.md`. Check yourself any claim the plan rests on, and move it to `findings.md` with its source.
 
-**When the code contradicts the outline,** stop and take it back to the user: what you found, what it changes, your recommendation. Never plan around it silently. A separable problem becomes a follow-up (`groundwork:follow-up-ticket`).
+**When the code contradicts the outline,** stop and take it back to the user: what you found, what it changes, your recommendation. Never plan around it silently. A separable problem becomes a follow-up (`groundwork:ticket`).
 
 ## 3. The plan
 

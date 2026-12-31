@@ -21,7 +21,7 @@ Confirmed sound: <what a review checked and found right>; …
 
 - **One row per root cause,** listing every thread that raises it, across rounds: a finding in round 3 with the cause of one in round 1 joins that row, with its round. A row with threads from several rounds is a sign the loop is not converging.
 - **Item** opens with the severity (BLOCKER, SHOULD-FIX or NOTE) when it comes from a review of the code; its section holds the finding in `groundwork:handoff`'s format.
-- **Kind:** a *question* gets an answer, not a change, unless the user decides otherwise; *out of scope* gets a reply saying where it is handled, and a separable problem becomes a follow-up (`groundwork:follow-up-ticket`, filed only after a yes).
+- **Kind:** a *question* gets an answer, not a change, unless the user decides otherwise; *out of scope* gets a reply saying where it is handled, and a separable problem becomes a follow-up (`groundwork:ticket`, filed only after a yes).
 - **Holds at head?** is checked against the head commit: CONFIRMED, REFUTED, or UNCERTAIN with the premise nobody could check.
 - A reply that pushes back on a done or answered row reopens it; its earlier status stays visible.
 - A reply cites the commit when it answers a change.

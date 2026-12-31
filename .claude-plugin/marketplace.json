@@ -8,7 +8,7 @@
     {
       "name": "groundwork",
       "source": "./plugins/groundwork",
-      "description": "principles, agent-team, handoff, orca-workers, code-conventions, testing, plan-folder, follow-up-ticket, describe-pr, stacked-prs, visualize, repo-docs, repo-layout, groundwork-router",
+      "description": "principles, agent-team, handoff, orca-workers, code-conventions, testing, plan-folder, ticket, describe-pr, stacked-prs, visualize, repo-docs, repo-layout, groundwork-router",
       "category": "development"
     },
     {

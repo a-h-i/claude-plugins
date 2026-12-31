@@ -84,7 +84,7 @@ A plan describes what is not built yet, so it shrinks as parts are built: each c
 1. **How the built part works, and why,** with the decisions and rejected alternatives a later reader may ask about, goes into its page in `design/`. A new page gets its line in `design/README.md`.
 2. **What changes for those who use or run it** goes into `docs/`, or wherever the repository keeps that. Load `groundwork:repo-docs` before writing a page, in `design/` too.
 3. **Facts that outlast the work,** such as what a tool or a provider does, go to `design/research/`, each with its source.
-4. **An open question or a part not built** becomes an item wherever the project tracks its work (`groundwork:follow-up-ticket`, filed only after a yes), never a list in `design/`, or is dropped with the user's agreement.
+4. **An open question or a part not built** becomes an item wherever the project tracks its work (`groundwork:ticket`, filed only after a yes), never a list in `design/`, or is dropped with the user's agreement.
 5. **A part decided against** goes to `design/not-doing.md`: `- **<Idea>** (<YYYY-MM-DD>): <why not>. Reopen when <what would change it>.`
 6. **A fact about the user's own setup** goes to the user's own rules or notes, not the repository.
 7. **Nothing outside the folder links into it** (`grep -rn 'plans/<slug>'`).

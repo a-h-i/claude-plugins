@@ -70,6 +70,6 @@ Then look around it:
 
 ## 6. Report
 
-Wait for checks still running before you report; if one takes too long to wait for, the first line says the cause is likely, not found. Then, in one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. A page the fix makes wrong is corrected with it. Something unrelated found on the way goes to the user, or `groundwork:follow-up-ticket`, not into the fix.
+Wait for checks still running before you report; if one takes too long to wait for, the first line says the cause is likely, not found. Then, in one message that makes sense to someone who saw none of the work: the cause in plain words, what changed and where, how it was proven, where else the cause was looked for and what was found, data that needs repair, and what was not tested. A page the fix makes wrong is corrected with it. Something unrelated found on the way goes to the user, or `groundwork:ticket`, not into the fix.
 
 **Why no test caught it** is the second half of the fix. A cause of a kind seen before, or a gap any later change would fall into, goes to `flow:improve`.
