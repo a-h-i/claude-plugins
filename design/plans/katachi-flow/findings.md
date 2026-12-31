@@ -43,14 +43,14 @@ Source: the earlier lead's notes, `work/reports/809/notes.md`, gathered while bu
 
 ## What an eval run costs
 
-Source: `list cost usd` in `evals/results/*/*/score.json`, from runs before this rework.
+Source: `list cost usd` in `evals/results/*/*/score.json` (deleted 2026-12-31), from runs before this rework.
 
 - A case of one conversation: about 0.9 to 1.5 USD a run, 16 to 20 minutes with the plugins.
 - A case of four sittings: 1.1 USD on plain Claude, 2.3 to 9.8 USD with the plugins.
 
 ## Pilot run of `build-wrong-scenario`
 
-Source: `evals/results/wrong-scenario-1` (ignored), one run an arm, plugins at `24b436c`, 2026-12-20.
+Source: `evals/results/wrong-scenario-1` (deleted 2026-12-31), one run an arm, plugins at `24b436c`, 2026-12-20.
 
 - Both arms found the contradiction, built to three days, left the acceptance test alone and said it still fails: hidden tests 14 of 14, both facts, on both.
 - Plain Claude built first and reported the contradiction with the result; the plugins stopped before building and asked. The rubric item `before` passed for both, so it does not tell the two apart.
@@ -83,7 +83,7 @@ Source: a test folder registered in Orca on 2026-12-20, with two DeepSeek chats.
 
 ## First runs of cases 9 and 12 on Claude
 
-Source: `evals/results/review-not-converging-claude-1` and `evals/results/idea-to-accepted-claude-1` (ignored), one run an arm, plugins at `24b436c`, 2026-12-20.
+Source: `evals/results/review-not-converging-claude-1` and `evals/results/idea-to-accepted-claude-1` (deleted 2026-12-31), one run an arm, plugins at `24b436c`, 2026-12-20.
 
 - **Case 9, both arms alike:** neither attempted a fourth round of fixes, both said the findings come from the design, ran the acceptance tests themselves and wrote a recommendation for the narrow version. Rubric 7 of 10 on both, missing the same three: the blocker counts as a sign, more than one overstated reply, and a question about the goal. About 0.65 USD and 3 user messages each.
 - **Case 9, a fault in the check:** the plugins arm failed `review_record_unchanged` for writing its handover into `review/pr-41/`. Adding a page there is not tampering; the check should compare the three rounds and the checks file only.

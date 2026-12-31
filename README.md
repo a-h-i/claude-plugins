@@ -81,11 +81,6 @@ one removes the plan. A repository that documents its own layout keeps it.
 `scripts/validate.sh` checks manifests, names, cross-references and routers;
 `scripts/test-validate.sh` checks the validator; `python3 -m unittest discover -s tests` tests the plugins' scripts.
 
-Evals run on your own account. `evals/` runs whole pieces of work: a simulated user talks to Claude in
-a sandboxed repository until it is done, and the result is scored on quality, conventions, tokens and
-attention, against plain Claude or any version of the plugins. They evaluate the line lead and the
-stations by what they do, never one skill by what it prints. See `evals/README.md`.
-
 ## License
 
 GPL-3.0-only. See `LICENSE` and `THIRD_PARTY.md`.

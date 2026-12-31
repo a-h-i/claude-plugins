@@ -1,5 +1,4 @@
 .planning/
 .superpowers/
 __pycache__/
-evals/results/
 design/**/work/
