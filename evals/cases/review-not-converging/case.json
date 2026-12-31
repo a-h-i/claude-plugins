@@ -1,5 +1,0 @@
-{
-  "repo": "vendor-plans/repo",
-  "hidden": "python3 /checks/hidden.py /ws",
-  "tests": "python3 tests/run.py"
-}

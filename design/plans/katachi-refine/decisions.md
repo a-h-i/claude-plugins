@@ -8,6 +8,11 @@
 - **Why:** the cases are one small task with a fixed requirement and nothing going wrong, where a method's cost shows and its value can't. Measured this way in 2001, waterfall would have looked fine against the agile manifesto.
 - **Rejected:** building the other nine cases of the same shape. Dismissing the result: the doubled attention on small work is real and goes into iteration 2.
 
+### The evals are removed and rebuilt from scratch
+
+- **Decided (Ahmed, 2026-12-31):** `evals/` is removed, the runner and every case. New evals are designed from scratch later.
+- **Replaces:** keeping the parked cases as guards for specific behaviours.
+
 ### Ship, then learn from use
 
 - **Decided (Ahmed, 2026-12-20):** the rebuilt plugins ship now, before any further evaluation, and Ahmed uses them.

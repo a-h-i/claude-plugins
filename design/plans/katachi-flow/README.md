@@ -17,7 +17,7 @@ Cases 9 and 12 are built, as the two where the difficulty comes from accumulated
 
 Both ran on Claude; the Copilot and DeepSeek runs through Orca were stopped (see [findings.md](findings.md)). Plain Claude did as well as the plugins on all three cases, for less of the user's attention.
 
-**The evals are parked (Ahmed, 2026-12-20).** Small single-task cases can't show what a methodology is for; what would is still being thought through. 
+**The evals are parked (Ahmed, 2026-12-20).** Small single-task cases can't show what a methodology is for; what would is still being thought through. They were removed on 2026-12-31, to be rebuilt from scratch; the cases named above and their scenarios are in git history, the run results are deleted.
 
 Next step: none here. What comes next is in [../katachi-refine/](../katachi-refine/README.md).
 
@@ -27,4 +27,3 @@ Next step: none here. What comes next is in [../katachi-refine/](../katachi-refi
 | [decisions.md](decisions.md) | what was decided, and why |
 | [questions.md](questions.md) | what is still open |
 | [findings.md](findings.md) | what a real review history showed, with its source |
-| [eval-scenarios.md](eval-scenarios.md) | the twelve eval cases, as scenarios, for approval |
