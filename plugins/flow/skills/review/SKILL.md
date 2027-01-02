@@ -23,7 +23,7 @@ Load `groundwork:plan-folder` (the plan folder), `groundwork:handoff` (findings 
 ## Who is in it
 
 - **The builder** is the branch's only author. It triages, fixes and replies.
-- **The reviewer** reads and never edits code, pushes or changes labels. It has not seen the work, and comes from another model family than the builder where one is installed (`groundwork:agent-team`).
+- **The review worker** reads and never edits code, pushes or changes labels. It has not seen the work, and comes from another model family than the builder where one is installed (`groundwork:agent-team`).
 - **A person or a bot** who comments on the pull request is in the same loop: their comment is a finding like any other.
 - **The line lead** relays between builder and reviewer, a line each way, and answers a stop first. The human decides what is theirs.
 
