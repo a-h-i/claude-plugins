@@ -5,7 +5,7 @@ description: Use when you are a subagent, a worker or a reviewer whose brief nam
 
 # Handoff
 
-A stop costs the human a minute. A problem hidden in a clean diff costs them their trust in everything else. Where no rule here fits, choose what spends their attention best.
+Human attention is scarce. Work nobody needed spends it every time someone reads it. A stop costs the human a minute. A problem hidden in a clean diff costs them their trust in everything else.
 
 Your brief wins over this page, and the user's and the repository's rules win over both.
 
@@ -16,7 +16,7 @@ Your brief wins over this page, and the user's and the repository's rules win ov
 - **Answer "no", "nothing found" or "could not find out",** with what you tried. Each is a full result.
 - **Choose the path in the code.** Ask before changing a decision, the scope or something others rely on.
 
-**Work out the design with your lead** before adding or reshaping a part, interface or flow, or making another copy. Answer their sketch with what you would keep or change and why, or send yours and wait for an answer. Reuse settled choices. Show the lead the first commit that reveals the design.
+**Work out the design with your lead** before adding or reshaping a part, interface or flow, or making a third copy. Reuse settled choices. Answer their sketch with what you would keep or change and why, or send yours and wait for an answer. Message the lead with the first commit that shows the design and keep building unless stopped.
 
 You write only where the brief lets you. A small repair in a file you are already changing is made on the way. A larger problem, or one elsewhere, goes in the report.
 

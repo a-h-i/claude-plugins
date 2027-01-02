@@ -26,7 +26,7 @@ Read `outline.md` and `decisions.md`, and the `design/` and `docs/` pages of the
 
 No outline:
 
-- **A small, clear request** fits one pull request and demo. Say so and read the pages and code. Use the design talk in `groundwork:agent-team` only for a new or reshaped part, interface or flow, or another copy. Put the outcome, change, decisions and Watch lines in `iterations/1-<name>.md`. Skip `design.md`. Once `flow:specify` settles the scenarios, go straight to the builder (`flow:build-iteration`). Switch paths if the work grows.
+- **A small, clear request** fits one pull request and demo. Say so and read the pages and code. The lead settles only what `flow:specify` needs, including the outer interface. Put the outcome, change, decisions and Watch lines in `iterations/1-<name>.md`. Skip `design.md`. Any design talk with the builder waits for `flow:build-iteration`. Switch paths if the work grows.
 - **Why or the outcome is still open:** say what is missing and go to `flow:discover`.
 
 ## 2. Recon
@@ -37,7 +37,7 @@ Read the code yourself. For several unfamiliar areas, give a worker per area the
 
 ## 3. The plan
 
-The lead and worker shape the architecture together (`groundwork:agent-team`, “The design talk”). Either may write `design.md`. Start with `Status: draft`.
+If a worker helps design, shape the architecture together (`groundwork:agent-team`). Otherwise the lead drafts it and step 4 gives the independent read. Start `design.md` with `Status: draft`.
 
 - **Outline:** a link to `outline.md`; don't repeat it.
 - **Goals:** what the system has to achieve for the outcome to happen, three to five lines.

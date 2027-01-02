@@ -31,12 +31,12 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 
 **Size it** in one line. The human can overrule it.
 
-For a new or reshaped part, interface or flow, or another copy, use the design talk in `groundwork:agent-team`. Reuse what planning settled. Otherwise an ordinary change goes straight to the builder.
+When you start the builder, use the design talk in `groundwork:agent-team` for what planning left open. An ordinary change that needs no talk goes straight to the builder.
 
 | | Who builds | Before the build | Review |
 |---|---|---|---|
 | **Ordinary** (the default) | one worker | design talk only where needed | `flow:review` |
-| **Tiny:** one file, no design change | one worker, or you | nothing more | authorise the builder to start one read-only review worker and post its report on the PR |
+| **Tiny:** one file, no design change or talk needed | one worker, or you | nothing more | authorise the builder to start one read-only review worker and post its report on the PR |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | one worker, on the strongest model | a reviewer reads the builder's plan against the code | `flow:review`, then the human's own read of the risky parts |
 | **Large:** more than one context can build | a team lead with a worker per independent part | as risky, or go back and split the iteration | as risky |
 
@@ -90,8 +90,8 @@ The change goes to `flow:review`. The builder stays until the pull request is me
 
 Settle any design change with the lead first.
 
-- **Small.** Make it.
-- **Large.** Write `iterations/<n>-<name>-<topic>.md` (problem at a named commit with `file:line`, change, tests), agree the change with the lead, then build and verify as above.
+- **Small** (a rename, a helper inlined, a constant). Make it.
+- **Large** (a route, authorization, a model, several layers). Write `iterations/<n>-<name>-<topic>.md` (problem at a named commit with `file:line`, change, tests), agree the change with the lead, then build and verify as above.
 
 A large change repeats the live run.
 

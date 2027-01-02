@@ -91,8 +91,8 @@ Predicting every change early makes code rigid and bloated. Decide later, with m
 
 In a young project most of all, today's guess about what varies is usually wrong.
 
-- **Stop before a third copy.** Compare the real uses with the lead. Do they hold the same
-  knowledge and change for the same reason? Share only when both are true and the uses show
+- **Two copies stay copies.** Stop before a third and compare the real uses with the lead.
+  Do they hold the same knowledge and change for the same reason? Share only when both are true and the uses show
   what to extract. Otherwise keep them apart. A wrong abstraction costs more than duplication.
 - **Watch for a wrong abstraction's signs:** a flag or parameter added per new caller, branches on
   who is calling, callers working around it, a change that has to touch every user anyway.

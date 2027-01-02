@@ -44,7 +44,7 @@ Leave the steps to the worker. If it can't load a skill, paste the part it needs
 
 ## The design talk
 
-**You answer for how the parts fit together,** even when a worker writes the design. Before building, talk through any new or reshaped part, interface or flow, or another copy of something (`groundwork:principles`). Skip what you have already settled together.
+**You answer for how the parts fit together,** even when a worker writes the design. Before building, talk through any new or reshaped part, interface or flow, or a third copy (`groundwork:principles`). Skip what you have already settled together.
 
 Sketch it in the brief or ask the worker to sketch it first. The other says what to keep or change and why. Trace a use through the parts together. What does each hide? What depends on what? Where does the data go? Which existing pattern or part fits? Keep the agreed parts and flows to a page at most.
 
@@ -55,7 +55,7 @@ If you still differ within the brief, you decide and record the alternative in a
 ## When it comes back
 
 - **Answer questions and stops promptly.** Thank whoever stopped. Often a fact or a recorded decision settles it.
-- **A report is a claim.** Verify the evidence, changed files and required checks yourself. On the pull request read the design and the risky code.
+- **A report is a claim.** Verify the evidence, changed files and required checks yourself. Read any design changes and risky code.
 - **Check findings in the code** before passing them on. Weigh the cost of the fix against the risk here. Accepting a risk openly is an answer.
 - **When each round makes the change larger, stop,** and go back to what it is for.
 - **When a worker fails twice, look at your brief first.** What it says hindered it is acted on or answered, and so is what it saw beyond the brief.

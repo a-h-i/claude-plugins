@@ -13,7 +13,7 @@ The user's own rules come first, then the repository's, then the prompt, then th
 | Pulled by | a verified change, or a comment on its pull request |
 | Takes in | the change, its approved scenarios, the plan, and every finding raised, whoever raised it |
 | Hands on | a change whose findings are settled, with what is still open, ready for the human to accept |
-| Done when | the design and correctness reviews leave only NOTEs |
+| Done when | the required readings leave only NOTEs |
 | Stops the line | a finding changes a decision, the scope, a contract or a scenario; the rounds are not converging |
 
 Author and reviewer are building the same thing. A review looks for what would make the outcome fail, never for a number of findings: "no findings", with what was checked, is a full result.
@@ -46,6 +46,8 @@ Tag each behaviour `sound`, `concern` (matches, with a risk), `mismatch` (contra
 **Read the required checks at the head first,** yourself, not from a report. A red one is settled before the round: reviewing a head whose required check fails is wasted review, and a red check nobody mentions is itself a finding.
 
 **Classify the blast radius first:** a migration that can't be undone, async work, authorization, data crossing a tenant or trust boundary, money or scoring math. That only ever adds scrutiny.
+
+**A tiny change or small bug fix without a design change needs only the correctness read.** Otherwise the two reads run side by side. The lead posts only after the reviewer has posted, so the reviewer forms an independent view.
 
 **The lead traces the changed flow** against the agreed design and neighbouring code (`groundwork:principles`). Read the interfaces and risky parts. What now depends on what? Where else is the same decision made? What would have to change together? A design finding can block a green change on the evidence `groundwork:handoff` requires.
 
@@ -105,7 +107,7 @@ The builder does this for the lead's and reviewer's findings and every comment f
 1. Round 1: the whole change.
 2. Each later round: only the fixes and the code they touched; earlier threads are resolved or answered.
 
-**The loop ends when both readings leave only NOTEs.** The builder reports what is still open and the reviewer is released.
+**The loop ends when the readings required in step 2 leave only NOTEs.** The builder reports what is still open and the reviewer is released.
 
 **On risky work, one reviewer finding nothing is not the end.** It says how far that reviewer could see, not that the change is right. A second read follows, from another model family where one is installed, and a run against real data or a real user's files where there are any.
 
