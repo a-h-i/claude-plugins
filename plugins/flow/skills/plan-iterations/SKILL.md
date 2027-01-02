@@ -18,7 +18,7 @@ The user's own rules come first, then the repository's, then the prompt, then th
 
 The result is a **high-level plan**, `design.md`: what we are aiming for, how the system fits together, and the order we build it in. It stops there: no task lists, function names, scenarios or test cases. An iteration's scenarios are written when it is next to be built (`flow:specify`), against the code as it is then, and its build plan is the builder's own.
 
-Load `groundwork:plan-folder` for the plan folder and `groundwork:agent-team` before spawning an agent. Record each decision in `decisions.md` as it lands.
+Load `groundwork:plan-folder` and `groundwork:agent-team`. Its team limit applies to recon and review. Record decisions in `decisions.md` as they land.
 
 ## 1. Start from the outline
 
@@ -26,22 +26,22 @@ Read `outline.md` and `decisions.md`, and the `design/` and `docs/` pages of the
 
 No outline:
 
-- **A small, clear request** (one pull request can deliver and demo it): state the outcome in one line as your reading, read the pages and the code it touches, and write `iterations/1-<name>.md` with the outcome, the change, the decisions and the Watch lines. No `design.md` and no review here: `flow:specify` writes its scenarios, and `flow:build-iteration` builds it on its own branch. Say you are taking this path, and switch if the work grows.
+- **A small, clear request** fits one pull request and demo. Say so and read the pages and code. The lead settles only what `flow:specify` needs, including the outer interface. Put the outcome, change, decisions and Watch lines in `iterations/1-<name>.md`. Skip `design.md`. Any design talk with the builder waits for `flow:build-iteration`. Switch paths if the work grows.
 - **Why or the outcome is still open:** say what is missing and go to `flow:discover`.
 
 ## 2. Recon
 
-Read the code yourself. When the plan spans several unfamiliar areas, send workers for the broad reading, one per area and four at most, briefed with the outline and asked for facts with `file:line`, prior art and gotchas. Give each the absolute path to `work/reports/<area>.md` in the plan folder in the lead's checkout, the only file it may write. Check yourself any claim the plan rests on, and move it to `findings.md` with its source.
+Read the code yourself. For several unfamiliar areas, give a worker per area the outline and ask for facts with `file:line`, prior art and gotchas. Give each the absolute path to `work/reports/<area>.md` in the plan folder in the lead's checkout, the only file it may write. Check any claim the plan rests on yourself and move it to `findings.md` with its source.
 
 **When the code contradicts the outline,** stop and take it back to the user: what you found, what it changes, your recommendation. Never plan around it silently. A separable problem becomes a follow-up (`groundwork:ticket`).
 
 ## 3. The plan
 
-Write `design.md`, starting with `Status: draft`:
+If a worker helps design, shape the architecture together (`groundwork:agent-team`). Otherwise the lead drafts it and step 4 gives the independent read. Start `design.md` with `Status: draft`.
 
 - **Outline:** a link to `outline.md`; don't repeat it.
 - **Goals:** what the system has to achieve for the outcome to happen, three to five lines.
-- **Architecture:** the parts and what each is responsible for, where data lives and how it moves, what crosses a trust boundary, what is reused. A diagram when several parts interact (`groundwork:visualize`). Where the choice is costly to reverse, the alternative and why not.
+- **Architecture.** Keep the agreed sketch, including where data lives and what crosses a trust boundary. Draw interacting parts (`groundwork:visualize`). For costly choices give the alternative and why it lost.
 - **Iterations,** numbered in the order they are built, the first being the outline's first version. Each is a **vertical slice with an outcome**: through every layer it needs, ending in something someone can use or see. One or two lines each for:
   - **Outcome:** what is different once it ships, and the signal that shows it when there is one.
   - **Holds:** what it brings, and what it replaces or removes.
@@ -54,7 +54,7 @@ Write `design.md`, starting with `Status: draft`:
 
 ## 4. Review
 
-Independent review workers, four at most, from another model family than yours where one is installed, each given the paths of `outline.md` and `design.md` and asked for findings in `groundwork:handoff`'s format:
+The lead reads the design against the code. Choose independent reviewers from another model family where installed. Give them the paths of `outline.md` and `design.md`. Ask for findings in `groundwork:handoff`'s format.
 
 - **Design:** a worker that loads `groundwork:principles`, and the repository agent that best matches the riskiest area: does the architecture hold against the code, and is there a simpler one?
 - **Cut:** a worker: which part or iteration does the outcome not need yet? Is each iteration vertical, with an outcome of its own? Does the first really show the outline's?

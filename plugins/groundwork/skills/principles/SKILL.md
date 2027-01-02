@@ -91,10 +91,9 @@ Predicting every change early makes code rigid and bloated. Decide later, with m
 
 In a young project most of all, today's guess about what varies is usually wrong.
 
-- **Avoid hasty abstractions.** Duplication is far cheaper than the wrong abstraction. Two copies
-  stay copies; the third is the cue to look, not a licence to extract. Extract only when the
-  copies hold the same knowledge and change for the same reason, and the shape is clear from the
-  real uses, not guessed.
+- **Two copies stay copies.** Stop before a third and compare the real uses with the lead.
+  Do they hold the same knowledge and change for the same reason? Share only when both are true and the uses show
+  what to extract. Otherwise keep them apart. A wrong abstraction costs more than duplication.
 - **Watch for a wrong abstraction's signs:** a flag or parameter added per new caller, branches on
   who is calling, callers working around it, a change that has to touch every user anyway.
 - **Sunk cost is no reason to keep one.** What it took to build, or how many callers it has,
@@ -128,7 +127,6 @@ In a young project most of all, today's guess about what varies is usually wrong
   small repairs on the way are what stop it.
 - **Structure and duplication come before naming and formatting,** when ranking what is wrong.
 - **Name the principle behind a recommendation,** then show the change.
-- **When two principles pull apart in a case,** name both readings and what each costs. The user
-  decides. The two schools part on names, function length and shape, comments, small classes against
-  deep modules, and test-first; for a design that matters, get the two readings independently
-  (`groundwork:agent-team`).
+- **When two principles pull apart,** name both readings and what each costs. The two schools
+  part on names, function length and shape, comments, small classes against deep modules and
+  test-first. Settle the choice in the design talk (`groundwork:agent-team`).

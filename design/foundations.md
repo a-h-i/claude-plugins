@@ -75,7 +75,7 @@ Research, prototypes and spikes belong to both phases; discovery has more of the
 |---|---|---|---|
 | Writing code | Scarce | Abundant | Overproduction is the default waste; building options to compare is cheap. |
 | Rework and refactoring | Expensive | Cheap to produce, but each round costs human attention to judge again | Decide later and discard freely, where checks can carry the re-verification. |
-| Parallel workers | Scarce | Abundant | Items awaiting the human are capped by review capacity; agents working inside one item are not capped. |
+| Parallel workers | Scarce | Abundant | Human review capacity limits items in progress. Each lead also needs time to work through designs and answer workers. |
 | Human attention | Scarce | The constraint | Everything is scheduled around it; an interruption is a cost. |
 | Human understanding | A by-product of writing | Produced on purpose | Review, and reading on critical paths, are work, not overhead. |
 | Tacit knowledge | Abundant in the team | Nonexistent | What is not built into the design, a mechanism or a page does not exist for the agent. |
@@ -98,10 +98,9 @@ wastes what it is good for.
 | Agent | Judgement inside the work: ambiguity, exploring options, reading and writing, a fresh view | Giving the same answer every time; the final call |
 | Human | Judgement over the work: intent, value, taste, risk, the final call, accountability | What a machine can check |
 
-- **A brief states the outcome, the reasons and the limits, and leaves the path.** People are
-  nondeterministic workers too, and are led by goals and context, not by a script.
-- **An agent's judgement is delegated.** It decides the path within the limits, and brings to the
-  human what is theirs to decide.
+- **A brief gives the outcome, the reasons and the limits.** The worker chooses its path in the code.
+- **The lead answers for the design of its area.** It works out how the parts fit together with
+  the workers and [reads the result](practices/review.md). The human keeps the final call.
 - **A step-by-step procedure written for an agent is a sign of the wrong worker.** The steps that
   must happen the same way each time go to a script or a guard; the rest is given as a purpose.
 - **Variation is a tool.** Independent reads differ, which is what makes a second opinion worth

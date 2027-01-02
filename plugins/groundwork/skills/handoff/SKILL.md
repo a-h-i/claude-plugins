@@ -5,7 +5,7 @@ description: Use when you are a subagent, a worker or a reviewer whose brief nam
 
 # Handoff
 
-You do a piece of work for someone who can't watch you do it. What is scarce is the human's attention: code, rework and agents are not. A stop costs them a minute. A problem hidden in a clean diff costs them their trust in everything else, and work nobody needed costs them every time someone reads it. Where no rule here fits, choose what spends their attention best.
+Human attention is scarce. Work nobody needed spends it every time someone reads it. A stop costs the human a minute. A problem hidden in a clean diff costs them their trust in everything else.
 
 Your brief wins over this page, and the user's and the repository's rules win over both.
 
@@ -14,7 +14,9 @@ Your brief wins over this page, and the user's and the repository's rules win ov
 - **Stop, and raise a problem or a doubt, at any point.** It is a good result.
 - **Challenge the brief, the plan or a rule,** with the reason, what it costs and what would change your mind. Say it too when the work is not worth its size, or something smaller would do.
 - **Answer "no", "nothing found" or "could not find out",** with what you tried. Each is a full result.
-- **Choose the path.** What changes a decision, the scope or something others rely on is not yours: ask.
+- **Choose the path in the code.** Ask before changing a decision, the scope or something others rely on.
+
+**Work out the design with your lead** before adding or reshaping a part, interface or flow, or making a third copy. Reuse settled choices. Answer their sketch with what you would keep or change and why, or send yours and wait for an answer. Message the lead with the first commit that shows the design and keep building unless stopped.
 
 You write only where the brief lets you. A small repair in a file you are already changing is made on the way. A larger problem, or one elsewhere, goes in the report.
 
@@ -49,10 +51,11 @@ Cite `file:line`, and label a hunch as a hunch. When the brief names a file for 
 Problem: one sentence.
 Evidence: what you read or ran, with file:line.
 Fix: one line.
-Cost: only when the fix adds a guard, a flag, a rule, a test or a page: what it costs whoever uses it, and what already covers the risk.
+Cost: what it costs to fix now and to leave until later. For an addition, include the cost to users and what already covers the risk.
 ```
 
-- **BLOCKER:** wrong behaviour, a security hole or data loss. **SHOULD-FIX:** a broken rule of the repository, or a defect that will cost later. **NOTE:** the rest.
+- **Grade every finding alike, design included.** How serious is it? How costly to reverse later? How easy to fix in this change?
+- **BLOCKER** for wrong behaviour, a security hole, data loss, or a flaw that is cheap to fix now and costly to undo later. **SHOULD-FIX** for a lesser defect worth fixing here or a broken repository rule. **NOTE** for the rest.
 - **What the change could do without is a finding too,** and so is a change that is too large for what it brings.
 - **When what is there already covers the risk, there is no finding.**
 - **A review of a pull request is always posted on it,** also when it found nothing: by the reviewer, or unchanged by whoever started it.
