@@ -13,7 +13,7 @@ The user's own rules come first, then the repository's, then the prompt, then th
 | Pulled by | a verified change, or a comment on its pull request |
 | Takes in | the change, its approved scenarios, the plan, and every finding raised, whoever raised it |
 | Hands on | a change whose findings are settled, with what is still open, ready for the human to accept |
-| Done when | a round leaves only NOTEs |
+| Done when | the design and correctness reviews leave only NOTEs |
 | Stops the line | a finding changes a decision, the scope, a contract or a scenario; the rounds are not converging |
 
 Author and reviewer are building the same thing. A review looks for what would make the outcome fail, never for a number of findings: "no findings", with what was checked, is a full result.
@@ -23,15 +23,15 @@ Load `groundwork:plan-folder` (the plan folder), `groundwork:handoff` (findings 
 ## Who is in it
 
 - **The builder** is the branch's only author. It triages, fixes and replies.
-- **The review worker** reads and never edits code, pushes or changes labels. It has not seen the work, and comes from another model family than the builder where one is installed (`groundwork:agent-team`).
+- **The review worker** independently checks correctness. It comes fresh to the work, from another model family than the builder where installed (`groundwork:agent-team`). It never edits code, pushes or changes labels.
 - **A person or a bot** who comments on the pull request is in the same loop: their comment is a finding like any other.
-- **The line lead** relays between builder and reviewer, a line each way, and answers a stop first. The human decides what is theirs.
+- **The lead** reads the design personally, relays between builder and reviewer and answers stops first. The human decides what is theirs.
 
 ## 1. Intent, before judging
 
 Most logic bugs are code that does exactly what it says, which is not what was wanted.
 
-**Read the change:** the full changed files and one hop of callers and callees, not the hunks alone.
+**The reviewer reads** the full changed files and one hop of callers and callees.
 
 **Say what it does,** in two to four plain sentences, then as a map of behaviours:
 
@@ -47,12 +47,13 @@ Tag each behaviour `sound`, `concern` (matches, with a risk), `mismatch` (contra
 
 **Classify the blast radius first:** a migration that can't be undone, async work, authorization, data crossing a tenant or trust boundary, money or scoring math. That only ever adds scrutiny.
 
-The reviewer checks, against the intent:
+**The lead traces the changed flow** against the agreed design and neighbouring code (`groundwork:principles`). Read the interfaces and risky parts. What now depends on what? Where else is the same decision made? What would have to change together? A design finding can block a green change on the evidence `groundwork:handoff` requires.
+
+**The reviewer checks the implementation against the intent** and may raise design findings too.
 
 - **The scenarios are the approved ones,** unchanged, and pass for the right reason.
 - **Correctness, security, edge cases.**
 - **The tests,** by `groundwork:testing`: would each fail if the behaviour broke, is anything tested that isn't ours, was a check weakened, and is the live run there. A missing proof is a finding.
-- **The design of the change,** read through `groundwork:principles`, by a reading of its own. A design finding is SHOULD-FIX or NOTE, never BLOCKER, unless the only fix would hide an error a caller needs.
 - **The repository's own rules and reviewers** for the paths the change touches, and the router of any installed plugin for its stack.
 - **What was built is described** in `design/` and `docs/` as built, and cut from the plan.
 - **The builder's deviations,** judged, not trusted.
@@ -75,7 +76,7 @@ Every finding is checked in the code before it is kept.
 
 ## 3. Every finding, whoever raised it
 
-The builder, for the reviewer's round and for each comment from a person or a bot:
+The builder does this for the lead's and reviewer's findings and every comment from a person or bot.
 
 - **Collect:** split comments into findings and grade each (BLOCKER, SHOULD-FIX, NOTE). Findings with one root cause or one fix are one item. Drop only feedback with no request, or a concern visibly fixed at the head, and say which.
 - **Verify at the head:** name the premises the claim rests on and settle each from the code or by running it. **CONFIRMED**, **REFUTED**, or **UNCERTAIN** with the premise nobody could check and what would settle it.
@@ -85,15 +86,14 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 
 ## 4. Decide
 
-- **The builder decides alone** what the plan covers: fix it, or answer why not with the evidence.
+- **The lead judges design findings** whoever raised them. Settle differences as in `groundwork:agent-team`. The builder decides other fixes within the plan and gives evidence for any refusal.
 - **A "why?" gets an answer,** not a change.
 - **A finding that changes a decision, the scope, a contract or a scenario stops the line:** it goes to the line lead, and to the human when it is theirs. Its thread stays open until the answer.
 - **A separable problem** becomes a follow-up (`groundwork:ticket`), never part of this change.
 
 ## 5. Fix and reply
 
-- **Small** (a rename, a helper inlined, a constant): make it.
-- **Large** (a route, authorization, a model, several layers): write it down first as a change to the iteration's plan, have the line lead agree it, then build it as `flow:build-iteration` says.
+- **Build and verify fixes** as `flow:build-iteration` says under “Review, and changes”.
 - **Reply on each thread once its commit is pushed and the check that shows the fix has run,** with: the commit, the test or job, and its result at that commit. "Fixed", "proves" and "passes" are never written ahead of the run. When a check fails after a reply, say so on the thread.
 - **A reply never makes a finding milder than it was.** Answer the finding as raised; where you think it is smaller, say so as a disagreement, with the evidence.
 - **"Confirmed" means what the finding asked for was done.** Where part was left out, the reply says which part and why, and the thread stays open.
@@ -105,7 +105,7 @@ The builder, for the reviewer's round and for each comment from a person or a bo
 1. Round 1: the whole change.
 2. Each later round: only the fixes and the code they touched; earlier threads are resolved or answered.
 
-**The loop ends when a round leaves only NOTEs.** The builder then reports what is still open, and the reviewer is released.
+**The loop ends when both readings leave only NOTEs.** The builder reports what is still open and the reviewer is released.
 
 **On risky work, one reviewer finding nothing is not the end.** It says how far that reviewer could see, not that the change is right. A second read follows, from another model family where one is installed, and a run against real data or a real user's files where there are any.
 

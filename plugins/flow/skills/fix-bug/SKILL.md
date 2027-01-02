@@ -55,7 +55,7 @@ Then look around it:
 
 **Small:** the fix only restores what the code was meant to do, in a few lines, and nothing below applies. Make it here, in step 5.
 
-**An iteration,** when the fix is large, goes against a design or docs page, changes behaviour someone may rely on, repairs or migrates data, touches authorization or data crossing tenants, or has more than one sensible answer. Put the options, their cost and your recommendation to whoever decides, then hand it on as an ordinary iteration:
+**Use an iteration** if the fix is large, changes the design, adds another copy, contradicts the docs, changes behaviour others rely on, repairs or migrates data, touches authorization or data crossing tenants, or has several sensible answers. Give whoever decides the options, costs and your recommendation. Use the design talk in `groundwork:agent-team` where needed before scenarios.
 
 - write `iterations/1-<name>.md` in a plan folder (`groundwork:plan-folder`): the outcome, the cause with `file:line` and how it reaches the symptom, what the change must make true, the data to repair, what is out of scope;
 - the reproduction becomes its first scenario, through `flow:specify`: "given what triggered it, when it happens, then what should have happened";

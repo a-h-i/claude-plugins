@@ -4,11 +4,12 @@ One of the [practices](README.md) of Politeia Katachi.
 
 Author and reviewer build the same thing and want the same outcome.
 
-- **The human reviews as a technical lead does:** choices, trade-offs, architecture, algorithms and
-  structure, not the line diff.
-- **Outside critical paths,** executable checks and reviewer agents carry line-level correctness. The
-  human reviews the choices and the evidence: what was checked, and how.
-- **On critical paths,** the human reads the code.
+- **The human reviews choices and evidence** and reads the code on critical paths.
+- **The lead reads for design** from the first commits through the pull request. Two changes can
+  each work and together put one decision in three places. The lead can stop a passing change
+  by showing what that will cost, even if the cost falls on the next change.
+- **Executable checks and independent reviewers cover correctness.** A reviewer can spot a
+  design problem too. The lead still has to look across changes.
 - **A choice must be stated to be reviewed.** The agent names its choices, trade-offs and deviations,
   at plan approval where it can, since that is where changing course costs least.
 - **A reviewer agent reads independently.** It gets the material and the question, never the author's

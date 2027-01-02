@@ -20,7 +20,7 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 
 **Which part is yours:**
 
-- **The line lead:** "Before building" and "Sending it out", then the handover at the end.
+- **The line lead** prepares the work, stays with the design through review and hands it over.
 - **The builder** (a worker with a brief, or you for a tiny change): from "The builder's plan" on. Your leader speaks for the human; ask it what the design and the scenarios don't settle.
 
 ## Before building
@@ -29,11 +29,13 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 - **The scenarios are approved** (`flow:specify`), and their acceptance tests, where `flow:specify` wrote any, exist and fail for the right reason.
 - **The previous iteration is accepted.** While its review is open, this one may be specified but not built: every fix there would have to be carried here.
 
-**Size it,** and say which in one line; the human can overrule it.
+**Size it** in one line. The human can overrule it.
+
+For a new or reshaped part, interface or flow, or another copy, use the design talk in `groundwork:agent-team`. Reuse what planning settled. Otherwise an ordinary change goes straight to the builder.
 
 | | Who builds | Before the build | Review |
 |---|---|---|---|
-| **Ordinary** (the default) | one worker | nothing more | `flow:review` |
+| **Ordinary** (the default) | one worker | design talk only where needed | `flow:review` |
 | **Tiny:** one file, no design change | one worker, or you | nothing more | authorise the builder to start one read-only review worker and post its report on the PR |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | one worker, on the strongest model | a reviewer reads the builder's plan against the code | `flow:review`, then the human's own read of the risky parts |
 | **Large:** more than one context can build | a team lead with a worker per independent part | as risky, or go back and split the iteration | as risky |
@@ -42,7 +44,7 @@ Only one risky or large iteration is in progress at a time.
 
 ## Sending it out
 
-The brief is as `groundwork:agent-team` says, and names: the iteration's lines in `design.md`, the scenarios and their tests, the `design/` and `docs/` pages of the parts it touches, the files it may change, the repository's exact commands, the skills to load (`groundwork:principles`, `groundwork:code-conventions`, `groundwork:testing`), and this skill, to start at "The builder's plan". It says in so many words that the acceptance tests are not the builder's to change.
+Brief the builder as `groundwork:agent-team` says. Name the agreed design, the scenarios and their tests, relevant `design/` and `docs/` pages, allowed files, exact commands, `groundwork:principles`, `groundwork:code-conventions`, `groundwork:testing` and this skill from “The builder's plan”. Say explicitly that the builder may never change acceptance tests.
 
 A large iteration gets a worker per part only when the parts share no files and the design fixes the interfaces between them. The team lead builds what the others depend on first, merges their work and sends one report.
 
@@ -86,8 +88,10 @@ Then describe it as built, in the same pull request, so the plan never describes
 
 The change goes to `flow:review`. The builder stays until the pull request is merged, and is the branch's only author: each change the review decides comes back here.
 
-- **Small:** make it.
-- **Large:** write `iterations/<n>-<name>-<topic>.md` (the problem at a named commit with `file:line`, the change, the tests), have the line lead agree it, then build and verify it as above.
+Settle any design change with the lead first.
+
+- **Small.** Make it.
+- **Large.** Write `iterations/<n>-<name>-<topic>.md` (problem at a named commit with `file:line`, change, tests), agree the change with the lead, then build and verify as above.
 
 A large change repeats the live run.
 
