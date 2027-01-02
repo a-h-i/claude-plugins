@@ -21,7 +21,7 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 **Which part is yours:**
 
 - **The line lead:** "Before building" and "Sending it out", then the handover at the end.
-- **The builder** (a worker with a brief, or this session where there is no worker harness): from "The builder's plan" on. Your leader speaks for the human; ask it what the design and the scenarios don't settle.
+- **The builder** (a worker with a brief, or you for a tiny change): from "The builder's plan" on. Your leader speaks for the human; ask it what the design and the scenarios don't settle.
 
 ## Before building
 
@@ -34,7 +34,7 @@ Load `groundwork:plan-folder`, `groundwork:principles`, `groundwork:code-convent
 | | Who builds | Before the build | Review |
 |---|---|---|---|
 | **Ordinary** (the default) | one worker | nothing more | `flow:review` |
-| **Tiny:** one file, no design change | one worker, or you | nothing more | one read-only review subagent, started by the builder, who posts its report on the pull request |
+| **Tiny:** one file, no design change | one worker, or you | nothing more | authorise the builder to start one read-only review worker and post its report on the PR |
 | **Risky:** authorization, data crossing tenants, locks or transactions, a data migration, a contract others already use | one worker, on the strongest model | a reviewer reads the builder's plan against the code | `flow:review`, then the human's own read of the risky parts |
 | **Large:** more than one context can build | a team lead with a worker per independent part | as risky, or go back and split the iteration | as risky |
 

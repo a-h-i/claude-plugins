@@ -31,7 +31,7 @@ No outline:
 
 ## 2. Recon
 
-Read the code yourself. When the plan spans several unfamiliar areas, send read-only subagents for the broad reading, one per area and four at most, briefed with the outline and asked for facts with `file:line`, prior art and gotchas, into `work/reports/<area>.md`. Check yourself any claim the plan rests on, and move it to `findings.md` with its source.
+Read the code yourself. When the plan spans several unfamiliar areas, send workers for the broad reading, one per area and four at most, briefed with the outline and asked for facts with `file:line`, prior art and gotchas. Give each the absolute path to `work/reports/<area>.md` in the plan folder in the lead's checkout, the only file it may write. Check yourself any claim the plan rests on, and move it to `findings.md` with its source.
 
 **When the code contradicts the outline,** stop and take it back to the user: what you found, what it changes, your recommendation. Never plan around it silently. A separable problem becomes a follow-up (`groundwork:ticket`).
 
@@ -54,11 +54,11 @@ Write `design.md`, starting with `Status: draft`:
 
 ## 4. Review
 
-Independent reviewers in one message, four at most, from another model family than yours where one is installed, each given the paths of `outline.md` and `design.md` and asked for findings in `groundwork:handoff`'s format:
+Independent review workers, four at most, from another model family than yours where one is installed, each given the paths of `outline.md` and `design.md` and asked for findings in `groundwork:handoff`'s format:
 
-- **Design:** a subagent that loads `groundwork:principles`, and the repository agent that best matches the riskiest area: does the architecture hold against the code, and is there a simpler one?
-- **Cut:** a general-purpose agent: which part or iteration does the outcome not need yet? Is each iteration vertical, with an outcome of its own? Does the first really show the outline's?
-- **Builder:** a general-purpose agent reading as the builder of iteration 1: what would it have to ask?
+- **Design:** a worker that loads `groundwork:principles`, and the repository agent that best matches the riskiest area: does the architecture hold against the code, and is there a simpler one?
+- **Cut:** a worker: which part or iteration does the outcome not need yet? Is each iteration vertical, with an outcome of its own? Does the first really show the outline's?
+- **Builder:** a worker reading as the builder of iteration 1: what would it have to ask?
 
 Verify every BLOCKER yourself, answer what you can, and merge the rest into one list with a recommendation each.
 

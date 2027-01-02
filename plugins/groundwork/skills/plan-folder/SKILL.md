@@ -20,7 +20,7 @@ One folder per piece of work, named after its tracker key or a short kebab-case 
 - **The plan is tracked, its progress is in GitHub issues,** and `work/` is scratch, ignored by git: only what could be lost without redoing work. Git deletes ignored files with a worktree and gives no warning. If `git check-ignore -q design/plans/x/work/y` fails, add `design/**/work/` to `.gitignore`.
 - **Where the repository's owners don't want the folder tracked,** use the same folders and keep them out of git: add `design/` to the file `git rev-parse --git-path info/exclude` names.
 - **A plan is work in progress, not settled design.** It says what is being decided and built, and changes as that changes. The settled design is in the repository's design and docs pages.
-- **With worktrees, `work/` sits in the main checkout** and every session uses it by absolute path.
+- **With worktrees, `work/` sits in the lead's checkout** and every session uses it by absolute path.
 - **A tracked plan is published with the repository.** Never secrets, customer data, raw logs or transcripts, an unfixed vulnerability, or a mockup the user has not agreed to share; in `work/` neither, beyond what the work needs. An issue is published too, and its edit history keeps what was removed.
 
 Tell the user where the folder and its issue are once, when you create them, and again in the final report.
@@ -74,7 +74,7 @@ A decision:
 
 - Headings carry the words someone would search for, so a grep finds an entry without reading the files.
 - One fact, one home. A file past about 200 lines is split, or opens with a summary of five lines or fewer.
-- A subagent doing heavy reading writes its report to `work/reports/` and replies with the result in a few lines and the path. What the plan rests on moves from a report into `findings.md`.
+- A worker doing heavy reading writes its report at the absolute path in its brief and replies with the result in a few lines and the path. What the plan rests on moves from a report into `findings.md`.
 - What git and the tracker already hold is not repeated here.
 
 ## When the work is done

@@ -42,7 +42,7 @@ A test an agent wrote for its own work is weak evidence: it shares the author's 
 
 | | Acceptance | The builder's own |
 |---|---|---|
-| Written by | a specification agent, from the design and the outer interface, never the implementation | the builder, as it builds |
+| Written by | a specification worker, from the design and the outer interface, never the implementation | the builder, as it builds |
 | Says | what the system does for someone, as they would observe it: given, when, then | how a part behaves at its interface |
 | Read by | the human, in place of the line diff | reviewers |
 | Changed by | its author, with the human's yes | the builder, freely |

@@ -24,5 +24,5 @@ holds; this file holds the routing the descriptions can't. One kind of work can 
 | write, change, move or remove a page in `docs/` or `design/`; tidy a repository's documentation | `groundwork:repo-docs` |
 | give a repository its `design/` folder, or move existing design docs and plans into the layout | `groundwork:repo-layout` |
 
-A reviewer is a fresh agent whose brief names what it follows: `groundwork:handoff`, the repository's
+A reviewer is a fresh worker whose brief names what it follows: `groundwork:handoff`, the repository's
 own review guidance, and `groundwork:principles` for a design read.

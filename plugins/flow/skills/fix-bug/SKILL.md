@@ -20,6 +20,8 @@ The user's own rules come first, then the repository's, then the prompt, then th
 
 How far to go is what was asked: "why does this happen?" ends at the cause (step 3), "fix it" goes to the end.
 
+Load `groundwork:agent-team` before sending work out.
+
 Finding a cause is discovery: it is lightweight, and "could not find out", with what was tried, is a full result. The line lead diagnoses with the human what is large or unclear, and sends a clear report to a worker whole, with this skill named in its brief.
 
 ## 1. Read the report
@@ -64,7 +66,7 @@ Then look around it:
 1. Turn the reproduction into a test and see it fail for the right reason (`groundwork:testing`). It exercises the behaviour that broke, not that an option was passed.
 2. Fix the cause, in one change, with nothing else in it. Fix the other places that share it too, each with a test, or say why not.
 3. Run that test, the original reproduction and the tests around the change, and run the fix live where it can be. Remove what you added to diagnose.
-4. One read-only reviewer on the diff, from another model family where one is installed. Its report is posted on the pull request, unchanged, also when it found nothing (`groundwork:handoff`).
+4. One read-only review worker on the diff, from another model family where one is installed. Its report is posted on the pull request, unchanged, also when it found nothing (`groundwork:handoff`).
 
 **If it doesn't work,** undo it and go back to step 3 with what it taught you. After two failed fixes, stop the line: say what each one ruled out, and question the design rather than trying a third.
 

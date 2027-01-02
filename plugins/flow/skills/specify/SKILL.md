@@ -24,7 +24,7 @@ Load `groundwork:plan-folder` for the plan folder and `groundwork:testing` for w
 
 ## Who writes them
 
-A specification agent: a subagent or a worker of its own, never the one that will build (`groundwork:agent-team`, `groundwork:handoff`).
+A specification agent: a worker of its own, never the one that will build (`groundwork:agent-team`, `groundwork:handoff`).
 
 - **It writes from the outline, the design and the outer interface,** never from the implementation, which it does not read.
 - **The outer interface is decided first:** the command, the endpoint, the screen, the file. Where it is open, that goes back to the design.

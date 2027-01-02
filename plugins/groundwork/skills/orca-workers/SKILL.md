@@ -8,7 +8,7 @@ description: Use when a session starts, briefs, follows or cleans up Orca worker
 Orca's `orchestration` skill (`orca skills get orchestration`) has the commands, and `groundwork:agent-team` has the leading. This is what neither says:
 
 - **Commit what the worker needs first.** It starts from a branch, in a worktree of its own: `--worktree new-child --base-branch <branch> --name <short-name>`, always with `--model`.
-- **Orca forbids a worker subagents its task doesn't ask for.** If it is to start one, such as a reviewer of its diff, the brief says so in so many words.
+- **A worker may start other agents only when its brief says so.** Name any review worker it should start.
 - **Don't poll.** Orca wakes you.
 - **A decision that changes goes to the worker at once,** with `--interrupt` when it is building the wrong thing. From the start on, its branch is the only one for that work.
 - **Keep a board in the plan's GitHub issue:** for each worker its task, dispatch id, branch, state and what it waits for. It is what survives a compaction.
