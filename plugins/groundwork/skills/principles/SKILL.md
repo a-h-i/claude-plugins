@@ -129,5 +129,4 @@ In a young project most of all, today's guess about what varies is usually wrong
 - **Name the principle behind a recommendation,** then show the change.
 - **When two principles pull apart,** name both readings and what each costs. The two schools
   part on names, function length and shape, comments, small classes against deep modules and
-  test-first. For a design that matters, get the readings independently. Settle the choice as
-  in the design talk in `groundwork:agent-team`.
+  test-first. Settle the choice in the design talk (`groundwork:agent-team`).

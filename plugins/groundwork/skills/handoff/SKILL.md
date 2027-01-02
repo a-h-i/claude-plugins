@@ -51,11 +51,11 @@ Cite `file:line`, and label a hunch as a hunch. When the brief names a file for 
 Problem: one sentence.
 Evidence: what you read or ran, with file:line.
 Fix: one line.
-Cost: only when the fix adds a guard, a flag, a rule, a test or a page: what it costs whoever uses it, and what already covers the risk.
+Cost: what it costs to fix now and to leave until later. For an addition, include the cost to users and what already covers the risk.
 ```
 
-- **BLOCKER** for wrong behaviour, a security hole, data loss or a design that causes concrete harm even with green checks. Show it at `file:line`. Having to edit four views for the next provider counts. Preferring a different pattern doesn't.
-- **SHOULD-FIX** for a broken repository rule or a lesser defect that will cost later. **NOTE** for the rest.
+- **Grade every finding alike, design included.** How serious is it? How costly to reverse later? How easy to fix in this change?
+- **BLOCKER** for a serious defect or one cheap to fix now and costly to undo later. **SHOULD-FIX** for a lesser defect worth fixing here or a broken repository rule. **NOTE** for the rest.
 - **What the change could do without is a finding too,** and so is a change that is too large for what it brings.
 - **When what is there already covers the risk, there is no finding.**
 - **A review of a pull request is always posted on it,** also when it found nothing: by the reviewer, or unchanged by whoever started it.

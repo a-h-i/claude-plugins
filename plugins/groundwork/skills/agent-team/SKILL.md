@@ -48,7 +48,7 @@ Leave the steps to the worker. If it can't load a skill, paste the part it needs
 
 Sketch it in the brief or ask the worker to sketch it first. The other says what to keep or change and why. Trace a use through the parts together. What does each hide? What depends on what? Where does the data go? Which existing pattern or part fits? Keep the agreed parts and flows to a page at most.
 
-If you still differ within the brief, you decide and record the alternative in a line. Only a choice costly to reverse goes to the human. For such a choice you helped shape, get an independent read from another lead or worker first. The worker can still stop on a flaw.
+The human can join the talk. Bring them in while a choice is open if it is theirs or costly to reverse. Otherwise, if you and the worker still differ, you decide within the brief and record the alternative in a line. The worker can still stop on a flaw.
 
 **Read the first commits that show the design** while it is cheap to change. Tell the worker what you see.
 

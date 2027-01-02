@@ -49,7 +49,7 @@ Tag each behaviour `sound`, `concern` (matches, with a risk), `mismatch` (contra
 
 **A tiny change or small bug fix without a design change needs only the correctness read.** Otherwise the two reads run side by side. The lead posts only after the reviewer has posted, so the reviewer forms an independent view.
 
-**The lead traces the changed flow** against the agreed design and neighbouring code (`groundwork:principles`). Read the interfaces and risky parts. What now depends on what? Where else is the same decision made? What would have to change together? A design finding can block a green change on the evidence `groundwork:handoff` requires.
+**The lead traces the changed flow** against the agreed design and neighbouring code (`groundwork:principles`). Read the interfaces and risky parts. What now depends on what? Where else is the same decision made? What would have to change together? Green checks don't settle the design.
 
 **The reviewer checks the implementation against the intent** and may raise design findings too.
 
@@ -62,15 +62,13 @@ Tag each behaviour `sound`, `concern` (matches, with a risk), `mismatch` (contra
 - **What could be left a little better:** a small improvement to what the change touches is suggested as a NOTE, and what the reviewer saw beyond the change is said, for the queue and not for this pull request.
 - **What the change could do without:** a guard another already gives, an option nobody asked for, a rule or a test that holds nothing. A removal is a finding like any other.
 
-Every finding is checked in the code before it is kept.
-
-**A finding whose fix adds something says what it costs.** A reviewer does not pay for a guard it asks for, so left alone review only ever adds. For a new check, confirmation, flag, rule, test or page, the finding names:
+**Check each finding in the code and weigh its cost** (`groundwork:handoff`). Reviewers don't pay for the guards they ask for. For a new check, confirmation, flag, rule, test or page, name:
 
 - the risk by what it would do here, not by its kind: "an operator could erase the wrong host by mistake", not "this erases data";
 - what already covers it, read in the code and in `decisions.md`. When that is enough, there is no finding;
 - what the addition costs whoever uses the thing or changes it next.
 
-**Every round is posted on the pull request, always,** as the record, also when it is reported to the builder, the line lead or anyone else, and also when it found nothing. It is one review (`COMMENT`, as GitHub refuses an approval or a change request from the author's own account): a comment per finding at its `file:line`, opening with its grade and source, then what is wrong, a failure scenario and the smallest fix. The review's body holds the verdict, a count by grade, the commit reviewed and what was checked. A finding with no line in the diff goes in the body.
+**Post every round on the pull request,** even when reported elsewhere or when it found nothing. Use one `COMMENT` review since GitHub refuses approvals and change requests from the author's account. At each finding's `file:line`, give its grade, source, problem, failure scenario, smallest fix and cost. The body holds the verdict, count by grade, commit reviewed, what was checked and any finding with no line in the diff.
 
 - **It is posted before anyone triages it,** in the reviewer's own words. Where the reviewer can't post, whoever started it posts its report unchanged.
 - **This holds for every review of the change:** the single reviewer of a tiny one, a second read, a reading of the design.
