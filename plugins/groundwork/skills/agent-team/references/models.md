@@ -16,3 +16,4 @@ A family is a vendor's line of models. A harness is the tool that runs an agent;
 - **See which models a harness offers:** its own listing (`--help`, or its model command). Inside Orca: `orca agent models --agent <name>`.
 - **In a harness that offers several vendors' models, use its provider's own.** The other vendors' models it offers tend to have very low limits there.
 - **Tiers within a family** are the vendor's own: pick its smallest, middle and strongest current model for the roles in the skill.
+- **When rotating,** see what each provider has left under `rateLimits` in `orca account list --json`, where available. At a usage limit, switch to another permitted provider in the same tier until the limit resets.

@@ -24,7 +24,7 @@ Then who does it. Every agent costs a brief, a fresh context and a report to rea
 - **Four at once is the most you lead,** since you read every report. Most work needs none or one.
 - **A worker may lead a team** when its brief says so, and answers for it with one report. Its members start no workers.
 - **One writer per worktree,** and no two agents on the same files or on an interface one of them is still deciding.
-- **Every agent gets a model on purpose:** the smallest for fetching and known searches, the middle for recon and for building from a plan, the strongest for review and wherever a mistake can't be undone. Never by the quota that is left.
+- **Every agent gets a model on purpose:** the smallest for fetching and known searches, the middle for recon and for building from a plan, the strongest for review and wherever a mistake can't be undone. The work picks the tier, never the quota. Within a tier, rotate over the providers by what each has left. Rotate only when the user's or the repository's rules say so. Otherwise, stay with the providers they allow.
 - **A reviewer comes from another model family than the author,** where one is installed (`references/models.md`): one family tends to miss the same things. Another vendor's model receives the code it reviews: a rule of the user or the repository on that wins.
 
 ## The brief
