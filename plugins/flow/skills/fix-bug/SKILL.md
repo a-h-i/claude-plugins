@@ -20,6 +20,8 @@ The user's own rules come first, then the repository's, then the prompt, then th
 
 How far to go is what was asked: "why does this happen?" ends at the cause (step 3), "fix it" goes to the end.
 
+Load `groundwork:agent-team` before sending work out.
+
 Finding a cause is discovery: it is lightweight, and "could not find out", with what was tried, is a full result. The line lead diagnoses with the human what is large or unclear, and sends a clear report to a worker whole, with this skill named in its brief.
 
 ## 1. Read the report

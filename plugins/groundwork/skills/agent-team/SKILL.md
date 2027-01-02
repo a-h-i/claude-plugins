@@ -16,9 +16,9 @@ Then who does it. Every agent costs a brief, a fresh context and a report to rea
 | Who | When |
 |---|---|
 | **A script** | It must come out the same every time |
-| **You** | What is decided with the human |
+| **You** | What is decided with the human, and a change of a few lines nobody else owns |
 | **A subagent** | A search, a page to fetch or a few files to summarise, needed right away |
-| **A worker** in its own worktree | Anything to judge or change, including builds, reviews, scenarios and broad reading for a plan |
+| **A worker** in its own worktree | Delegated judgement or changes, including builds, reviews, scenarios and broad reading for a plan |
 | **The human** | Intent, value, taste, risk, the final call |
 
 A subagent shares its session's model family and quota, so it cannot give an independent read. Where workers are unavailable, a subagent stands in.
@@ -26,7 +26,7 @@ A subagent shares its session's model family and quota, so it cannot give an ind
 - **Four at once is the most you lead,** since you read every report. Most work needs none or one.
 - **A worker may lead a team** when its brief says so, and answers for it with one report. Its members start no workers.
 - **One writer per worktree,** and no two agents on the same files or on an interface one of them is still deciding.
-- **Every agent gets a model on purpose:** the smallest for fetching and known searches, the middle for recon and for building from a plan, the strongest for review and wherever a mistake can't be undone. The work picks the tier, never the quota. Spread work across the families the user or repository allows. Prefer the tool's own vendor's models and switch at a usage limit to another permitted family in the same tier.
+- **Every agent gets a model on purpose:** the smallest for fetching and known searches, the middle for recon and for building from a plan, the strongest for review and wherever a mistake can't be undone. The work picks the tier, never the quota. Prefer the tool vendor's own models. Stay with the session's own family unless a user or repository rule calls for spreading work across permitted families or switching to one of the same tier at a usage limit.
 - **Prefer a reviewer from another model family** where available. Another vendor's model receives the code it reviews: a rule of the user or the repository on that wins.
 
 ## The brief

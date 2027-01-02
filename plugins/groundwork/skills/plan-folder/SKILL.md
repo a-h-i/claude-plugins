@@ -74,7 +74,7 @@ A decision:
 
 - Headings carry the words someone would search for, so a grep finds an entry without reading the files.
 - One fact, one home. A file past about 200 lines is split, or opens with a summary of five lines or fewer.
-- A worker doing heavy reading writes its report to `work/reports/` and replies with the result in a few lines and the path. What the plan rests on moves from a report into `findings.md`.
+- A worker doing heavy reading writes its report at the absolute path in its brief and replies with the result in a few lines and the path. What the plan rests on moves from a report into `findings.md`.
 - What git and the tracker already hold is not repeated here.
 
 ## When the work is done
